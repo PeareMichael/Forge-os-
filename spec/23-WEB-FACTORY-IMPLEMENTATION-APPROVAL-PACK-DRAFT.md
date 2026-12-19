@@ -1,7 +1,7 @@
 # Forge OS — Web Factory Implementation Approval Pack (Draft)
 **Status:** Draft — NOT READY FOR IMPLEMENTATION APPROVAL  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-15–SPEC-31.
+**Related:** SPEC-11, SPEC-15–SPEC-32.
 
 ## 1. Purpose and authority
 This is the consolidated review surface for the first bounded Web Factory vertical slice. It does not authorise source-code changes, builds, untrusted code execution, external services, credentials, spending, production access or deployment.
@@ -71,7 +71,8 @@ Other product, legal, commercial, jurisdiction, tenant, support and hosting deci
 - SPEC-29 provides decision-ready options and dependency order for D-013 and D-021–D-024; all remain user-owned and Open.
 - SPEC-30 reviews ADR-001–ADR-014, identifies mandatory evidence blockers and safe deferrals, and sequences architecture decisions; no ADR is accepted.
 - SPEC-31 defines the Forge Board candidate reference-application brief, proposed journeys, fixtures and acceptance assertions; it is not approved and creates no implementation authority.
-- All tests remain planned; none is Ready for execution. Exact fixtures, deterministic steps, measurable criteria, approved evidence destination and reviewers remain incomplete.
+- SPEC-32 defines 16 separate application-level test cases for Forge Board. They complement, but do not replace or merge with, the 63 factory-level test IDs in SPEC-21; all application cases remain Draft and unexecuted.
+- All factory-level and application-level tests remain planned; none is Ready for execution. SPEC-21/SPEC-27 cover factory tests; SPEC-32 covers the candidate application's own behaviour. Exact fixtures, deterministic steps, measurable criteria, approved evidence destination and reviewers remain incomplete.
 - Performance, cost, recovery, accessibility, compatibility, operations, portability and privacy thresholds must be evidence-based.
 - FR-001, FR-004, FR-023 and the NFR cases now have substantially more detailed procedures. Remaining work is to bind all cases to the approved brief, deterministic fixtures, exact acceptance criteria, evidence destination and reviewer; security cases likewise require approved environment-specific fixtures and independent review.
 - Deferred requirements remain visible in complete-product coverage reporting.

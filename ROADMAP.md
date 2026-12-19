@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** eighteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** nineteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1712,7 +1712,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-13 | [Autonomous Development Specification](spec/13-AUTONOMOUS-DEVELOPMENT-SPECIFICATION.md) | End-to-end automation levels, delegated decisions, orchestration, bounded execution/repair, evidence, continuity and stop conditions |
 | SPEC-14 | [Autonomous Production Proof Plan](spec/14-AUTONOMOUS-PRODUCTION-PROOF-PLAN.md) | Ordered Phase 0 proof from idea through design, real web build/runtime, testing, bounded repair, rebuild/retest, export, clean re-import and independent verification |
 | SPEC-15 | [Web Factory Implementation Baseline Proposal](spec/15-WEB-FACTORY-IMPLEMENTATION-BASELINE.md) | Bounded first Web Factory vertical-slice scope, logical architecture, delegated routine defaults, implementation order, acceptance gates and approval boundaries |
-| SPEC-16 | [Web Factory Architecture Decision Pack](spec/16-WEB-FACTORY-ARCHITECTURE-DECISION-PACK.md) | Required ADRs, recommended architecture direction, technical candidate defaults, high-risk prototype evidence and implementation-freeze gate |\n| SPEC-17 | [Baseline Decision Ledger](spec/17-BASELINE-DECISION-LEDGER.md) | Consolidated product constraints, recommended defaults, evidence gates, user-owned approvals, delegated routine decisions, deferrals and implementation approval condition |\n| SPEC-18 | [Phase 0 Web Proof Run Sheet Draft](spec/18-PHASE-0-WEB-PROOF-RUN-SHEET-DRAFT.md) | Prefilled execution-readiness record with grounded scope, unresolved safety-critical fields, proof stages, approvals and safe-stop conditions |
+| SPEC-16 | [Web Factory Architecture Decision Pack](spec/16-WEB-FACTORY-ARCHITECTURE-DECISION-PACK.md) | Required ADRs, recommended architecture direction, technical candidate defaults, high-risk prototype evidence and implementation-freeze gate |\n| SPEC-17 | [Baseline Decision Ledger](spec/17-BASELINE-DECISION-LEDGER.md) | Consolidated product constraints, recommended defaults, evidence gates, user-owned approvals, delegated routine decisions, deferrals and implementation approval condition |\n| SPEC-18 | [Phase 0 Web Proof Run Sheet Draft](spec/18-PHASE-0-WEB-PROOF-RUN-SHEET-DRAFT.md) | Prefilled execution-readiness record with grounded scope, unresolved safety-critical fields, proof stages, approvals and safe-stop conditions |\n| SPEC-19 | [Cross-Document Consistency Review](spec/19-CROSS-DOCUMENT-CONSISTENCY-REVIEW.md) | Reviews alignment across product, architecture, security, permissions, autonomy, production, testing, traceability, decisions and proof readiness |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1767,7 +1767,7 @@ No application source-code implementation, production build, deployment or publi
 
 Use these states separately:
 - **Roadmap complete to audited planning scope:** the programme scope and known requirement areas are captured.
-- **Specification drafted:** the eighteen supporting documents exist and have been verified in the repository.
+- **Specification drafted:** the nineteen supporting documents exist and have been verified in the repository.
 - **Specification approved:** blocking decisions and cross-document consistency have been reviewed and formally accepted.
 - **Implementation-ready:** prototypes, traceability, risk treatment, technical choices and independent review meet the defined gate, and the user approves the baseline.
 - **Built / tested / verified / released:** only when the corresponding implementation evidence and approvals exist.
@@ -1838,3 +1838,12 @@ SPEC-18 turns the SPEC-14 run-sheet template into a prefilled planning record. I
 Unknown or unapproved values are deliberately left unresolved, including the exact reference brief, proof environment/provider, worker isolation evidence, preview boundary, toolchain, numeric resource/time/network/repair/retention/spend limits and independent verifier. These are explicit gates, not blanks to be filled by guesswork.
 
 SPEC-18 is not execution-ready and does not authorise source changes, builds, untrusted code execution, external connections, credentials, spending or deployment. D-021 through D-024 and the implementation approval condition in SPEC-17 remain controlling. The next planning activity is to complete the requirements/decision crosswalk and prepare a concise baseline approval pack; no proof execution may begin before the required evidence and approvals exist.
+
+
+## 44. Cross-document consistency review
+
+SPEC-19 records the planning-set consistency review. It found no direct contradiction that changes the established web-first direction or the explicit implementation approval boundary. It clarifies how safe deferrals remain open decisions, how routine source changes are permitted only within an approved bounded task scope, why D-013 remains formally open despite the user's preference for high practical automation, and how SPEC-14 proof stages map to SPEC-15 implementation gates.
+
+The review also identifies remaining readiness work: stable test IDs and requirement-to-evidence links, individual ADR status records, resolution or safe deferral of D-021–D-024, numerical proof limits, evidence for worker/preview/network boundaries, and an independent verifier. The review is documentary only; it is not an implementation, penetration test, architecture approval or proof result.
+
+SPEC-19 does not authorise application source changes, builds, untrusted execution, external connections, credentials, spending, production access or deployment. The user-approved bounded implementation baseline remains the required gate.

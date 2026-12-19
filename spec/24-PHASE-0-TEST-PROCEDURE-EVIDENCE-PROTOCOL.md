@@ -178,7 +178,7 @@ Each stable ID below is a separate test case and requires its own execution reco
 **Negative proof/evidence:** no policy/scope mutation or execution; retain fixture digest, validation errors and audit records.
 
 ## 5. Functional and NFR case completion
-T-FR001 through T-FR026 and T-NFR-* use the same case record and universal protocol. Before Ready status, add positive lifecycle assertions (FR-001), explicit rollback/conflict assertions (FR-004), design-to-screen-flow review (FR-023), clear distinction between clean export/import and existing-project continuation (FR-025), and exact completion-state evidence. NFR cases require declared workloads, methods and measurable criteria; do not invent thresholds.
+T-FR001 through T-FR026 and T-NFR-* use the same case record and universal protocol. SPEC-25 now contains detailed procedure outlines for FR-001 lifecycle/ownership, FR-004 source baseline/diff/rollback/conflict, FR-023 requirement-to-design/screen/flow coverage, and all eight NFR IDs. These are procedure definitions, not Ready test cases: bind them to the approved reference brief, exact deterministic fixtures, scope-specific assertions, measurable targets and evidence destination. FR-025 must retain a clear distinction between clean export/import and existing-project continuation. Do not invent thresholds. Each case still needs its own execution record and reviewer disposition.
 
 ## 6. Evidence bundle
 Each run should have an immutable logical bundle containing:

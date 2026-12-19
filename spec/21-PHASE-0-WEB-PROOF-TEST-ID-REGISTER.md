@@ -5,6 +5,8 @@
 
 ## 1. Purpose and status
 
+This register reserves factory-level lifecycle, security and non-functional test IDs. It does not enumerate the candidate reference application's own user-facing acceptance tests. Those are separately identified as T-APP-001–T-APP-016 in SPEC-32 and must be reported separately; they do not replace, renumber or inflate the factory-level test count in this register.
+
 Reserve stable identifiers for planned Phase 0 assertions. These IDs do not prove implementation, execution, pass status or security assurance.
 
 Test states: Draft → Ready → Executed → Passed/Failed/Blocked. A test may be Passed only when steps, expected/actual result, environment, source revision, artifact identity and reviewable evidence are recorded. Preserve failed and blocked evidence.

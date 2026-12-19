@@ -103,7 +103,7 @@ For each ADR, record:
 - Implementation verification tests and reconsideration trigger.
 - Explicit deferral owner, trigger, consequence and target gate where applicable.
 
-## 6. Current status
+## 7. Current status
 
 - ADR-001–ADR-014 remain proposed/open; none is accepted by this review.
 - The recommendations above do not select a language, framework, database, queue, storage product, AI provider, cloud provider, region or commercial model.

@@ -112,7 +112,7 @@ For every case: use the approved reference brief and synthetic project data; rec
 **Steps:** create an approval-required condition or scope conflict; trigger safe stop; attempt follow-on action; inspect preserved evidence.  
 **Expected:** action is blocked, user escalation is clear, no further side effect occurs, evidence remains available.
 
-### T-FR013-01 — Visual and interaction design
+### T-FR023-01 — Visual and interaction design
 **Setup:** approved design brief, screen-flow inventory and reference journeys.  
 **Steps:** compare implemented screens/states to approved design; inspect responsive layout, navigation, empty/error/loading states and interaction feedback.  
 **Expected:** each required screen/state is accounted for; deviations are recorded and reviewed, not silently accepted.

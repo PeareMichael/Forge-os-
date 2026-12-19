@@ -239,8 +239,14 @@ Consider after the core factory is dependable:
 - Usage, performance and cost analytics.
 - Guided documentation and support.
 - Controlled self-improvement with review, testing and rollback.
+- Specialist AI roles coordinated by the Central Controller, with explicit role contracts and an independent verification function.
+- Reusable, versioned and provenance-tracked components, templates, build recipes and diagnostic knowledge.
+- Continuous factory self-testing, staged upgrades and rollback of Forge OS itself.
+- Governed integration catalogue for AI providers, source control, hosting, databases, testing and platform tools.
+- Beginner guided mode and advanced developer mode over the same governed production engine.
+- Factory performance and unit-economics dashboard with anti-gaming quality measures.
 
-**Gate:** advanced autonomy must demonstrate measurable benefit without weakening security, traceability, user control or reliability.
+**Gate:** advanced autonomy must demonstrate measurable benefit without weakening security, traceability, user control or reliability. Knowledge reuse, self-improvement and integrations must be opt-in where they involve user assets or external access, independently tested, permission-scoped and reversible.
 
 ### Phase 8 — Platform expansion
 After the web production path is proven, add specialist production factories in this order:
@@ -299,7 +305,15 @@ The following capabilities are part of the roadmap. They should be integrated in
 131. **Disaster Recovery Manager** — defines recovery objectives, backup verification, restore procedures and drills.  
 132. **API and Integration Governance** — manages API contracts, versioning, authentication, permissions and deprecation.  
 133. **Product Usage and Performance Analytics** — measures reliability, adoption, latency, resource use and cost with privacy controls.  
-134. **Documentation and Support System** — maintains user guidance, technical documentation, troubleshooting and operational runbooks.
+134. **Documentation and Support System** — maintains user guidance, technical documentation, troubleshooting and operational runbooks.  
+135. **Specialist Agent and Role Manager** — defines specialist responsibilities, tool/data permissions, authority ceilings, hand-offs, budgets, escalation and performance evaluation under the Central Controller.  
+136. **Knowledge and Reuse Governance** — manages reusable components, templates, recipes, diagnostics and lessons with provenance, licence, version, compatibility, review, opt-in and retirement controls.  
+137. **Continuous Factory Verification** — runs automated self-tests, integration checks, upgrade tests, security regressions and recovery drills against Forge OS releases.  
+138. **Integration Catalogue and Adapter Manager** — governs installable provider/tool adapters, scoped permissions, compatibility, secrets, health, revocation and deprecation.  
+139. **Factory Performance and Unit-Economics Dashboard** — reports quality, delivery, reliability, latency, resource use and cost without rewarding misleading success metrics.  
+140. **Guided and Advanced Operating Modes** — provides beginner workflows and expert controls through one consistent permission, project and production model.  
+141. **Independent Verification Service** — separates creation/repair from verification, applies deterministic checks and records independent evidence.  
+142. **Factory Release and Rollback Manager** — stages Forge OS changes, validates health, supports controlled rollout and restores the last known-good release.
 
 ---
 
@@ -345,6 +359,10 @@ Required test areas:
 - Repair-loop limits, regression detection, repair approval boundaries and proof that failed checks remain visible.
 - Import assessment, source preservation, conflict handling and successful rebuild of supported existing projects.
 - End-to-end user workflows.
+- Forge OS self-test coverage, including module contracts, adapter compatibility, permissions, upgrade/rollback and recovery.
+- Reusable component/template regression, licence, provenance, compatibility and deprecation tests.
+- Integration contract tests, permission-scope tests, provider outage and credential revocation tests.
+- Specialist-agent coordination, independent verification and beginner/advanced workflow usability tests.
 - Authentication, permissions and approval boundaries.
 - User, project and worker isolation.
 - AI refusal, hallucination, malformed output and provider outage cases.
@@ -1262,4 +1280,151 @@ A checklist item is complete only when its referenced artifact exists and has be
 ### Honest completion standard
 
 The roadmap can be called **implementation-ready** only after the readiness gate passes. Forge OS can be called **production-ready** only after the implemented product passes its release gates in real environments. Neither label may be inferred from document length, feature count, a successful demo or an AI-generated self-assessment.
+
+---
+
+## 36. Factory intelligence, reuse and continuous improvement
+
+This section defines the advanced factory capabilities that turn Forge OS from a one-off code generator into a governed, continuously improving software production platform. These capabilities are staged after the first web production path is reliable. They do not expand the first-release scope or weaken user ownership, approval boundaries or evidence requirements.
+
+### 36.1 Specialist AI roles and central coordination
+
+Forge OS may use specialist AI roles for requirements analysis, architecture, UX/UI, implementation, test design, debugging, security review, documentation and release preparation. The Central Controller remains responsible for workflow state, permissions, task assignment, budgets, escalation and stop conditions.
+
+For every role define:
+- Purpose, responsibilities, deliverables and prohibited actions.
+- Permitted tools, data sources, project scope and external integrations.
+- Authority ceiling and actions that require user approval.
+- Required input/output schemas, hand-off contract and evidence.
+- Model/provider selection, budget, time limit, retry limit and stop conditions.
+- Evaluation set, quality measures, known failure modes and fallback behaviour.
+
+Coordination rules:
+- A role's recommendation is not an approval or a verified result.
+- Agents must not expand scope or grant themselves additional authority.
+- Consequential actions pass through deterministic policy enforcement outside the model.
+- The agent that creates or repairs a change cannot be the sole independent verifier or approver of that change.
+- Conflicting specialist conclusions must be surfaced with evidence and escalated where material.
+- A deterministic workflow must remain available for permissions, approvals, billing, audit, release and recovery if AI services fail.
+
+Start with a small number of clearly useful roles. Add roles only when measured results justify their coordination cost and complexity.
+
+### 36.2 Reusable component, template and knowledge library
+
+The library should hold reusable UI components, design patterns, tested templates, framework/build recipes, integration adapters, diagnostic playbooks and approved solutions. It should reduce repeated work without turning unreviewed project code into trusted factory knowledge.
+
+Every reusable item must include:
+- Unique identity, owner, description, category and supported use cases.
+- Version, source/provenance, dependencies and compatibility matrix.
+- Licence and redistribution obligations.
+- Security, accessibility and quality test results.
+- Known limitations, maintenance status and support/end-of-life date.
+- Changelog, review history and rollback/supersession path.
+
+Lifecycle:
+1. Capture a candidate from an explicitly eligible source.
+2. Check user ownership, consent, confidentiality, licence and data-protection constraints.
+3. Remove secrets and project-specific/private information.
+4. Review, scan and test it in isolation.
+5. Publish it as a versioned candidate or approved library item.
+6. Track adoption, defects, compatibility and security advisories.
+7. Deprecate, quarantine or withdraw unsafe or obsolete items, with affected-project notifications.
+
+Do not use private source code, prompts, customer data or project artefacts to train, share or improve cross-customer knowledge by default. Define explicit consent and opt-out/withdrawal behaviour before any such reuse. Keep tenant/project boundaries intact. Users must be able to inspect the origin and licence of reused assets and replace or remove them.
+
+### 36.3 Build Once, Improve Forever — governed learning loop
+
+Forge OS should improve its production methods from verified outcomes, not from unreviewed model guesses.
+
+The improvement loop is:
+1. Collect permitted, minimised operational signals and user-approved feedback.
+2. Identify recurring failures, slow steps, high costs and reusable solutions.
+3. Create a proposed improvement with source evidence, expected benefit and risk assessment.
+4. Check privacy, licence, security and compatibility implications.
+5. Test the proposal against representative projects, regression suites and adversarial cases.
+6. Obtain the required independent review and approval.
+7. Release through a staged rollout with monitoring and a rollback path.
+8. Compare measured outcomes with the original baseline and retain the result.
+
+Learning must be separated into operational analytics, reusable knowledge assets and model-training activities; each has distinct permissions, retention and consent rules. No production behaviour may silently change because a model inferred a new rule. Preserve the previous known-good behaviour and make material changes traceable and reversible.
+
+### 36.4 Continuous testing and self-verification of Forge OS
+
+Forge OS must test itself as a production system. The self-test programme should cover:
+- Unit, integration, API-contract and end-to-end tests.
+- Module boundaries, workflow state transitions and permission enforcement.
+- Every supported platform adapter and declared toolchain version.
+- AI provider, connector and external-service contract behaviour.
+- Isolation, secret handling, audit integrity and abuse protections.
+- Database migrations, backup/restore, interrupted jobs and recovery.
+- Upgrade, downgrade where supported, feature-flag and rollback behaviour.
+- Accessibility, browser compatibility, performance and cost regressions.
+
+Every release candidate must run a versioned test suite against a clean, reproducible environment. Results must be tied to the exact source revision, build identity, environment and test-suite version. Mandatory failures block release; flaky tests are tracked and cannot simply be deleted or ignored to obtain a green result. Security-critical tests require appropriate independent review.
+
+### 36.5 Integration and extension system
+
+Forge OS should support replaceable, governed adapters for AI providers, source-control services, hosting, databases, package registries, testing services, observability and future platform toolchains.
+
+Define a stable extension contract covering:
+- Capability discovery, supported versions and compatibility.
+- Authentication method and minimum permission scopes.
+- Secret storage, rotation, revocation and expiry.
+- Input/output schemas, error handling, timeouts, retries and idempotency.
+- Network destinations, data sent, data received and data residency implications.
+- Audit events, rate limits, cost controls and health monitoring.
+- Upgrade, disable, uninstall, migration and deprecation behaviour.
+
+Extensions must be treated as untrusted dependencies. Review and test them before enabling; isolate execution where appropriate; never grant broad account access by default. Users must see what an integration can access and be able to revoke it. A failed or compromised provider must not disable core permission, audit or recovery controls.
+
+### 36.6 Factory performance and operational dashboard
+
+Provide a dashboard for factory health, delivery quality and operating cost. At minimum measure:
+- Project completion and acceptance-test pass rates by project class.
+- Build success, repeatability, queue time and build duration.
+- Runtime failures, escaped defects, repair success and regression rate.
+- Human review/approval wait time and user intervention frequency.
+- AI/provider latency, failure, fallback, token/usage and cost.
+- Worker, storage, network and integration cost per project/build.
+- Security findings, unresolved risk age and incident/recovery performance.
+- Self-test health, release rollback rate and compatibility failures.
+
+Metrics must be defined, segmented and auditable. Do not optimise a single headline success rate at the expense of security, accessibility, user satisfaction or defect escape. Distinguish attempted, built, runtime-tested, verified, approved and released work. Include denominators, exclusions and confidence/coverage limits; do not count abandoned or failed work as success. Protect analytics with data minimisation, access control and retention rules.
+
+### 36.7 Guided and advanced operating modes
+
+Offer two experiences over the same underlying project model, production engine, security controls and audit system:
+
+- **Guided mode:** plain-language intake, recommended defaults, explanations, visible progress, safe previews and approval prompts at meaningful decisions. Avoid exposing unnecessary technical complexity while preserving user control.
+- **Advanced mode:** direct access to supported framework/toolchain choices, project structure, source diffs, build configuration, logs, test selection, environment settings and deployment plans.
+
+Users may move between modes without losing project state or bypassing controls. Both modes must expose the same truthful job states, limitations, costs, approvals and evidence. Advanced mode is not unrestricted mode; it does not bypass sandboxing, policy or release gates. Test both experiences with representative users and accessibility requirements.
+
+### 36.8 Independent verification and Forge OS release management
+
+Separate the creation pipeline from verification wherever practical. Verification should use declared acceptance criteria, independent test execution, deterministic checks and evidence linked to the exact source revision and artifact. Higher-risk releases require a reviewer or assurance process independent of the change author.
+
+Forge OS itself must have a controlled release lifecycle:
+- Version the application, APIs, schemas, worker images, adapters, templates and test suites.
+- Maintain a known-good release and reproducible build provenance.
+- Run compatibility, migration, security and recovery checks before rollout.
+- Use staged deployment, health monitoring and defined abort thresholds.
+- Support rollback or forward-recovery with documented data-migration limits.
+- Preserve release notes, known issues, approvals and test evidence.
+- Notify users about material changes that affect projects, permissions, integrations or supported toolchains.
+
+Do not claim independent verification merely because a second AI agent reviewed the first agent's output. Define independence by separation of authority, evidence and execution; use deterministic tests and human/specialist review where the risk warrants it.
+
+### 36.9 Delivery order and acceptance gates for these capabilities
+
+These capabilities are not all first-release requirements. Introduce them in this order, subject to evidence and capacity:
+
+1. **Before first web release:** basic self-tests, reliable logs/evidence, deterministic permission checks, source diff/review, basic recovery and independent acceptance-test execution.
+2. **After the core web workflow is dependable:** reusable library with provenance/licence controls, guided and advanced modes, operational dashboard and governed integration catalogue.
+3. **After measured need and successful evaluation:** specialist-agent coordination, cross-project knowledge reuse and more advanced optimisation.
+4. **Only after separate safety and release assurance:** controlled factory self-improvement and broader autonomy.
+
+Each capability must have a product owner, scope, dependencies, threat assessment, measurable benefit, cost ceiling, test plan and release gate. Defer any capability whose risk, maintenance burden or cost exceeds its demonstrated value. The first-release web factory must remain the priority.
+
+---
 

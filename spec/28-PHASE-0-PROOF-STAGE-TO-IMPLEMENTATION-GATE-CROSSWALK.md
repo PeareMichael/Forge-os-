@@ -134,7 +134,7 @@ A gate cannot be passed by a mock, a model assertion or evidence from a differen
 - Gate pass criteria and approval authority remain those in the approved implementation baseline; this crosswalk does not create or relax them.
 
 ## 6. Test/evidence linkage
-SPEC-21 reserves test identifiers and stage references. SPEC-27 maps all 62 reserved test IDs to current procedure sources, minimum evidence and readiness constraints. The test record must include both its P-stage and the G-gate it supports; where a test is cross-cutting, list every affected gate rather than assigning an arbitrary single gate.
+SPEC-21 reserves test identifiers and stage references. SPEC-27 maps all 63 reserved test IDs to current procedure sources, minimum evidence and readiness constraints. The test record must include both its P-stage and the G-gate it supports; where a test is cross-cutting, list every affected gate rather than assigning an arbitrary single gate.
 
 ## 7. Honest status
 This crosswalk resolves naming and sequencing interpretation only. It does not resolve D-013 or D-021–D-024, approve an ADR, select an environment/provider, set numerical limits, make any test Ready, or authorise source changes, builds or test execution.

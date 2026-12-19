@@ -1683,3 +1683,87 @@ This section is not a commitment to build every capability immediately. It is a 
 
 ---
 
+---
+
+## 38. Complete Specification — supporting document set and readiness control
+
+### 38.1 Purpose and status
+
+The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure and operating specifications.
+
+**Specification status:** ten supporting draft documents have been created and their repository contents verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+
+### 38.2 Authoritative supporting documents
+
+| ID | Document | Purpose |
+|---|---|---|
+| SPEC-01 | [Product Requirements](spec/01-PRODUCT-REQUIREMENTS.md) | Users, product boundary, journeys, functional requirements and open product decisions |
+| SPEC-02 | [Architecture Blueprint](spec/02-ARCHITECTURE-BLUEPRINT.md) | Logical architecture, planes, modules, contracts, trust boundaries and ADR list |
+| SPEC-03 | [Threat Model and Security Plan](spec/03-THREAT-MODEL-SECURITY.md) | Assets, threats, controls, security verification and residual risks |
+| SPEC-04 | [Data Model and Permissions](spec/04-DATA-MODEL-PERMISSIONS.md) | Logical entities, roles, scoped approvals, data classification and lifecycle |
+| SPEC-05 | [AI Agent and Governance](spec/05-AI-AGENT-GOVERNANCE.md) | Agent roles, authority, orchestration, tool permissions, evaluation and human approval |
+| SPEC-06 | [Production Engine](spec/06-PRODUCTION-ENGINE.md) | Adapter contract, durable jobs, build/runtime/test/repair, artifact provenance and export |
+| SPEC-07 | [Testing and Acceptance Plan](spec/07-TESTING-ACCEPTANCE-PLAN.md) | Test layers, mandatory scenarios, traceability, evidence and release gates |
+| SPEC-08 | [Infrastructure, Hosting and Cost](spec/08-INFRASTRUCTURE-HOSTING-COST.md) | Deployment models, infrastructure domains, capacity, cost, security and portability |
+| SPEC-09 | [Operations and Business Plan](spec/09-OPERATIONS-BUSINESS-PLAN.md) | Commercial options, service ownership, support, abuse, legal review and retirement |
+| SPEC-10 | [Independent Review Plan](spec/10-INDEPENDENT-REVIEW-PLAN.md) | External architecture/security review scope, independence and finding management |
+
+### 38.3 Requirements traceability and decision control
+
+Before implementation baseline approval:
+- Assign stable requirement IDs to every in-scope product, security and non-functional requirement.
+- Link each requirement to architecture components, ADRs, tests, evidence, owner and approval state.
+- Create the Architecture Decision Register entries required by SPEC-02; mark each proposed, accepted, rejected or superseded.
+- Create and assign the risk register required by SPEC-03; include residual risk and review/expiry dates.
+- Reconcile role/permission definitions and data retention across SPEC-01, SPEC-03, SPEC-04 and SPEC-05.
+- Reconcile build/preview/artifact controls across SPEC-02, SPEC-03, SPEC-06 and SPEC-07.
+- Reconcile cost caps, quotas, billing/entitlements and commercial assumptions across SPEC-01, SPEC-08 and SPEC-09.
+- Maintain a single open-decision register with ID, question, options, recommendation, evidence required, owner, due point, dependencies and status. No recommendation becomes a decision merely by appearing in a document.
+- Recheck the standards/legal register against official sources immediately before the relevant design or release gate; the roadmap's dated reference snapshot is not a permanent legal determination.
+
+### 38.4 Required decision outcomes
+
+The following are blocking decisions, not details to silently assume:
+1. Target user/customer segment and first-release project archetypes.
+2. Full-stack scope and whether database-backed apps are included.
+3. Hosted SaaS, private deployment, self-hosted or other first-release operating model.
+4. Account/tenant and organisation model.
+5. Jurisdictions, supported user age and applicable legal/privacy roles.
+6. Hosting region/provider and data-residency position.
+7. Worker isolation, dependency network and preview-origin design.
+8. Technology stack, database, queue, object store, identity and secrets management.
+9. AI provider/model strategy, data retention and allowed first-release agent actions.
+10. Commercial/pricing model and usage entitlement approach, or explicit deferral.
+11. Support hours, incident coverage, vulnerability response and operational ownership.
+12. Numerical quality, performance, availability, recovery and cost thresholds based on prototypes.
+
+For each, record evidence and trade-offs. Where the user must choose, present a concise recommendation with consequences and request approval; do not invent the answer.
+
+### 38.5 Remaining completion work
+
+The following items remain open until evidence exists:
+- Product and commercial research sufficient to approve first-release scope.
+- Architecture Decision Register completed for blocking choices.
+- Prototype evidence for real web build, runtime preview, worker isolation, network policy, artifact handoff, bounded repair, recovery and AI governance.
+- Detailed data lifecycle, privacy and jurisdiction review.
+- Quantified capacity, cost, SLO, RPO and RTO targets based on measured workloads.
+- Full requirements-to-tests-to-evidence traceability and coverage report.
+- Architecture stress/failure analysis and risk review.
+- Qualified independent architecture/security review and pre-public-launch penetration test.
+- Remediation/retest of review findings or explicit authorised residual-risk acceptance.
+- User approval of the final implementation baseline.
+
+### 38.6 Implementation boundary
+
+No application source-code implementation, production build, deployment or public release is authorised by creating these specification documents. The implementation gate in Section 35 remains controlling. Work may proceed on specification refinement, decision evidence and authorised prototypes only within their explicitly approved scope. A prototype involving untrusted code execution, external services, credentials or consequential changes requires its own scope and approval.
+
+### 38.7 Honest completion language
+
+Use these states separately:
+- **Roadmap complete to audited planning scope:** the programme scope and known requirement areas are captured.
+- **Specification drafted:** the ten supporting documents exist and have been verified in the repository.
+- **Specification approved:** blocking decisions and cross-document consistency have been reviewed and formally accepted.
+- **Implementation-ready:** prototypes, traceability, risk treatment, technical choices and independent review meet the defined gate, and the user approves the baseline.
+- **Built / tested / verified / released:** only when the corresponding implementation evidence and approvals exist.
+
+Do not describe Forge OS as 100% complete, implementation-ready, secure, production-ready or independently reviewed until the relevant evidence and gate are satisfied.

@@ -4,6 +4,8 @@
 **Related:** SPEC-03, SPEC-11, SPEC-14, SPEC-20–SPEC-28.
 
 ## 1. Purpose and authority
+
+This matrix covers only the 63 factory-level test IDs reserved in SPEC-21. Candidate reference-application behaviour has a separate 16-case register in SPEC-32; do not combine its T-APP identifiers with this factory-test count or treat either suite as a substitute for the other.
 This matrix links every reserved test ID in SPEC-21 to its requirement/control, proof stage, procedure source, minimum evidence and current readiness constraint. It is an index and completion-control document, not a test result, implementation approval, environment approval or execution authority.
 
 ## 2. Complete reserved-test mapping

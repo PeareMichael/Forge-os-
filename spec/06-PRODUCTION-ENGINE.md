@@ -53,3 +53,20 @@ For each supported archetype: clean build, repeat build, runtime launch, critica
 
 ## 14. Open decisions
 Sandbox/VM technology; worker hosting; supported frameworks/toolchains; package proxy; network policy; preview provider/origin; job queue; artifact registry; signing model; repair limits; cost ceilings. Decide from prototypes and threat review, not preference alone.
+
+
+## 15. Later platform factories and continued lifecycle
+
+The adapter contract is platform-neutral, but each production adapter must declare its own real toolchain and evidence requirements. The delivery sequence is fixed by product scope: Web Factory first, Android Factory second, Desktop Factory third.
+
+### Android adapter — later phase
+Must declare supported Android project types, SDK/build-tools/Gradle/JDK compatibility, dependency and network policy, build/test/package commands, emulator or device test strategy, APK/AAB output validation, signing configuration and key custody, install/launch/upgrade tests, permissions manifest review, artifact provenance and rollback/update path. Signing secrets must never enter model context or worker logs. APK/AAB generation is not considered successful until package integrity and installation/launch behaviour are verified in the declared test environment.
+
+### Desktop adapter — later phase
+Must declare supported operating systems and architectures, native toolchains, package formats/installers, dependency/runtime bundling, code-signing/notarisation applicability, installation/uninstallation/upgrade tests, OS permission model, compatibility matrix, artifact provenance and rollback path. Package creation alone is not proof of a working installable application.
+
+### Existing-project continuation
+Import adapters must identify repository/archive format, project root, toolchain and lockfiles; preserve the imported baseline; scan for secrets and unsafe build behaviour; identify unsupported components; and create a reviewable change plan. Imported projects use the same immutable snapshot, diff, build, runtime, test, repair, export and recovery contracts as greenfield projects.
+
+### Maintenance lifecycle
+A delivered project remains versioned and maintainable. Follow-up changes must be linked to issue/change requests, scoped and approved, tested against regression suites, built from a new immutable snapshot and recorded with before/after provenance. Rollback restores a known accepted revision; it must not erase audit evidence.

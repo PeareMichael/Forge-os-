@@ -61,3 +61,19 @@ D-013 remains a blocking decision for the final implementation baseline. Recomme
 The standing scope must not authorise deployment/publication, paid commitments beyond the agreed cap, credential expansion, destructive/irreversible operations, production-data changes, legal commitments or weakening of security controls. Those remain action-specific approval gates.
 
 This recommendation is aligned to the user's stated preference for Forge OS to be fully automated and for the assistant/factory to make routine technical and sequencing decisions. It is not yet an approved implementation authority grant. Validate the policy in the Phase 0 proof and freeze it only with the final baseline approval.
+
+
+## SPEC-14 proof-specific decisions
+
+The following decisions must be resolved before the production proof is executed. They are deliberately separated from routine engineering choices that Forge OS can make inside an approved scope.
+
+| ID | Decision | Recommended default for review | Evidence/approval required | Status |
+|---|---|---|---|---|
+| D-021 | Exact Phase 0 reference project and web archetype | One responsive client-side web application with meaningful state and several critical user journeys; avoid a static-only demo. Keep full-stack/database scope out unless the selected first-release archetype requires it. | Approve the reference brief, requirements, browser/accessibility target, data plan and acceptance tests. | Open — proof gate |
+| D-022 | Proof execution environment and provider | Prefer a disposable, isolated development environment using existing approved capability; do not assume a hosted SaaS provider or paid service. Compare local/managed isolated worker options against isolation, reproducibility, cost and operability. | Threat review, worker/preview isolation evidence, network policy, cleanup plan and explicit approval of any external account, credential or spend. | Open — proof gate |
+| D-023 | Numerical proof limits | Conservative bounded limits for wall-clock, worker resources, concurrency, dependency egress, repair attempts, changed files, preview lifetime and spend. | Exact limits, enforcement points and safe-stop tests recorded in the approved proof run sheet. | Open — proof gate |
+| D-024 | Independent proof verification | Separate execution context using fixed acceptance criteria; qualified specialist review for high-risk security claims. | Named verifier, independence boundary, evidence access and review criteria. | Open — proof gate |
+
+### Delegated routine decisions
+
+Once the user approves the proof baseline and bounded scope, routine choices such as implementation language/framework among compatible candidates, component libraries, task order, internal code patterns, ordinary test tooling and bounded repair methods should be delegated to Forge OS. It must record material choices and rationale, avoid repeated approval prompts for in-scope steps, and stop only at the documented authority, budget, security or product-decision boundaries. This is consistent with D-013's recommended graduated autonomy; it does not convert D-013 or D-021–D-024 into approved decisions.

@@ -250,3 +250,42 @@ If passed, use the evidence to finalise the Web Factory's first supported projec
 If failed or inconclusive, record the failing assumption, preserve evidence, revise the design or run the smallest safe follow-up experiment. Do not quietly widen scope or proceed as if the proof succeeded.
 
 Android Factory planning follows after the Web Factory production path is proven and its shared adapter contract is stable. Desktop Factory follows Android. Each requires its own toolchain, packaging, signing, installation, compatibility and verification proof.
+
+
+## 13. Proof run sheet template
+
+Complete this record before any execution. Blank fields are unresolved gates, not implied approvals.
+
+| Field | Value to record before execution |
+|---|---|
+| Proof run ID | Unique immutable identifier |
+| Proof owner | Named accountable owner |
+| Acceptance owner | Named person authorised to accept the proof outcome |
+| Independent verifier | Separate verifier and independence boundary |
+| Reference project | Approved project brief and archetype |
+| User problem and idea | Exact approved natural-language input |
+| Supported project matrix | Framework, language, toolchain, browser and version limits |
+| Requirements baseline | Version/hash and approval reference |
+| Design baseline | Version/hash and approval reference |
+| Source workspace | Exact repository/branch/workspace and protected paths |
+| Implementation scope | Allowed features, files, actions and explicit exclusions |
+| Worker environment | Provider/location, image digest, isolation profile and teardown |
+| Preview environment | Origin, network policy, TTL and teardown |
+| Dependency/network policy | Exact allowlist, proxy and data-transfer limits |
+| Credentials/data | Synthetic data and non-production secret references only |
+| Resource ceilings | CPU, memory, disk, concurrency and wall-clock limits |
+| Repair ceilings | Maximum attempts, changed files and permitted risk |
+| Spend ceiling | Explicit amount/currency or zero-spend limit and enforcement point |
+| Retention/cleanup | Logs, artifacts, project data and expiry/cleanup procedure |
+| Cancellation/emergency stop | Operator, mechanism and expected response |
+| Test suite | Versioned test IDs, expected outcomes and severity rules |
+| Evidence location | Durable repository/artifact references and access controls |
+| Approval references | Product, implementation, security, provider and spend approvals as applicable |
+
+## 14. Candidate reference application — recommendation only
+
+To make the first proof representative without requiring a complex backend, the recommended candidate is a small responsive project/task tracker web application. It should include a dashboard/list view, create/edit/complete task flows, status filtering/search, empty/error states and persistent test state. It should have enough interaction to prove real runtime behaviour, not just render a static landing page.
+
+The candidate must be refined into approved requirements and screen/interaction designs before use. It should use synthetic sample records, avoid authentication and external integrations for the first slice, and run entirely within the approved isolated preview. This recommendation does not determine the eventual Forge OS customer segment or limit the types of software Forge OS may create.
+
+A static website can be retained as a secondary smoke-test archetype, but it must not substitute for the interactive application proof. Full-stack/database, import-existing-project, Android and Desktop proofs remain separately scoped decisions or later phases.

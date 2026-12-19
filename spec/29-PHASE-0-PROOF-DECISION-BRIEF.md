@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Proof Decision Brief
 **Status:** Decision support only; no decisions made or execution authority granted  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-14, SPEC-15, SPEC-18, SPEC-23–SPEC-28
+**Related:** SPEC-11, SPEC-14, SPEC-15, SPEC-16, SPEC-18, SPEC-23–SPEC-30
 
 ## 1. Purpose and authority
 

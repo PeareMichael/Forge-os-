@@ -1718,7 +1718,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-24 | [Phase 0 Test Procedure and Evidence Protocol](spec/24-PHASE-0-TEST-PROCEDURE-EVIDENCE-PROTOCOL.md) | Defines repeatable case records, execution safety protocol, security procedure outlines, evidence bundles and readiness criteria; no tests executed |
 | SPEC-25 | [Phase 0 Functional Test Procedures](spec/25-PHASE-0-FUNCTIONAL-TEST-PROCEDURES.md) | Adds repeatable functional/lifecycle case outlines for FR-001–FR-026, linked NFRs, expected outcomes and negative assertions; planned only |
 | SPEC-26 | [Phase 0 Test Readiness and Deferred-Work Register](spec/26-PHASE-0-TEST-READINESS-AND-DEFERRED-WORK-REGISTER.md) | Assigns proposed accountable roles, completion evidence, triggers and safe deferral rules to remaining FR/SEC/NFR and proof-decision gaps; no authority granted |
-| SPEC-27 | [Phase 0 Test-to-Evidence Traceability Matrix](spec/27-PHASE-0-TEST-TO-EVIDENCE-TRACEABILITY-MATRIX.md) | Maps all 62 reserved test IDs to procedure sources, minimum evidence, readiness constraints and reporting dispositions |
+| SPEC-27 | [Phase 0 Test-to-Evidence Traceability Matrix](spec/27-PHASE-0-TEST-TO-EVIDENCE-TRACEABILITY-MATRIX.md) | Maps all 63 reserved test IDs to procedure sources, minimum evidence, readiness constraints and reporting dispositions |
 | SPEC-28 | [Phase 0 Proof Stage to Implementation Gate Crosswalk](spec/28-PHASE-0-PROOF-STAGE-TO-IMPLEMENTATION-GATE-CROSSWALK.md) | Maps proof stages P0–P10 to implementation gates G1–G10 while preserving their distinct semantics and acceptance authority |
 
 ### 38.3 Requirements traceability and decision control
@@ -1901,7 +1901,7 @@ SPEC-26 assigns proposed accountable roles, completion evidence and triggers to 
 
 ## 52. Phase 0 test-to-evidence traceability
 
-SPEC-27 maps all 62 reserved test IDs to current procedure sources, minimum evidence, readiness constraints and reporting dispositions. It is a traceability index, not evidence of test execution or readiness.
+SPEC-27 maps all 63 reserved test IDs to current procedure sources, minimum evidence, readiness constraints and reporting dispositions. It is a traceability index, not evidence of test execution or readiness.
 
 ## 53. Proof-stage to implementation-gate crosswalk
 

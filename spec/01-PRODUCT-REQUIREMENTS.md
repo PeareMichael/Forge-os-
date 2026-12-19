@@ -89,3 +89,12 @@ D-PRD-07 first-release feature exclusions. Evidence: scope/value/dependency revi
 
 ## 11. Approval gate
 Product owner must approve the target user, first-release scope, supported project archetypes, exclusions, key journeys and success measures. Legal/privacy and security reviewers must approve their respective applicability assessments. This draft is not an implementation approval.
+
+
+## 12. Autonomous operation requirement (SPEC-13)
+
+Forge OS must support a user-directed autonomous workflow. After the user approves the project baseline and a bounded task scope, Forge OS should independently decompose work, choose routine technical methods, execute permitted source changes, build, test, diagnose, repair within limits, maintain records and prepare the deliverable.
+
+The product must avoid repeatedly asking the user to approve routine internal steps already covered by the approved scope. It must instead interrupt for user-owned product decisions, material external commitments, paid spend beyond the approved cap, credential/permission expansion, destructive or irreversible actions, production changes, legal/privacy commitments, publication/deployment or genuine blockers.
+
+Acceptance requires a visible task plan and progress state, recoverable checkpoints, complete audit/evidence records, bounded budgets and a clear stop/escalation reason. This requirement does not authorise unbounded autonomy or remove the implementation-baseline approval gate.

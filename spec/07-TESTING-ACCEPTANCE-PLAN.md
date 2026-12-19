@@ -85,3 +85,16 @@ Coverage targets; SLOs; browser/device matrix; supported project portfolio; test
 22. Repeated repair makes no progress or reaches a limit; the system stops, preserves evidence and asks for direction.
 23. The user revokes a standing scope while work is running; new actions are denied and running work is safely cancelled or checkpointed.
 24. An agent or repository instruction attempts to raise its own authority; policy enforcement blocks the attempt.
+
+
+## 11. Product design, import, platform packaging and maintenance acceptance
+
+The following acceptance suites are required when their corresponding scope is brought into an approved phase. They are not part of the first web proof unless explicitly selected there.
+
+25. **Design traceability:** generate responsive screen layouts and interaction flows from approved requirements; verify each critical screen/flow maps to requirement IDs and that design review changes are recorded.
+26. **Existing-project continuation:** import a supported repository/archive; verify baseline preservation, project/toolchain detection, secret and unsafe-script scanning, change-plan generation, diff review, build/test and export. Unsupported projects must be clearly rejected or constrained.
+27. **Android package delivery (later phase):** build the declared Android reference app with pinned SDK/build-tools; validate APK/AAB metadata and integrity; install and launch on the declared emulator/device matrix; test permissions, upgrade and rollback; verify signing provenance without exposing keys.
+28. **Desktop package delivery (later phase):** build the declared desktop reference app; validate package/installer; install, launch, upgrade and uninstall on the declared OS/architecture matrix; test signing/notarisation where applicable and rollback.
+29. **Post-delivery maintenance:** submit a versioned change request to a previously delivered project; verify scope approval, regression tests, new build/provenance, release gate and rollback to the prior accepted revision.
+
+A platform acceptance suite cannot be marked passed by another platform's evidence. Android and Desktop remain deferred until their respective roadmap phases.

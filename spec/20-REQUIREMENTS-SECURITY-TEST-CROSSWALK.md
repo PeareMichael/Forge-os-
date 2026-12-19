@@ -9,18 +9,11 @@ Convert the existing requirements and traceability material into a practical Pha
 
 This is not a replacement for the full requirement definitions in SPEC-01/SPEC-03, the test strategy in SPEC-07 or the traceability register in SPEC-12. It is a controlled gap register and proposed normalisation plan.
 
-## 2. High-priority finding: security ID namespace mismatch
+## 2. Canonical security identifier status
 
-**SPEC-03 and SPEC-12 assign different meanings to the same SEC identifiers.** SPEC-03 defines SEC-001 through SEC-017 as its security requirement set. SPEC-12 currently maps SEC-001 through SEC-012 with a different sequence and grouping. For example, SPEC-03 SEC-002 is server-side authorization while SPEC-12 SEC-002 is project/tenant isolation; SPEC-03 SEC-003 is project/tenant isolation while SPEC-12 SEC-003 is worker isolation. This makes references ambiguous and can cause tests to appear to cover the wrong control.
+The earlier SEC identifier namespace mismatch between SPEC-03 and SPEC-12 was corrected in the current register: SPEC-03 is canonical for SEC-001–SEC-017, and SPEC-12 §4 now mirrors those names and meanings. SPEC-21 reserves stable test IDs against that canonical mapping.
 
-**Required correction before baseline approval:**
-1. Treat SPEC-03's explicitly defined SEC-001–SEC-017 names as the canonical security IDs unless the product owner approves a deliberate renumbering.
-2. Revise SPEC-12's security table to use those exact IDs and names, rather than its current alternate numbering.
-3. Add stable test IDs to each canonical control and link them to threats, design components, relevant ADRs and proof stages.
-4. Search all documents for SEC-ID references and update them atomically; do not silently reinterpret an existing identifier.
-5. Re-fetch and compare the revised documents after commit.
-
-No security requirement is considered fully traceable until this is corrected.
+This correction is documentary only. It does not demonstrate that any security control is implemented or effective. Before baseline approval, re-fetch all dependent documents and verify the mapping remains consistent; do not reuse a SEC identifier for a different control.
 
 ## 3. Functional requirement crosswalk
 
@@ -109,10 +102,10 @@ Before baseline approval, the following work is required:
 ## 7. Current status and next action
 
 - Requirements: specified in draft documents; product scope and first supported archetype not yet approved.
-- Security controls: defined in SPEC-03; SPEC-12 security ID mismatch requires correction.
+- Security controls: defined in SPEC-03; SPEC-12 has been aligned to the canonical IDs; implementation/effectiveness remain unproved.
 - Test strategy: defined in SPEC-07; individual test IDs and evidence paths not yet populated.
 - Traceability: initial map in SPEC-12; not complete or executed.
 - Proof: stages planned in SPEC-14/SPEC-18; no stage executed.
 - Implementation: not authorised; no application source changes or builds.
 
-Next action: correct the SEC namespace mismatch in SPEC-12, then create a stable test-ID register and complete the in-scope Phase 0 coverage map.
+Next action: maintain canonical SEC-ID consistency and complete executable test/evidence mappings for the approved Phase 0 subset.

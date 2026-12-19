@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** thirty-one supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** thirty-two supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1723,6 +1723,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-29 | [Phase 0 Proof Decision Brief](spec/29-PHASE-0-PROOF-DECISION-BRIEF.md) | Decision-ready options, recommended directions, evidence requirements and dependency order for D-013 and D-021–D-024; no decisions or authority granted |
 | SPEC-30 | [Web Factory ADR Review and Decision Sequence](spec/30-WEB-FACTORY-ADR-REVIEW-AND-DECISION-SEQUENCE.md) | Reviews ADR-001–014, distinguishes blockers from safe deferrals and sequences evidence-led decisions; no ADR accepted |
 | SPEC-31 | [Phase 0 Reference Application Brief (Draft)](spec/31-PHASE-0-REFERENCE-APPLICATION-BRIEF-DRAFT.md) | Candidate Forge Board workload, scope, user journeys, fixtures and proposed acceptance criteria for D-021 review; not approved |
+| SPEC-32 | [Phase 0 Reference Application Test Register and Procedures](spec/32-PHASE-0-REFERENCE-APPLICATION-TEST-REGISTER-AND-PROCEDURES.md) | Defines 16 candidate-application tests, synthetic fixtures, procedures, evidence and factory-test separation; all Draft |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1921,3 +1922,7 @@ SPEC-30 reviews ADR-001–ADR-014, identifies hard blockers for the first real b
 ## 56. Phase 0 reference application brief
 
 SPEC-31 proposes Forge Board, a small single-user project/task web application, as the concrete workload for D-021 review. It defines proposed scope, exclusions, journeys, synthetic fixtures, quality coverage and approval prerequisites. It is a candidate only: D-021 remains Open, and SPEC-23 remains NOT READY FOR IMPLEMENTATION APPROVAL. No source changes, builds, untrusted execution, services, spend or deployment are authorised.
+
+## 57. Reference-application test suite
+
+SPEC-32 defines 16 application-level test cases for the candidate Forge Board journeys, deterministic synthetic fixture proposals, procedures and evidence expectations. These are distinct from the 63 factory-level test IDs in SPEC-21. All application tests remain Draft; none is Ready or executed. The application test plan does not prove factory security/isolation or authorise source changes, builds or untrusted execution.

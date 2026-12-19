@@ -3,6 +3,10 @@
 **Version:** 0.1  
 **Related:** SPEC-11, SPEC-14, SPEC-15, SPEC-16, SPEC-18, SPEC-23–SPEC-30
 
+## Reference application candidate
+
+SPEC-31 now contains the proposed Forge Board reference-application brief for D-021 review. It is a candidate only and does not close D-021 or authorise implementation. Review or amend the scope, journeys, synthetic fixtures, browser/accessibility target and acceptance criteria before selecting the Phase 0 workload.
+
 ## 1. Purpose and authority
 
 This brief turns the remaining user-owned proof decisions into bounded, comparable choices. It records recommended defaults and the evidence needed to make each decision. It does not approve a reference project, provider, spend, credentials, numerical limits, verifier or implementation baseline. D-013 and D-021–D-024 remain Open in SPEC-11 until explicitly decided by the user.

@@ -52,3 +52,12 @@ ID; question; why it matters; options; current recommendation (if evidence suppo
 
 ## Decision freeze gate
 No implementation baseline is frozen while a blocking decision remains open. Some decisions may be deferred only if the first-release scope demonstrably does not depend on them and the deferral is recorded with an owner and trigger.
+
+
+## SPEC-13 automation alignment — recommended position
+
+D-013 remains a blocking decision for the final implementation baseline. Recommended direction: **graduated, bounded autonomy inside a user-approved project/task scope**. The user should not have to approve every routine file edit once the relevant baseline, allowed task classes, workspace, limits and acceptance criteria have been approved. Forge OS may plan, implement, test and perform bounded repair within those limits, recording every material action.
+
+The standing scope must not authorise deployment/publication, paid commitments beyond the agreed cap, credential expansion, destructive/irreversible operations, production-data changes, legal commitments or weakening of security controls. Those remain action-specific approval gates.
+
+This recommendation is aligned to the user's stated preference for Forge OS to be fully automated and for the assistant/factory to make routine technical and sequencing decisions. It is not yet an approved implementation authority grant. Validate the policy in the Phase 0 proof and freeze it only with the final baseline approval.

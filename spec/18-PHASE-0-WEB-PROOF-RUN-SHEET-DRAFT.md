@@ -21,8 +21,8 @@ This is a prefilled planning draft. It does not authorise source changes, builds
 | Later platforms | Android second; Desktop third | Established sequence; excluded from this proof |
 | Proof outcome | Real idea-to-working-web-application lifecycle, not code-only or mocked build | Established requirement |
 | Architecture direction | Modular-monolith control plane; separate isolated execution workers; separate constrained preview; durable orchestration; artifact/evidence plane | Recommended, not ADR-frozen |
-| Reference application | Responsive interactive project/task tracker | Candidate recommendation only |
-| Candidate interactions | Dashboard/list; create/edit/complete; status filtering/search; empty/error states; persistent test state | Proposed brief; needs user review |
+| Reference application | Forge Board — single-user responsive project/task web app with synthetic persistent state; proposed scope and journeys in SPEC-31 | Candidate only; D-021 remains Open |
+| Candidate interactions | Project dashboard/detail; project/task create/edit; complete/reopen; search/status filters; validation and recoverable storage errors; reload persistence; versioned application-data import/export | Proposed SPEC-31 journeys J1–J6; requires user approval and executable case mapping |
 | Data | Synthetic/non-production records only | Required constraint |
 | Authentication | Exclude from first slice unless approved requirements prove it essential | Recommended scope reduction |
 | External integrations | Exclude unless separately approved and essential | Proposed exclusion |
@@ -43,7 +43,7 @@ The following values must not be guessed. They remain blocked until selected, ev
 | Proof owner | Named accountable owner | Not formally assigned |
 | Acceptance owner | Named person authorised to accept result | Not recorded |
 | Independent verifier | Named verifier, independence boundary and review criteria | D-024 open |
-| Approved reference brief | Exact user problem, requirements, journeys, design and exclusions | D-021 open |
+| Approved reference brief | SPEC-31 Forge Board candidate or user-amended alternative; exact requirements, journeys, design, exclusions and test matrix | D-021 open; SPEC-31 is not approved |
 | Supported archetype | Exact framework/runtime/toolchain and supported version | Not selected |
 | Browser/viewport matrix | Exact supported browsers, versions and viewport coverage | Not selected |
 | Accessibility target | Exact target and manual/automated evidence plan | Proposed baseline requires approval |
@@ -92,7 +92,7 @@ Use the stage definitions and pass criteria in SPEC-14. The run must record the 
 
 Before changing any state from draft/not authorised:
 
-- [ ] User approves the exact reference project brief, requirements, design and exclusions (D-021).
+- [ ] User reviews and explicitly approves or amends SPEC-31 (or selects an alternative), including requirements, journeys, design, exclusions, browser/accessibility matrix and acceptance tests (D-021).
 - [ ] User approves the proof environment and any external account, provider, data transfer or spend (D-022).
 - [ ] Worker isolation and host threat assumptions have sufficient prototype and independent review evidence (ADR-005).
 - [ ] Dependency/network policy is defined and tested (ADR-006).

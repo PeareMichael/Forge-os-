@@ -103,3 +103,20 @@ Every executed test must record:
 ## 6. Current status and next step
 
 All IDs are planned identifiers. No test implementation, test run, pass result or proof evidence is claimed. Select the reference project and bounded scope, then turn applicable rows into executable cases with approved environments, measurable assertions and evidence destinations.
+
+## 7. Provisional non-functional test identifiers
+
+SPEC-12 groups the non-functional requirements but does not yet define stable individual NFR IDs. The following provisional test identifiers are reserved by SPEC-22 and listed here for a single test catalogue. They remain planned and require measurable acceptance criteria before Ready status.
+
+| Test ID | NFR group | Planned assertion | Status / dependency |
+|---|---|---|---|
+| T-NFR-REL-01 | NFR-REL Reliability/recovery | Measure interruption recovery, idempotency and data integrity against the approved workload | Planned; criteria and thresholds required |
+| T-NFR-PERF-01 | NFR-PERF Performance | Measure API/job/build/preview performance against a declared reference workload | Planned; thresholds must come from prototype evidence |
+| T-NFR-COST-01 | NFR-COST Cost/quotas | Record preflight estimate and measured resource consumption; enforce approved hard stops | Planned; numerical limits depend on D-023 |
+| T-NFR-ACC-01 | NFR-ACC Accessibility | Assess the declared conformance target with automated and manual checks | Planned; target and methods require approval |
+| T-NFR-COMP-01 | NFR-COMP Compatibility | Verify the declared browser, runtime and toolchain compatibility matrix | Planned; supported matrix must be declared |
+| T-NFR-OPS-01 | NFR-OPS Operations | Verify job observability, truthful failure state, safe stop and recovery instructions | Planned; production SLO/support deferred |
+| T-NFR-PORT-01 | NFR-PORT Portability | Verify export/import completeness, digest comparison and unsupported-content reporting | Planned |
+| T-NFR-PRIV-01 | NFR-PRIV Privacy | Verify minimisation, access, retention, deletion and export against the approved data plan | Planned; retention policy required |
+
+These identifiers do not replace the canonical security tests T-SEC001-01 through T-SEC017-02. NFR-SEC is covered by those security test families. No NFR test is implemented or executed by reserving an identifier.

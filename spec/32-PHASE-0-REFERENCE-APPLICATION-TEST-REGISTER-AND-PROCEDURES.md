@@ -34,24 +34,24 @@ Each execution record must contain:
 
 ## 3. Application test catalogue
 
-| Test ID | SPEC-31 journey / area | Primary assertion | Status |
+| Test ID | Requirement | SPEC-31 journey / area | Primary assertion | Status |
 |---|---|---|---|
-| T-APP-001 | J1 — Empty dashboard | First-use empty state is clear; no phantom project is shown | Draft |
-| T-APP-002 | J1 — Create project | Valid project creates once, receives stable identity and displays submitted values | Draft |
-| T-APP-003 | J1 — Project validation | Blank/whitespace-only project name is rejected; no record is created | Draft |
-| T-APP-004 | J1 — Reload persistence | Committed project remains with same identity and values after reload | Draft |
-| T-APP-005 | J2 — Create task | Valid task belongs to selected project and appears once | Draft |
-| T-APP-006 | J2 — Edit task | Edit changes only the selected task; identity and relationships remain stable | Draft |
-| T-APP-007 | J2 — Complete/reopen | Status transitions and project summary are consistent and persist | Draft |
-| T-APP-008 | J3 — Search | Exact/partial search returns matching titles and excludes non-matches | Draft |
-| T-APP-009 | J3 — Status filters | Each status filter and combined search/filter behave consistently; clear restores all | Draft |
-| T-APP-010 | J4 — Storage failure | Failed write is not reported as saved; prior committed state is preserved | Draft |
-| T-APP-011 | J5 — Export | Export contains documented version, projects, tasks and valid relationships | Draft |
-| T-APP-012 | J5 — Valid import | Valid export imports into clean state with equivalent supported records and relationships | Draft |
-| T-APP-013 | J5 — Invalid import | Malformed, unsupported, duplicate-ID or orphan-reference payload is rejected before replacement | Draft |
-| T-APP-014 | J5 — Import cancellation/replacement | Cancel leaves current state unchanged; replacement occurs only after explicit confirmation | Draft |
-| T-APP-015 | J6 — Keyboard and semantics | Core journeys are operable by keyboard with names, labels and logical visible focus | Draft |
-| T-APP-016 | J6 — Responsive and feedback | Approved viewports remain usable; validation, status and error feedback are perceivable | Draft |
+| T-APP-001 | AR-001 | J1 — Empty dashboard | First-use empty state is clear; no phantom project is shown | Draft |
+| T-APP-002 | AR-002 | J1 — Create project | Valid project creates once, receives stable identity and displays submitted values | Draft |
+| T-APP-003 | AR-003 | J1 — Project validation | Blank/whitespace-only project name is rejected; no record is created | Draft |
+| T-APP-004 | AR-004 | J1 — Reload persistence | Committed project remains with same identity and values after reload | Draft |
+| T-APP-005 | AR-005 | J2 — Create task | Valid task belongs to selected project and appears once | Draft |
+| T-APP-006 | AR-006 | J2 — Edit task | Edit changes only the selected task; identity and relationships remain stable | Draft |
+| T-APP-007 | AR-007 | J2 — Complete/reopen | Status transitions and project summary are consistent and persist | Draft |
+| T-APP-008 | AR-008 | J3 — Search | Exact/partial search returns matching titles and excludes non-matches | Draft |
+| T-APP-009 | AR-009 | J3 — Status filters | Each status filter and combined search/filter behave consistently; clear restores all | Draft |
+| T-APP-010 | AR-010 | AR-010 | J4 — Storage failure | Failed write is not reported as saved; prior committed state is preserved | Draft |
+| T-APP-011 | AR-011 | J5 — Export | Export contains documented version, projects, tasks and valid relationships | Draft |
+| T-APP-012 | AR-012 | J5 — Valid import | Valid export imports into clean state with equivalent supported records and relationships | Draft |
+| T-APP-013 | AR-013 | J5 — Invalid import | Malformed, unsupported, duplicate-ID or orphan-reference payload is rejected before replacement | Draft |
+| T-APP-014 | AR-014 | J5 — Import cancellation/replacement | Cancel leaves current state unchanged; replacement occurs only after explicit confirmation | Draft |
+| T-APP-015 | AR-015 | J6 — Keyboard and semantics | Core journeys are operable by keyboard with names, labels and logical visible focus | Draft |
+| T-APP-016 | AR-016 | J6 — Responsive and feedback | Approved viewports remain usable; validation, status and error feedback are perceivable | Draft |
 
 ## 4. Deterministic fixture set
 
@@ -157,14 +157,14 @@ Use synthetic values only. The storage-failure seam must be test-only, explicitl
 
 ## 6. Application test-to-factory traceability
 
-| Application tests | SPEC-31 journey | Factory-level supporting tests | Boundary |
+| Application tests | Candidate requirements | SPEC-31 journey | Factory-level supporting tests | Boundary |
 |---|---|---|---|
-| T-APP-001–004 | J1 | T-FR006-01, T-FR007-01, T-FR009-01 | Factory preview/test lifecycle does not replace application behaviour assertions |
-| T-APP-005–007 | J2 | T-FR006-01, T-FR007-01 | Application CRUD/status behaviour must be asserted directly |
-| T-APP-008–009 | J3 | T-FR007-01 | Factory must run tests; application suite defines search/filter correctness |
+| T-APP-001–004 | AR-001–004 | J1 | T-FR006-01, T-FR007-01, T-FR009-01 | Factory preview/test lifecycle does not replace application behaviour assertions |
+| T-APP-005–007 | AR-005–007 | J2 | T-FR006-01, T-FR007-01 | Application CRUD/status behaviour must be asserted directly |
+| T-APP-008–009 | AR-008–009 | J3 | T-FR007-01 | Factory must run tests; application suite defines search/filter correctness |
 | T-APP-010 | J4 | T-FR007-01, T-FR014-01, T-SEC001-01 | Application persistence failure is distinct from factory quota/policy stop |
-| T-APP-011–014 | J5 | T-FR010-01, T-FR010-02, T-NFR-PORT-01 | App data transfer is not factory project/artifact export/import |
-| T-APP-015–016 | J6 | T-FR013-01, T-NFR-ACC-01, T-NFR-COMP-01 | Application UI conformance is measured separately from factory UI/accessibility |
+| T-APP-011–014 | AR-011–014 | J5 | T-FR010-01, T-FR010-02, T-NFR-PORT-01 | App data transfer is not factory project/artifact export/import |
+| T-APP-015–016 | AR-015–016 | J6 | T-FR013-01, T-NFR-ACC-01, T-NFR-COMP-01 | Application UI conformance is measured separately from factory UI/accessibility |
 
 ## 7. Evidence bundle
 

@@ -68,7 +68,29 @@ A design document alone is not evidence that these controls work. If the approve
 
 Every deferral must name an owner role, trigger, consequence, target gate and latest safe decision point. "Not needed yet" alone is not a sufficient deferral.
 
-## 5. ADR acceptance record requirements
+## 5. ADR-to-requirement and test traceability
+
+The following links make the review auditable against the existing requirement and test registers. A linked test ID is a planned case, not evidence of implementation or execution.
+
+| ADR | Primary requirement/security links | Planned test links |
+|---|---|---|
+| ADR-001 — Trust zones | FR-006, FR-007; SEC-004, SEC-005, SEC-009 | T-SEC004-01, T-SEC004-02, T-SEC005-01, T-SEC005-02, T-SEC009-01, T-SEC009-02 |
+| ADR-002 — Identity and account model | FR-001, FR-002; SEC-002, SEC-003 | T-FR001-01, T-FR002-01, T-SEC002-01, T-SEC003-01 |
+| ADR-003 — Control-plane stack | FR-002, FR-013, FR-016; NFR-PERF, NFR-COMP, NFR-OPS | T-FR002-01, T-FR013-01, T-FR016-01, T-NFR-PERF-01, T-NFR-COMP-01, T-NFR-OPS-01 |
+| ADR-004 — Durable state, queue and artifacts | FR-011, FR-012, FR-014; SEC-013; NFR-REL, NFR-PORT | T-FR011-01, T-FR012-01, T-FR014-01, T-SEC013-01, T-NFR-REL-01, T-NFR-PORT-01 |
+| ADR-005 — Worker isolation | FR-006, FR-007; SEC-004, SEC-011, SEC-015 | T-SEC004-01, T-SEC004-02, T-SEC011-01, T-SEC015-01 |
+| ADR-006 — Dependency egress | FR-006, FR-007; SEC-009, SEC-006 | T-SEC009-01, T-SEC009-02, T-SEC006-02 |
+| ADR-007 — Preview isolation | FR-007; SEC-005, SEC-006 | T-SEC005-01, T-SEC005-02, T-SEC006-02 |
+| ADR-008 — Source workspace/versioning | FR-004, FR-005, FR-014; SEC-010 | T-FR004-01, T-FR005-01, T-FR014-01, T-SEC010-01 |
+| ADR-009 — AI provider/model adapter | FR-002, FR-003, FR-019; SEC-017; NFR-COST, NFR-PRIV | T-FR002-01, T-FR003-01, T-FR019-01, T-SEC017-01, T-SEC017-02, T-NFR-COST-01, T-NFR-PRIV-01 |
+| ADR-010 — Secrets/key management | SEC-006, SEC-016 | T-SEC006-01, T-SEC006-02, T-SEC016-01 |
+| ADR-011 — Backup/recovery | FR-014, FR-015; SEC-013; NFR-REL | T-FR014-01, T-FR015-01, T-SEC013-01, T-NFR-REL-01 |
+| ADR-012 — Observability/retention | FR-016, FR-017; SEC-008, SEC-016; NFR-OPS, NFR-PRIV | T-FR016-01, T-FR017-01, T-SEC008-01, T-SEC016-01, T-NFR-OPS-01, T-NFR-PRIV-01 |
+| ADR-013 — Artifact/provenance | FR-005, FR-009, FR-010; SEC-010 | T-FR005-01, T-FR009-01, T-FR010-01, T-SEC010-01, T-NFR-PORT-01 |
+| ADR-014 — Hosting/deployment/region | FR-016, FR-017; SEC-016; NFR-COST, NFR-PRIV, NFR-OPS | T-FR016-01, T-FR017-01, T-SEC016-01, T-NFR-COST-01, T-NFR-PRIV-01, T-NFR-OPS-01 |
+
+## 6. ADR acceptance record requirements
+
 
 For each ADR, record:
 - Exact decision and scope, including what is not being decided.

@@ -29,22 +29,29 @@ Every requirement must have: stable ID; source; rationale; priority; scope; owne
 | FR-015 | Account and project access boundaries | SPEC-02, SPEC-03, SPEC-04 | Cross-project/tenant access and privilege escalation tests | Specified |
 | FR-016 | Support and operations | SPEC-01, SPEC-09, SPEC-10 | Incident exercise, support access audit and restore runbook | Specified |
 
-## 4. Initial security requirement map
+## 4. Canonical security requirement map
+
+The security identifiers and names in this table follow SPEC-03 §6 exactly. Do not reuse these IDs for different controls. Each control requires stable test-case IDs and evidence links before implementation approval.
 
 | Requirement ID | Control objective | Design reference | Verification evidence |
 |---|---|---|---|
-| SEC-001 | Default deny and server-side policy | SPEC-02, SPEC-03, SPEC-05 | Unauthorized-action and policy bypass tests |
-| SEC-002 | Project/tenant isolation | SPEC-03, SPEC-04 | Cross-scope negative tests |
-| SEC-003 | Untrusted worker isolation | SPEC-02, SPEC-03, SPEC-06 | Escape attempts, host access and cross-job tests |
-| SEC-004 | Preview isolation | SPEC-02, SPEC-03, SPEC-06 | SSRF, private-network, origin and cross-preview tests |
-| SEC-005 | Secret protection | SPEC-03, SPEC-04, SPEC-06 | Canary secret exfiltration, log/cache/artifact scans |
-| SEC-006 | Scoped, non-replayable approvals | SPEC-04, SPEC-05 | Expiry, target substitution, replay and revocation tests |
-| SEC-007 | Supply-chain and artifact integrity | SPEC-03, SPEC-06, SPEC-07 | SBOM/provenance/signature/digest verification |
-| SEC-008 | Abuse and resource controls | SPEC-03, SPEC-06, SPEC-09 | Quota exhaustion, cost abuse and containment tests |
-| SEC-009 | Audit integrity | SPEC-02, SPEC-04 | Tamper attempt, completeness and access-control tests |
-| SEC-010 | Recovery and backup security | SPEC-03, SPEC-04, SPEC-08 | Restore, backup compromise and deletion lifecycle tests |
-| SEC-011 | AI/tool adversarial resilience | SPEC-03, SPEC-05, SPEC-07 | Prompt injection, tool poisoning and privilege-boundary tests |
-| SEC-012 | Vulnerability and incident response | SPEC-03, SPEC-09, SPEC-10 | Tabletop exercise, disclosure workflow and remediation retest |
+| SEC-001 | Deny by default | SPEC-02, SPEC-03, SPEC-05 | Unknown action, missing policy and policy failure deny with no side effect |
+| SEC-002 | Server-side authorization | SPEC-02, SPEC-03, SPEC-04 | Direct-object reference, forged project ID, API bypass and privilege escalation tests |
+| SEC-003 | Project/tenant isolation | SPEC-03, SPEC-04 | Cross-project/tenant data, cache, object-store and worker isolation tests |
+| SEC-004 | Worker isolation | SPEC-02, SPEC-03, SPEC-06 | Escape attempts, host/socket/mount access and cross-job containment tests |
+| SEC-005 | Preview isolation | SPEC-02, SPEC-03, SPEC-06 | SSRF, private-network, metadata, origin/cookie and cross-preview tests |
+| SEC-006 | Secret broker and redaction | SPEC-03, SPEC-04, SPEC-06 | Canary secret absent from model context, logs, cache, artifacts and unauthorised egress |
+| SEC-007 | Scoped approvals | SPEC-04, SPEC-05 | Scope/target substitution, replay, expiry and revocation tests |
+| SEC-008 | Immutable audit evidence | SPEC-02, SPEC-04 | Tamper, deletion/reordering, completeness and access-control tests |
+| SEC-009 | Dependency/network policy | SPEC-03, SPEC-06 | Egress denial, package integrity/confusion and exfiltration tests |
+| SEC-010 | Signed/provenance-aware artifacts | SPEC-03, SPEC-06, SPEC-07 | Artifact digest, provenance, source-revision and signature validation |
+| SEC-011 | Quotas and abuse controls | SPEC-03, SPEC-06, SPEC-09 | CPU/memory/disk/time/concurrency/bytes/repair/spend enforcement tests |
+| SEC-012 | Vulnerability management | SPEC-03, SPEC-09, SPEC-10 | Finding intake, severity, remediation, retest and exception-expiry evidence |
+| SEC-013 | Backup/restore security | SPEC-03, SPEC-04, SPEC-08 | Backup access/tamper tests, restore drill and deletion lifecycle |
+| SEC-014 | Admin/support controls | SPEC-03, SPEC-09, SPEC-10 | Just-in-time access, reason/ticket, expiry, minimisation and audit |
+| SEC-015 | Security event response | SPEC-03, SPEC-09, SPEC-10 | Kill switch, evidence preservation, credential revocation and escalation exercise |
+| SEC-016 | Privacy by design | SPEC-01, SPEC-03, SPEC-04 | Minimisation, purpose, retention, deletion and data export checks |
+| SEC-017 | AI/tool adversarial resistance | SPEC-03, SPEC-05, SPEC-07 | Prompt injection, tool poisoning, schema abuse, authority escalation and provider drift tests |
 
 ## 5. Non-functional requirement groups
 - NFR-SEC: confidentiality, integrity, isolation, authorization and secure defaults.

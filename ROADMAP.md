@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** nineteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** twenty supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1712,7 +1712,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-13 | [Autonomous Development Specification](spec/13-AUTONOMOUS-DEVELOPMENT-SPECIFICATION.md) | End-to-end automation levels, delegated decisions, orchestration, bounded execution/repair, evidence, continuity and stop conditions |
 | SPEC-14 | [Autonomous Production Proof Plan](spec/14-AUTONOMOUS-PRODUCTION-PROOF-PLAN.md) | Ordered Phase 0 proof from idea through design, real web build/runtime, testing, bounded repair, rebuild/retest, export, clean re-import and independent verification |
 | SPEC-15 | [Web Factory Implementation Baseline Proposal](spec/15-WEB-FACTORY-IMPLEMENTATION-BASELINE.md) | Bounded first Web Factory vertical-slice scope, logical architecture, delegated routine defaults, implementation order, acceptance gates and approval boundaries |
-| SPEC-16 | [Web Factory Architecture Decision Pack](spec/16-WEB-FACTORY-ARCHITECTURE-DECISION-PACK.md) | Required ADRs, recommended architecture direction, technical candidate defaults, high-risk prototype evidence and implementation-freeze gate |\n| SPEC-17 | [Baseline Decision Ledger](spec/17-BASELINE-DECISION-LEDGER.md) | Consolidated product constraints, recommended defaults, evidence gates, user-owned approvals, delegated routine decisions, deferrals and implementation approval condition |\n| SPEC-18 | [Phase 0 Web Proof Run Sheet Draft](spec/18-PHASE-0-WEB-PROOF-RUN-SHEET-DRAFT.md) | Prefilled execution-readiness record with grounded scope, unresolved safety-critical fields, proof stages, approvals and safe-stop conditions |\n| SPEC-19 | [Cross-Document Consistency Review](spec/19-CROSS-DOCUMENT-CONSISTENCY-REVIEW.md) | Reviews alignment across product, architecture, security, permissions, autonomy, production, testing, traceability, decisions and proof readiness |
+| SPEC-16 | [Web Factory Architecture Decision Pack](spec/16-WEB-FACTORY-ARCHITECTURE-DECISION-PACK.md) | Required ADRs, recommended architecture direction, technical candidate defaults, high-risk prototype evidence and implementation-freeze gate |\n| SPEC-17 | [Baseline Decision Ledger](spec/17-BASELINE-DECISION-LEDGER.md) | Consolidated product constraints, recommended defaults, evidence gates, user-owned approvals, delegated routine decisions, deferrals and implementation approval condition |\n| SPEC-18 | [Phase 0 Web Proof Run Sheet Draft](spec/18-PHASE-0-WEB-PROOF-RUN-SHEET-DRAFT.md) | Prefilled execution-readiness record with grounded scope, unresolved safety-critical fields, proof stages, approvals and safe-stop conditions |\n| SPEC-19 | [Cross-Document Consistency Review](spec/19-CROSS-DOCUMENT-CONSISTENCY-REVIEW.md) | Reviews alignment across product, architecture, security, permissions, autonomy, production, testing, traceability, decisions and proof readiness |\n| SPEC-20 | [Requirements, Security and Test Crosswalk](spec/20-REQUIREMENTS-SECURITY-TEST-CROSSWALK.md) | Maps FR-001–FR-026 and canonical SEC-001–SEC-017 to proof stages, evidence and pre-approval normalisation work |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1767,7 +1767,7 @@ No application source-code implementation, production build, deployment or publi
 
 Use these states separately:
 - **Roadmap complete to audited planning scope:** the programme scope and known requirement areas are captured.
-- **Specification drafted:** the nineteen supporting documents exist and have been verified in the repository.
+- **Specification drafted:** the twenty supporting documents exist and have been verified in the repository.
 - **Specification approved:** blocking decisions and cross-document consistency have been reviewed and formally accepted.
 - **Implementation-ready:** prototypes, traceability, risk treatment, technical choices and independent review meet the defined gate, and the user approves the baseline.
 - **Built / tested / verified / released:** only when the corresponding implementation evidence and approvals exist.
@@ -1847,3 +1847,12 @@ SPEC-19 records the planning-set consistency review. It found no direct contradi
 The review also identifies remaining readiness work: stable test IDs and requirement-to-evidence links, individual ADR status records, resolution or safe deferral of D-021–D-024, numerical proof limits, evidence for worker/preview/network boundaries, and an independent verifier. The review is documentary only; it is not an implementation, penetration test, architecture approval or proof result.
 
 SPEC-19 does not authorise application source changes, builds, untrusted execution, external connections, credentials, spending, production access or deployment. The user-approved bounded implementation baseline remains the required gate.
+
+
+## 45. Requirements, security and test crosswalk
+
+SPEC-20 consolidates the Phase 0 requirement-to-proof view for FR-001–FR-026 and the canonical security controls. During this work a real traceability defect was identified: SPEC-03 and SPEC-12 had assigned different meanings to overlapping SEC identifiers. SPEC-12 has now been corrected to use the exact SEC-001–SEC-017 names and meanings defined in SPEC-03 §6.
+
+This is a documentary identifier correction, not evidence that the controls are implemented or tested. The remaining work is to assign stable test-case IDs, complete requirement-to-test/evidence links, identify in-scope/deferred/excluded requirements and attach owners and measurable acceptance criteria. SPEC-20 records the required steps and the current honest status.
+
+No implementation authority is created by the crosswalk or the identifier correction.

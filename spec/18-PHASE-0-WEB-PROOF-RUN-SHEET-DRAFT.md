@@ -6,7 +6,7 @@
 
 ## 1. Run disposition
 
-<badge>NOT AUTHORISED TO EXECUTE</badge>
+**NOT AUTHORISED TO EXECUTE**
 
 This is a prefilled planning draft. It does not authorise source changes, builds, untrusted code execution, external service connections, credential use, spending, production access, deployment or publication. It is not an approval record and no proof stage has been run.
 

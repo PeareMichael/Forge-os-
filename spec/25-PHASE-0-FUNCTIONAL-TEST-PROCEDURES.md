@@ -140,8 +140,57 @@ For every case: use the approved reference brief and synthetic project data; rec
 **Steps:** review update/defect intake, version lineage, regression plan, rollback and maintenance handover records.  
 **Expected:** maintenance lifecycle is represented by a traceable plan; production support/updates remain deferred until separately scoped.
  
-## 4. NFR procedure completion
-T-NFR-REL-01, PERF-01, COST-01, ACC-01, COMP-01, OPS-01, PORT-01 and PRIV-01 require a declared workload/fixture, measurable acceptance criteria, source/environment binding and evidence path. Performance and resource thresholds must be approved after prototype measurements; privacy/retention criteria require the approved data policy.
+## 4. Non-functional test procedures
+
+These cases define repeatable measurement and evidence steps without inventing target values. The approved workload, compatibility/accessibility target, data policy and D-023 limits must be inserted before a case can become Ready. Record raw observations as well as pass/fail; a missing threshold is not a pass.
+
+### T-NFR-REL-01 — Reliability, interruption and recovery
+**Setup:** approved disposable proof environment; synthetic project/job fixtures; immutable source and artifact digests; checkpoint inspection method; approved interruption scenarios and recovery objectives; isolated test records.
+**Steps:** (1) Start a representative approved job and capture its state, source revision, job ID and checkpoint. (2) Interrupt it at each declared checkpoint boundary using approved fault injection, such as terminating the disposable worker or interrupting a controlled test dependency. (3) Restart/reconcile using the documented recovery procedure. (4) Inspect whether the job resumes from a valid checkpoint, safely retries an idempotent step, or enters an explicit recoverable failure state. (5) Compare source, artifact, checkpoint and audit digests before/after. (6) Repeat a recovery request to verify retries do not duplicate side effects. (7) Verify user-visible status and operator instructions accurately describe the outcome.
+**Expected:** no false success or corrupted accepted state; recovery follows the declared objective; retries are bounded/idempotent; interrupted work remains visible and auditable.
+**Negative proof:** no duplicate irreversible side effect, unverified checkpoint acceptance, stale job marked complete, or source/artifact mismatch hidden by resume.
+
+### T-NFR-PERF-01 — Reference workload performance
+**Setup:** approved, versioned workload manifest specifying project archetype/size, source/dependency fixture, build/test/preview actions, request mix, concurrency levels, repetition count, warm/cold conditions, environment/toolchain/provider versions and collection method. Numeric pass thresholds require separate approval.
+**Steps:** (1) Verify environment and fixture digests; capture baseline resource/provider conditions. (2) Run the exact workload at each declared load/concurrency level and repeat count. (3) Record per-operation latency distributions, queue wait, build/preview/test duration, throughput, CPU/memory/storage/network consumption and failure/time-out rates. (4) Separate cold-start from warm runs. (5) Repeat a representative run to assess variance; retain and explain outliers. (6) Compare results only with the approved threshold set.
+**Expected:** reproducible measurements tied to exact workload, environment and source revision; threshold comparisons explicit; limitations and outliers disclosed.
+**Negative proof:** no invented SLO, cherry-picked best run, pooling of unlike workloads, or capacity claim beyond tested concurrency.
+
+### T-NFR-COST-01 — Cost estimates, quotas and hard stops
+**Setup:** approved cost model/rate card and metering sources; synthetic workload; per-job/aggregate ceilings, warning thresholds, concurrency/resource caps and repair limits from D-023; isolated billing test mode or explicitly approved capped spend boundary.
+**Steps:** (1) Calculate the preflight estimate and record assumptions/rate-card version. (2) Run a small approved workload and reconcile estimated versus metered consumption by resource. (3) Exercise warning behaviour in safe test mode. (4) Exercise each hard ceiling using deterministic simulated metering or an approved capped fixture. (5) Verify new work is denied and active work stops/cancels as policy specifies. (6) Inspect partial outputs, checkpoint, audit events and user-facing explanation. (7) Verify no retry or alternate provider bypasses the cap.
+**Expected:** estimates expose assumptions; metering is attributable; hard ceilings are enforced; stopping is bounded and leaves truthful status.
+**Negative proof:** no unapproved spend, cap bypass, work continuing after hard stop, or zero-cost claim when metering is unavailable.
+
+### T-NFR-ACC-01 — Accessibility and responsive operation
+**Setup:** approved conformance target and evaluation method; named browser/assistive-technology combinations; viewport/zoom/reflow matrix; keyboard-only task script; representative screens/states; evaluation tools and reviewer.
+**Steps:** (1) Execute each critical journey by keyboard; record reachable controls, focus order/visibility, traps and completion. (2) Inspect headings, landmarks, labels, names/roles/values, status announcements and error associations with declared assistive technology. (3) Test zoom, text resizing and reflow at each matrix point; record clipping, overlap, lost content/functionality and horizontal scrolling. (4) Inspect contrast and non-colour-only cues using the approved method. (5) Run automated checks and manually review findings and critical journeys. (6) Record issues with screen/component, reproduction steps, severity and evidence; retest corrections.
+**Expected:** results are reported against the approved target and exact matrix; automated and manual findings are retained; untested combinations are not implied to pass.
+**Negative proof:** automated scan alone is not conformance evidence; excluded combinations and unresolved blockers remain explicit.
+
+### T-NFR-COMP-01 — Supported browser and runtime compatibility
+**Setup:** approved browser/OS/version matrix; pinned build/runtime/toolchain versions; representative supported project fixture; critical-journey assertions; explicit unsupported-combination list.
+**Steps:** (1) Record exact versions for each matrix cell. (2) Build using the pinned toolchain and record artifact provenance. (3) Execute the same smoke and critical-journey suite in each supported cell. (4) Capture rendering, interaction, console/runtime errors, network failures and build/test outcomes. (5) Repeat failures to distinguish deterministic incompatibility from transient faults. (6) Verify unsupported combinations are rejected or clearly labelled.
+**Expected:** each declared supported cell has a result tied to the relevant source/artifact; compatibility claims match tested combinations.
+**Negative proof:** no extrapolation from one browser/version to all browsers; no silent suppression of compatibility failures.
+
+### T-NFR-OPS-01 — Operational visibility and safe stop
+**Setup:** approved proof runbook; synthetic jobs covering queued/running/succeeded/failed/cancelled/interrupted states; operator access to logs/metrics/events; documented alert/escalation rules; safe-stop control in the isolated environment.
+**Steps:** (1) Trigger a job in each declared state and verify status, timestamps, owner/project association and stage. (2) Cause a controlled non-production failure and inspect user-facing explanation, correlated logs and operator diagnostics. (3) Follow the runbook to identify the safe next action and recovery/rollback path. (4) Trigger safe stop and verify it blocks new work, stops/drains active work as specified, and preserves evidence/checkpoints. (5) Verify status after restart and alert behaviour. (6) Confirm operational data access follows the approved role boundary.
+**Expected:** job state/failure cause are actionable; safe stop behaves as documented; evidence survives; status does not overstate success.
+**Negative proof:** no hidden running job after stop confirmation, lost audit record, sensitive data in ordinary logs, or false healthy status during dependency failure.
+
+### T-NFR-PORT-01 — Export/import integrity and portability
+**Setup:** approved export format/schema and supported-content manifest; synthetic project with requirements, plans, source, metadata, history, decisions, test/evidence references and in-scope assets; baseline manifest/digests; clean isolated destination.
+**Steps:** (1) Capture source manifest, object counts, schema/version and digests. (2) Export through the documented workflow and record options/exclusions. (3) Inspect archive structure and integrity metadata. (4) Import into a clean destination without access to original storage/database. (5) Compare imported objects, relationships, file manifests and digests with the portability contract. (6) Verify history/provenance references remain meaningful or are documented as transformed. (7) Exercise an approved representative operation/build if in scope. (8) Test an unsupported schema/version and verify safe rejection or documented partial import.
+**Expected:** each in-scope item is preserved or listed as an approved exclusion; integrity passes; clean import has no hidden dependency on original state; unsupported content is disclosed.
+**Negative proof:** no silent omission, unrelated destination overwrite, accepted integrity mismatch, or claim of full portability based only on source files.
+
+### T-NFR-PRIV-01 — Privacy, minimisation and data lifecycle
+**Setup:** approved data inventory/classification, purpose and retention schedule; synthetic records with unique markers for each data class; test identities/roles; approved export/deletion semantics and legal-hold behaviour; log/backup inspection method.
+**Steps:** (1) Trace each synthetic data class through collection, storage, model/provider transmission, logs, telemetry, backups and exports; record purpose/access role. (2) Verify only necessary fields are collected and optional fields can be omitted. (3) Attempt access/export with authorised and unauthorised roles; compare returned fields with the access matrix. (4) Exercise retention expiry/deletion on synthetic records and inspect active stores, indexes, derived copies and logs according to the deletion contract. (5) Inspect backup expiry/restore behaviour and document any deletion delay/legal hold. (6) Export a subject/project data package and compare with declared scope. (7) Search logs/telemetry for synthetic secret markers and verify prohibited values are absent/redacted. (8) Verify user-facing privacy/retention statements match observed behaviour.
+**Expected:** data flows, purposes, access, retention and export/deletion match approved policy; minimisation/redaction are evidenced; limitations are explicit.
+**Negative proof:** no production/personal data in Phase 0 fixtures, unauthorised disclosure, unsupported immediate-erasure claim for immutable backups, or prohibited secret marker in logs/model-facing content.
 
 ## 5. Ready-state checklist
 No case becomes Ready until SPEC-24 §7 is satisfied, all applicable D-021–D-024 decisions are resolved, and the test's environment and scope are explicitly authorised.

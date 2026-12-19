@@ -120,3 +120,25 @@ SPEC-12 groups the non-functional requirements but does not yet define stable in
 | T-NFR-PRIV-01 | NFR-PRIV Privacy | Verify minimisation, access, retention, deletion and export against the approved data plan | Planned; retention policy required |
 
 These identifiers do not replace the canonical security tests T-SEC001-01 through T-SEC017-02. NFR-SEC is covered by those security test families. No NFR test is implemented or executed by reserving an identifier.
+
+
+## 7. Non-functional requirement test catalogue
+
+The following stable IDs cover the NFR groups in SPEC-12 §5. These are planned tests only; quantitative thresholds remain subject to prototype evidence and explicit approval where they affect D-023.
+
+| Test ID | NFR group | Planned assertion | Phase 0 disposition |
+|---|---|---|---|
+| T-NFR-REL-01 | NFR-REL Reliability/recovery | Interrupt representative jobs; verify checkpoint integrity, idempotent resume, bounded recovery and no false success | In scope |
+| T-NFR-PERF-01 | NFR-PERF Performance | Measure a declared reference workload and report latency/build/preview/concurrency observations against approved thresholds | Baseline measurement; thresholds open |
+| T-NFR-COST-01 | NFR-COST Cost/quotas | Compare preflight estimate with measured consumption and verify hard ceilings stop work | In scope; limits D-023 |
+| T-NFR-ACC-01 | NFR-ACC Accessibility | Assess keyboard operation, focus, zoom/reflow and declared assistive-technology/browser criteria | In scope; conformance target open |
+| T-NFR-COMP-01 | NFR-COMP Compatibility | Execute declared supported browser/runtime/toolchain matrix and record unsupported combinations | In scope for approved web matrix |
+| T-NFR-OPS-01 | NFR-OPS Operations | Verify job observability, actionable failure state, recovery instructions and safe operational stop | Minimal proof operations in scope |
+| T-NFR-PORT-01 | NFR-PORT Portability | Export/import declared project records and source; compare manifest/digests and report omissions | In scope |
+| T-NFR-PRIV-01 | NFR-PRIV Privacy | Verify data inventory, minimisation, access, retention, deletion and export behaviour using synthetic data | In scope |
+
+## 8. Coverage and execution rules
+
+8. The NFR IDs above are stable planned identifiers, not executable or passed tests. Detailed steps, fixtures, measurable acceptance criteria and evidence destinations remain required.
+9. Every NFR group in SPEC-12 §5 now has at least one planned test ID. NFR-SEC is additionally covered by T-SEC001-01 through T-SEC017-02.
+10. Numeric performance, cost, resource, retention and availability criteria must be derived from evidence and approved scope; do not invent thresholds to make a test appear ready.

@@ -3,6 +3,11 @@
 **Version:** 0.1  
 **Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-29.
 
+
+## Application-level test readiness
+
+SPEC-32 adds 16 Draft application-level tests for the candidate Forge Board workload. Track them separately from the 63 factory-level tests in SPEC-21 and SPEC-27. None is Ready or executed. Each requires D-021 approval of the reference brief, deterministic fixtures, exact browser/accessibility matrix, approved environment, evidence destination, cleanup procedure and reviewer. Storage-failure test seams and import replacement semantics require explicit review. No application test status can be promoted merely because a corresponding factory test passes.
+
 ## 1. Purpose
 Turn known coverage gaps and deferrals into owned work with triggers and evidence expectations. Role names below are proposed accountable roles, not appointed people. They do not imply approval or implementation authority.
 

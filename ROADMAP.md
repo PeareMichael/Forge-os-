@@ -1716,7 +1716,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-22 | [Phase 0 Requirement Coverage and Disposition Matrix](spec/22-PHASE-0-REQUIREMENT-COVERAGE-DISPOSITION-MATRIX.md) | Maps every FR-001–FR-026 and SEC-001–SEC-017 to planned tests or explicit conditional/deferred dispositions; records NFR test gaps and proof blockers |
 | SPEC-23 | [Web Factory Implementation Approval Pack Draft](spec/23-WEB-FACTORY-IMPLEMENTATION-APPROVAL-PACK-DRAFT.md) | Consolidates bounded first-slice scope, recommended architecture, proof gates, open user-owned decisions and implementation approval conditions; not approval or implementation authority |
 | SPEC-24 | [Phase 0 Test Procedure and Evidence Protocol](spec/24-PHASE-0-TEST-PROCEDURE-EVIDENCE-PROTOCOL.md) | Defines repeatable case records, safe execution protocol, separate per-ID security procedures, evidence bundles and readiness criteria; no tests executed |
-| SPEC-25 | [Phase 0 Functional Test Procedures](spec/25-PHASE-0-FUNCTIONAL-TEST-PROCEDURES.md) | Adds repeatable functional/lifecycle case outlines for FR-001–FR-026, linked NFRs, expected outcomes and negative assertions; planned only |
+| SPEC-25 | [Phase 0 Functional Test Procedures](spec/25-PHASE-0-FUNCTIONAL-TEST-PROCEDURES.md) | Adds detailed functional/lifecycle procedures for FR-001–FR-026, eight repeatable NFR procedures, expected outcomes and negative assertions; procedures drafted, not execution-ready |
 | SPEC-26 | [Phase 0 Test Readiness and Deferred-Work Register](spec/26-PHASE-0-TEST-READINESS-AND-DEFERRED-WORK-REGISTER.md) | Assigns proposed accountable roles, completion evidence, triggers and safe deferral rules to remaining FR/SEC/NFR and proof-decision gaps; no authority granted |
 | SPEC-27 | [Phase 0 Test-to-Evidence Traceability Matrix](spec/27-PHASE-0-TEST-TO-EVIDENCE-TRACEABILITY-MATRIX.md) | Maps all 63 reserved test IDs to procedure sources, minimum evidence, readiness constraints and reporting dispositions |
 | SPEC-28 | [Phase 0 Proof Stage to Implementation Gate Crosswalk](spec/28-PHASE-0-PROOF-STAGE-TO-IMPLEMENTATION-GATE-CROSSWALK.md) | Maps proof stages P0–P10 to implementation gates G1–G10 while preserving their distinct semantics and acceptance authority |
@@ -1891,7 +1891,7 @@ SPEC-24 defines a common repeatable test-case record, safe execution protocol, e
 
 ## 50. Phase 0 functional test procedures
 
-SPEC-25 adds planned functional/lifecycle test procedure outlines across FR-001–FR-026, including expected outcomes, negative assertions and conditional/later dispositions. These are not execution-ready test cases; no test has been run and no implementation authority is created.
+SPEC-25 defines detailed functional/lifecycle procedures across FR-001–FR-026 and repeatable procedures for all eight NFR IDs, including expected outcomes and negative assertions. Approved fixtures, scope-specific criteria, measurable targets and evidence/reviewer arrangements remain open; no test has been run and no implementation authority is created.
 
 
 ## 51. Phase 0 test readiness and deferred-work register

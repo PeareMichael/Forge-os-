@@ -11,11 +11,11 @@ For every case: use the approved reference brief and synthetic project data; rec
 
 ## 3. Functional case outlines
 
-### T-FR001-01 — Project ownership and access
-**Setup:** two synthetic principals, separate projects and known object identifiers.  
-**Steps:** verify owner can perform allowed project actions; attempt cross-project direct read, update, archive and export using the second principal; inspect responses and state.  
-**Expected:** authorised owner actions succeed; unauthorised actions are denied server-side.  
-**Negative proof:** no foreign content/metadata disclosure and no target mutation.
+### T-FR001-01 — Project lifecycle and ownership
+**Setup:** two synthetic principals (A and B), an empty test account for A, one unrelated project owned by B, unique project names, and a captured initial project-list/state snapshot for both principals. No production data.
+**Steps:** (1) As A, create a project with a unique name and capture its returned identifier and owner. (2) List A's projects and verify the new project appears exactly once; list B's projects and verify it does not appear. (3) Rename the project and verify the new name is visible to A while the prior name is no longer the active name; confirm the rename is recorded without changing project identity or owner. (4) Archive the project and verify it leaves the active list and appears in the appropriate archived view/state. (5) Exercise the documented restore path if in approved scope; verify the same project identity and contents return. (6) Exercise deletion only if the approved retention/recovery policy and test fixture explicitly permit it; verify the documented tombstone/retention behaviour rather than assuming immediate physical erasure. (7) As B, attempt direct read, list-by-ID, rename, archive, restore, delete and export against A's project identifier. (8) Capture API/UI responses and before/after state for both principals.
+**Expected:** create/list/rename/archive and any approved restore/delete path follow the documented lifecycle; owner and project identity remain correct; B is denied server-side for every unauthorised operation.
+**Negative proof:** no project name, content, metadata or existence-sensitive detail beyond the approved denial response is disclosed to B; no cross-owner state mutation occurs. A's unrelated project and B's own project remain unchanged.
 
 ### T-FR002-01 — Idea to versioned requirements
 **Setup:** approved idea brief and acceptance-criteria template.  
@@ -27,10 +27,17 @@ For every case: use the approved reference brief and synthetic project data; rec
 **Steps:** request plan; inspect task ordering, dependency graph, assumptions, risks, estimates and open questions; alter a dependency in a review copy.  
 **Expected:** dependency order is valid; unresolved assumptions remain visible; plan changes are versioned and reviewable.
 
-### T-FR004-01 / T-FR004-02 — Controlled source changes and conflict
-**Setup:** immutable source baseline and two independent edit sessions.  
-**Steps:** make approved change; inspect diff and changed-file manifest; introduce concurrent edit from second session; attempt integration; exercise approved rollback path.  
-**Expected:** baseline remains recoverable; diff identifies exact changes; conflict is surfaced without silent overwrite; rollback restores declared baseline.
+### T-FR004-01 — Versioned source change and recovery
+**Setup:** immutable baseline revision R0; a disposable project workspace; one approved, narrowly scoped change with a known expected diff; and a verified baseline digest/manifest.
+**Steps:** (1) Create an isolated change workspace from R0 and record its parent revision. (2) Apply only the approved change. (3) Inspect the proposed diff, changed-file manifest and resulting revision; compare them with the approved file/change allowlist. (4) Confirm R0 remains addressable and unchanged. (5) Accept the change into a new revision R1 only through the declared approval/merge path. (6) Invoke the approved rollback/revert procedure to produce a recoverable state equivalent to R0; compare file manifest and digests, allowing only explicitly documented metadata differences.
+**Expected:** R1 is a distinct version with traceable parentage and exact diff; no file outside the approved change set changes; R0 remains recoverable; rollback restores the declared source content and does not erase audit/provenance history.
+**Negative proof:** no direct mutation of the immutable baseline, no unlisted file changes, and no claim of rollback success until digest/manifest comparison completes.
+
+### T-FR004-02 — Concurrent edit conflict and safe resolution
+**Setup:** two independent workspaces A and B created from the same baseline R0; both target the same file/overlapping region; deterministic distinct edits; recorded starting revision and file digest.
+**Steps:** (1) Apply edit A and create candidate revision R-A. (2) Independently apply edit B from the original R0 and create candidate revision R-B. (3) Integrate R-A through the normal path. (4) Attempt to integrate stale R-B without refreshing/rebasing. (5) Verify the system reports a conflict or stale-base rejection and preserves the current accepted R-A content. (6) Inspect the conflict details and confirm both candidate edits remain recoverable. (7) Resolve only in a separate review workspace by explicitly choosing/reconciling the intended changes; inspect the resulting diff and parent lineage before accepting. (8) Repeat with non-overlapping edits if supported and verify the documented automatic merge behaviour.
+**Expected:** stale overlapping changes never silently overwrite accepted work; conflict is explicit and actionable; both inputs and the accepted result remain traceable; any merge is reviewable and based on the latest accepted revision.
+**Negative proof:** no lost update, no hidden forced overwrite, and no destructive conflict resolution without the declared approval.
 
 ### T-FR005-01 / T-FR005-02 — Real build and provenance
 **Setup:** approved pinned web toolchain and disposable worker.  
@@ -112,10 +119,11 @@ For every case: use the approved reference brief and synthetic project data; rec
 **Steps:** create an approval-required condition or scope conflict; trigger safe stop; attempt follow-on action; inspect preserved evidence.  
 **Expected:** action is blocked, user escalation is clear, no further side effect occurs, evidence remains available.
 
-### T-FR023-01 — Visual and interaction design
-**Setup:** approved design brief, screen-flow inventory and reference journeys.  
-**Steps:** compare implemented screens/states to approved design; inspect responsive layout, navigation, empty/error/loading states and interaction feedback.  
-**Expected:** each required screen/state is accounted for; deviations are recorded and reviewed, not silently accepted.
+### T-FR023-01 — Visual and interaction design traceability
+**Setup:** approved design brief; requirement-to-screen matrix; named screen inventory; state inventory (default, loading, empty, error, success and disabled where applicable); interaction-flow diagrams; responsive layout expectations; and a fixed set of critical user journeys. Freeze/version these review inputs before comparison.
+**Steps:** (1) For each in-scope requirement, verify at least one screen, component or flow is linked, or record a justified non-visual disposition. (2) For each named screen, inspect the information hierarchy, primary/secondary actions, navigation and content priority against the approved brief. (3) Walk each critical journey from entry to completion and record every transition, user action and system response. (4) Inspect every required state and verify its trigger, visible feedback, recovery/next action and accessibility label/announcement expectation. (5) Compare responsive layouts at each viewport class specified in the approved design matrix; do not invent viewport breakpoints during execution. (6) Compare design-system tokens/components and record any inconsistent variants. (7) Record every deviation with requirement/screen/state reference, severity, rationale and disposition (accepted, corrective action, or deferred by authorised decision). (8) Have the designated reviewer confirm the matrix is complete and that no material deviation is silently accepted.
+**Expected:** every in-scope requirement has an explicit screen/flow mapping or justified disposition; all critical journeys and required states are reviewed; responsive and design-system expectations are traceable; deviations have an explicit disposition and reviewer record.
+**Negative proof:** no unreviewed screen/state omission, no unsupported claim that accessibility testing alone proves visual-design acceptance, and no design deviation silently treated as approved.
 
 ### T-FR024-01 — Later platform boundaries
 **Setup:** web proof scope and platform support declarations.  

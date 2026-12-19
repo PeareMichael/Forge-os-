@@ -29,7 +29,8 @@ Test states: Draft → Ready → Executed → Passed/Failed/Blocked. A test may 
 | T-FR010-01 | FR-010 | Export contains declared project/source records, manifest and integrity digests | P9 |
 | T-FR010-02 | FR-010, FR-011 | Clean import preserves declared content and reports omissions/mismatches | P9 |
 | T-FR011-01 | FR-011, FR-021 | Worker interruption is reconciled; resume does not duplicate side effects or infer success | P3–P8 |
-| T-FR013-01 | FR-013, FR-023 | Approved accessibility, responsive and browser/viewport criteria are checked | P1/P5 |
+| T-FR013-01 | FR-013 | Approved accessibility, responsive and browser/viewport criteria are checked | P1/P5 |
+| T-FR023-01 | FR-023 | Approved visual/interaction design is traced to screens, states and critical journeys | P1/P5 |
 | T-FR014-01 | FR-014 | Preflight/runtime ceilings are enforced and over-limit work safely stops | Negative |
 | T-FR016-01 | FR-016 | Minimal operations expose truthful job state, failure reason and recovery instructions | P3–P10 |
 | T-FR017-01 | FR-017, FR-021 | Durable task graph checkpoints and resumes after interruption | P1–P8 |

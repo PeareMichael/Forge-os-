@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Test Readiness and Deferred-Work Register
 **Status:** Draft control register; no test execution authority  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-29.
+**Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-29, SPEC-31 and SPEC-32.
 
 
 ## Application-level test readiness

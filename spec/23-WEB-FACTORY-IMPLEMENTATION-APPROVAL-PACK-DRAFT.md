@@ -1,7 +1,7 @@
 # Forge OS — Web Factory Implementation Approval Pack (Draft)
 **Status:** Draft — NOT READY FOR IMPLEMENTATION APPROVAL  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-15–SPEC-30.
+**Related:** SPEC-11, SPEC-15–SPEC-31.
 
 ## 1. Purpose and authority
 This is the consolidated review surface for the first bounded Web Factory vertical slice. It does not authorise source-code changes, builds, untrusted code execution, external services, credentials, spending, production access or deployment.
@@ -14,7 +14,7 @@ Platform sequence remains Web Factory first, Android Factory second, Desktop Fac
 ## 3. Proposed bounded scope
 **Included:** one greenfield responsive web reference application; project and requirements records; reviewable design/task plan; immutable source baseline/diffs and conflict detection; durable orchestration/checkpoints/cancellation/resume/idempotency; deterministic external policy/approval enforcement; disposable isolated build workers; separate constrained preview; real pinned-toolchain build; runtime and critical-journey checks; one seeded defect and bounded repair; rebuild/regression; artifact manifest/digests/provenance; audit/evidence; export and clean re-import; minimal operations and safe stop; synthetic data only.
 
-**Candidate reference app (not approved):** small project/task tracker with create/edit/complete/filter/search and empty/error states. Exact brief and acceptance journeys await D-021.
+**Candidate reference app (not approved):** Forge Board, defined in SPEC-31 as a single-user responsive project/task web application with synthetic persistent state, project/task create/edit/complete, search/filter, validation/error states and versioned application-data transfer. SPEC-31 is a proposed brief only; D-021 remains Open.
 
 **Excluded:** Android/desktop implementation and packaging; public deployment/publication; production data; paid infrastructure/accounts without separate approval; real credentials; external integrations unless separately approved; billing/enterprise SSO/production SLOs; arbitrary framework claims; unbounded autonomy/retries; silent policy self-modification.
 
@@ -51,7 +51,7 @@ A design description is not a substitute for live boundary tests.
 | Decision | State | Required resolution |
 |---|---|---|
 | D-013 autonomy policy | Open | Approve graduated autonomy and action-specific approval matrix. |
-| D-021 reference project | Open | Approve exact brief, journeys, requirements and acceptance criteria. |
+| D-021 reference project | Open | Review and explicitly approve or amend SPEC-31, including scope, journeys, synthetic data, browser/accessibility target and acceptance criteria. |
 | D-022 proof environment | Open | Approve only after isolation/network/preview/cleanup evidence; no assumed provider, account or spend. |
 | D-023 numerical limits | Open | Set wall-clock, CPU/memory/disk, concurrency, egress, repair attempts/files, preview TTL, retention and spend caps plus enforcement points. |
 | D-024 independent verifier | Open | Name verifier, independence boundary, evidence access and review criteria. |
@@ -70,6 +70,7 @@ Other product, legal, commercial, jurisdiction, tenant, support and hosting deci
 - SPEC-28 maps P0–P10 proof stages to G1–G10 implementation gates without conflating their meanings.
 - SPEC-29 provides decision-ready options and dependency order for D-013 and D-021–D-024; all remain user-owned and Open.
 - SPEC-30 reviews ADR-001–ADR-014, identifies mandatory evidence blockers and safe deferrals, and sequences architecture decisions; no ADR is accepted.
+- SPEC-31 defines the Forge Board candidate reference-application brief, proposed journeys, fixtures and acceptance assertions; it is not approved and creates no implementation authority.
 - All tests remain planned; none is Ready for execution. Exact fixtures, deterministic steps, measurable criteria, approved evidence destination and reviewers remain incomplete.
 - Performance, cost, recovery, accessibility, compatibility, operations, portability and privacy thresholds must be evidence-based.
 - FR-001, FR-004, FR-023 and the NFR cases now have substantially more detailed procedures. Remaining work is to bind all cases to the approved brief, deterministic fixtures, exact acceptance criteria, evidence destination and reviewer; security cases likewise require approved environment-specific fixtures and independent review.

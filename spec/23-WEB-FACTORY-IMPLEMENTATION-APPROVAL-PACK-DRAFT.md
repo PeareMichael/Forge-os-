@@ -1,7 +1,7 @@
 # Forge OS — Web Factory Implementation Approval Pack (Draft)
 **Status:** Draft — NOT READY FOR IMPLEMENTATION APPROVAL  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-15–SPEC-22.
+**Related:** SPEC-11, SPEC-15–SPEC-28.
 
 ## 1. Purpose and authority
 This is the consolidated review surface for the first bounded Web Factory vertical slice. It does not authorise source-code changes, builds, untrusted code execution, external services, credentials, spending, production access or deployment.
@@ -63,9 +63,14 @@ Other product, legal, commercial, jurisdiction, tenant, support and hosting deci
 - SPEC-20 maps FR-001–FR-026 and SEC-001–SEC-017 to planned tests/dispositions.
 - SPEC-21 reserves stable functional, security and NFR test identifiers.
 - SPEC-22 records identifier-level coverage and in-scope/conditional/excluded/deferred/later dispositions.
-- All tests remain planned. Step-level procedures, fixtures, measurable criteria, evidence destinations, owners and reviewers remain to be defined.
+- SPEC-24 defines the common execution/evidence protocol and grouped security procedure outlines.
+- SPEC-25 provides functional procedure outlines; its visual/interaction case heading is aligned to the reserved T-FR013-01 identifier, with FR-023 explicitly cross-linked.
+- SPEC-26 assigns proposed accountable roles, triggers and completion evidence to remaining readiness gaps and proof decisions.
+- SPEC-27 maps all 62 reserved test IDs to procedure sources, minimum evidence and readiness constraints.
+- SPEC-28 maps P0–P10 proof stages to G1–G10 implementation gates without conflating their meanings.
+- All tests remain planned; none is Ready for execution. Exact fixtures, deterministic steps, measurable criteria, approved evidence destination and reviewers remain incomplete.
 - Performance, cost, recovery, accessibility, compatibility, operations, portability and privacy thresholds must be evidence-based.
-- FR-001, FR-004, FR-023 and several negative/security assertions need more detailed executable steps.
+- FR-001, FR-004, FR-023 and several negative/security assertions need further case-level detail.
 - Deferred requirements remain visible in complete-product coverage reporting.
 
 ## 9. Conditions before implementation approval
@@ -76,4 +81,4 @@ Only explicit user approval of that exact bounded baseline can authorise impleme
 ## 10. Honest status and next action
 Identifier-level FR/SEC/NFR coverage and a consolidated approval-pack draft exist. No application source code has been changed, no build or untrusted execution has occurred, no test has been executed, no ADR is accepted by this pack, and no proof result or security assurance is claimed.
 
-Next: turn planned tests into executable procedures and evidence mappings, resolve proof decisions with evidence, then revise this pack to review-ready status.
+Next: complete case-level criteria/fixtures and evidence-store decisions, resolve D-013 and D-021–D-024, obtain environment boundary evidence and independent-verifier arrangements, then revise this pack to review-ready status.

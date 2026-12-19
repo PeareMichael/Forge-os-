@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Functional and Lifecycle Test Procedures
 **Status:** Draft procedure outlines; not execution-ready  
 **Version:** 0.1  
-**Related:** SPEC-07, SPEC-12, SPEC-14, SPEC-20–SPEC-24.
+**Related:** SPEC-07, SPEC-12, SPEC-14, SPEC-20–SPEC-28.
 
 ## 1. Authority
 These outlines make the functional/lifecycle test catalogue more repeatable. They do not authorise implementation, builds, execution or external services. All cases remain Planned until approved scope, environment, fixtures, limits, detailed steps and evidence destination are completed under SPEC-24.

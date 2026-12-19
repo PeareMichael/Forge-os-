@@ -133,3 +133,8 @@ A proof row moves from Planned to Executed only when a run record exists. It mov
 | FR-026 | Ongoing maintenance of delivered projects | SPEC-01, SPEC-06, SPEC-07, SPEC-09 | Versioned change request, regression, provenance, release approval and rollback evidence | Specified |
 
 These requirements extend the initial FR-001–FR-022 map. Their status remains Specified until implementation and the corresponding evidence have actually been reviewed. FR-024 is not first-release scope: Web Factory must be proven before Android, and Android before Desktop.
+
+
+### 5.1 Planned NFR test identifiers
+
+SPEC-21 §7 reserves stable planned test IDs for the NFR groups: NFR-REL → T-NFR-REL-01; NFR-PERF → T-NFR-PERF-01; NFR-COST → T-NFR-COST-01; NFR-ACC → T-NFR-ACC-01; NFR-COMP → T-NFR-COMP-01; NFR-OPS → T-NFR-OPS-01; NFR-PORT → T-NFR-PORT-01; NFR-PRIV → T-NFR-PRIV-01. NFR-SEC is covered by canonical T-SEC test IDs. These are planned only; thresholds, executable procedures and evidence remain to be defined.

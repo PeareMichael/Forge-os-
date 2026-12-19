@@ -77,3 +77,15 @@ Report total requirements; in-scope requirements; deferred/excluded with rationa
 
 ## 8. Current honest status
 This matrix is specified, not executed. No application implementation or acceptance test execution is evidenced by this document. All rows require test IDs, owners, exact evidence references and final status updates as implementation proceeds.
+
+
+## 9. Autonomous development requirements (SPEC-13)
+
+| Requirement ID | Requirement | Design reference | Acceptance/evidence required | Initial status |
+|---|---|---|---|---|
+| FR-017 | Durable autonomous task orchestration | SPEC-02, SPEC-05, SPEC-13 | Dependency graph, checkpoint/resume, cancellation, idempotency and crash reconciliation tests | Specified |
+| FR-018 | Delegated routine decisions within approved scope | SPEC-04, SPEC-05, SPEC-11, SPEC-13 | Verify safe routine decisions proceed without repeated prompts; out-of-scope actions are denied | Specified |
+| FR-019 | Bounded autonomous implementation and repair | SPEC-03, SPEC-06, SPEC-07, SPEC-13 | File/scope/retry/time/compute/spend caps and regression evidence | Specified |
+| FR-020 | Evidence-based completion and truthful status | SPEC-06, SPEC-07, SPEC-13 | Built/tested/verified/approved/released states cannot be conflated; missing evidence blocks completion | Specified |
+| FR-021 | Autonomous continuity and durable records | SPEC-02, SPEC-04, SPEC-07, SPEC-13 | Save-and-fetch verification, resume after interruption and audit completeness | Specified |
+| FR-022 | Safe autonomous stop and escalation | SPEC-03, SPEC-05, SPEC-13 | Approval missing, scope conflict, security concern, exhausted budget and repeated-failure scenarios stop safely |

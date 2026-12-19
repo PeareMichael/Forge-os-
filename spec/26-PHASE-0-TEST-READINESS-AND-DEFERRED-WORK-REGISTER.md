@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Test Readiness and Deferred-Work Register
 **Status:** Draft control register; no test execution authority  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-25.
+**Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-28.
 
 ## 1. Purpose
 Turn known coverage gaps and deferrals into owned work with triggers and evidence expectations. Role names below are proposed accountable roles, not appointed people. They do not imply approval or implementation authority.
@@ -10,9 +10,9 @@ Turn known coverage gaps and deferrals into owned work with triggers and evidenc
 
 | ID / area | Required completion | Proposed accountable role | Trigger / due gate | Evidence required | Status |
 |---|---|---|---|---|---|
-| FR-001 positive lifecycle | Add create/read/update/archive/delete, ownership transfer policy if supported, restore expectations and state assertions | Product analyst + test engineer | Before reference brief is frozen | Step case, state snapshots, authorization evidence | Open |
-| FR-004 rollback | Define rollback boundary, concurrent edit fixture and expected baseline restoration | Source-workspace architect + test engineer | Before source workspace ADR accepted | Before/after tree digests, conflict trace, rollback record | Open |
-| FR-023 design coverage | Create requirement-to-screen/state/flow inventory including loading, empty, error, responsive and accessibility states | Product designer + product analyst | Before D-021 reference brief approval | Design trace matrix, reviewed screen/flow evidence | Open |
+| FR-001 positive lifecycle | Detailed create/rename/archive/restore/delete-conditional, ownership and cross-owner denial steps are now in SPEC-25; bind them to the approved reference brief, lifecycle policy and exact state assertions | Product analyst + test engineer | Before reference brief is frozen | Approved fixture, state snapshots, authorization evidence, reviewer disposition | Procedure drafted; fixture and criteria open |
+| FR-004 rollback | SPEC-25 now defines immutable baseline, scoped diff, rollback, concurrent stale-edit conflict and safe resolution cases; confirm these against the accepted source-workspace design and fixture | Source-workspace architect + test engineer | Before source workspace ADR accepted | Approved fixture, before/after tree digests, conflict trace, rollback record | Procedure drafted; design/fixture approval open |
+| FR-023 design coverage | SPEC-25 now defines requirement-to-screen/flow mapping, state coverage, critical journeys, responsive matrix and deviation review; populate with the approved reference design | Product designer + product analyst | Before D-021 reference brief approval | Approved design trace matrix, reviewed screen/flow/state evidence | Procedure drafted; reference design and matrix open |
 | FR-005/006/007 real lifecycle | Specify pinned toolchain, actual build command, preview health checks and exact test-to-artifact binding | Build engineer + test engineer | After D-021 and D-022 | Worker/toolchain identity, logs, runtime checks, digests | Blocked by proof decisions |
 | FR-008 repair | Specify allowed file set, attempt count, changed-file ceiling, repair stop and regression policy | Test engineer + security engineer | After D-023 | Policy config digest, before/after diff, stop and regression records | Blocked by D-023 |
 | FR-011 recovery | Distinguish job resume, source rollback, artifact recovery and backup/restore; define first-proof subset | Reliability engineer | Before G-stage acceptance baseline | Fault-injection plan, recovery state and integrity comparison | Open |
@@ -27,17 +27,17 @@ Turn known coverage gaps and deferrals into owned work with triggers and evidenc
 | FR-026 maintenance | Define change intake, version lineage, regression, rollback and handover lifecycle | Product/operations architect | Before maintenance phase planning | Maintenance workflow and later acceptance plan | Later phase |
 | SEC-004 worker isolation | Specify threat-driven containment suite and host-side telemetry | Security engineer + independent reviewer | Before D-022 approval | Config, telemetry, denied access, teardown proof | Blocked by environment |
 | SEC-005 preview isolation | Specify origin, network, metadata/private-range, control-plane and cross-preview tests | Security engineer + preview architect | Before D-022 approval | Network policy logs, origin checks, cleanup proof | Blocked by environment |
-| SEC-009 dependency egress | Define allowlist source, registry/mirror integrity and denied egress proof | Platform/security engineer | Before D-022 approval | Proxy/firewall rules, registry digest, telemetry | Open |
+| SEC-009 dependency egress | SPEC-24 defines denied unapproved egress and constrained approved registry retrieval; bind to the selected environment, allowlist and actual network enforcement point | Platform/security engineer | Before D-022 approval | Approved allowlist, proxy/firewall rules, registry digest, denial telemetry | Procedure drafted; blocked on D-022 environment evidence |
 | SEC-012 vulnerability process | Define minimal finding intake, severity, owner, remediation, retest and exception expiry | Security operations role | Before proof acceptance | Sample finding lifecycle and audit history | Open |
 | SEC-013 backup/restore | Decide whether backup service exists in Phase 0; if not, retain as recovery-phase requirement | Reliability/security engineer | Before recovery phase approval | Backup access/tamper and restore integrity evidence | Deferred from initial slice pending owner approval |
 | SEC-014 support access | Keep privileged support plane absent from Phase 0 unless essential; if present define JIT access and audit | Security operations role | Before any support access is introduced | Access justification, expiry, approval and audit test | Excluded unless introduced |
-| NFR-REL | Define workload, interruption points, recovery-time and integrity criteria | Reliability engineer | Before D-021 run sheet | Measured recovery evidence | Open |
-| NFR-PERF | Define representative workload and measurement method; set thresholds after baseline measurement | Performance/test engineer | After prototype measurement | Raw metrics, workload and agreed threshold rationale | Baseline only |
-| NFR-ACC | Align NFR case with selected accessibility target and FR-013 suite | Accessibility specialist | Before D-021 sign-off | Manual and automated report | Open |
-| NFR-COMP | Declare browser/runtime/toolchain support matrix | Build/test engineer | Before D-021 sign-off | Versioned matrix and execution results | Open |
-| NFR-OPS | Define minimal operational telemetry and recovery guidance | Operations engineer | Before run sheet Ready | Event traces and reviewed runbook | Open |
-| NFR-PORT | Specify metadata included/excluded in export and integrity rules | Artifact architect | Before D-021 sign-off | Manifest schema and round-trip comparison | Open |
-| NFR-PRIV | Define synthetic data inventory, purposes, access, retention and deletion | Privacy/security role | Before D-021/D-022 approval | Data map, retention rule, deletion/export evidence | Open |
+| NFR-REL | SPEC-25 defines interruption, checkpoint, idempotency and integrity procedure; select workload, recovery objective and measurable acceptance criteria | Reliability engineer | Before D-021 run sheet | Approved workload, recovery objective, raw timing/integrity evidence | Procedure drafted; workload and target open |
+| NFR-PERF | SPEC-25 defines workload manifest, cold/warm runs, latency/resource metrics and repeatability method; approve workload and decide thresholds after baseline | Performance/test engineer | After prototype measurement | Versioned workload, raw metrics, baseline and threshold rationale | Procedure drafted; baseline not measured |
+| NFR-ACC | SPEC-25 defines keyboard, assistive-technology, zoom/reflow, contrast and manual/automated review steps; select conformance target and exact matrix | Accessibility specialist | Before D-021 sign-off | Approved target/matrix, manual and automated report | Procedure drafted; target and matrix open |
+| NFR-COMP | SPEC-25 defines pinned-version and repeatable critical-journey checks; declare supported browser/OS/runtime/toolchain matrix | Build/test engineer | Before D-021 sign-off | Versioned matrix and per-cell execution results | Procedure drafted; matrix open |
+| NFR-OPS | SPEC-25 defines state visibility, correlated failure diagnostics, runbook use and safe-stop verification; select minimal event schema and operational runbook | Operations engineer | Before run sheet Ready | Event traces, stop evidence and reviewed runbook | Procedure drafted; operational design open |
+| NFR-PORT | SPEC-25 defines manifest/digest capture, clean-destination import and unsupported-version handling; approve portability contract and supported-content manifest | Artifact architect | Before D-021 sign-off | Approved manifest/schema and round-trip comparison | Procedure drafted; contract open |
+| NFR-PRIV | SPEC-25 defines synthetic marker tracing across data flows, access, retention, deletion, backup and export; approve data inventory and lifecycle policy | Privacy/security role | Before D-021/D-022 approval | Approved data map, retention rule, deletion/export evidence | Procedure drafted; policy open |
 
 ## 3. Proof decisions and accountable ownership
 
@@ -53,11 +53,11 @@ Turn known coverage gaps and deferrals into owned work with triggers and evidenc
 Every deferred/excluded requirement must retain: canonical requirement/test IDs; rationale; proposed owner role; trigger for re-entry; consequence if left deferred; target phase/gate; and approval reference. “Later” is not a permanent disposition. The product owner must explicitly accept the final deferral set in the implementation baseline.
 
 ## 5. Gate status
-- Documentary identifiers and initial procedure outlines exist.
+- Stable identifiers, per-ID security procedures, detailed FR-001/FR-004/FR-023 cases and all eight NFR procedures are documented; all remain unexecuted.
 - Several cases still lack exact fixtures, measurable acceptance criteria, evidence destinations and appointed reviewers.
 - D-013 and D-021–D-024 remain open.
 - No environment, provider, numerical cap, independent verifier or implementation baseline is approved.
 - No code, build, untrusted execution or test run is authorised by this register.
 
 ## 6. Next action
-Use this register to complete case-level acceptance criteria and evidence mappings once the reference brief and proof decisions are resolved. Then produce a final approval pack with exact scope and permitted actions.
+Use this register to bind the now-documented procedures to the approved reference brief, deterministic fixtures, measurable criteria, environment and evidence destination. Resolve D-013 and D-021–D-024, appoint the verifier, then refresh the final approval pack.

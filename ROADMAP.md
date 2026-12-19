@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** twenty-six supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** twenty-eight supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1718,6 +1718,8 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-24 | [Phase 0 Test Procedure and Evidence Protocol](spec/24-PHASE-0-TEST-PROCEDURE-EVIDENCE-PROTOCOL.md) | Defines repeatable case records, execution safety protocol, security procedure outlines, evidence bundles and readiness criteria; no tests executed |
 | SPEC-25 | [Phase 0 Functional Test Procedures](spec/25-PHASE-0-FUNCTIONAL-TEST-PROCEDURES.md) | Adds repeatable functional/lifecycle case outlines for FR-001–FR-026, linked NFRs, expected outcomes and negative assertions; planned only |
 | SPEC-26 | [Phase 0 Test Readiness and Deferred-Work Register](spec/26-PHASE-0-TEST-READINESS-AND-DEFERRED-WORK-REGISTER.md) | Assigns proposed accountable roles, completion evidence, triggers and safe deferral rules to remaining FR/SEC/NFR and proof-decision gaps; no authority granted |
+| SPEC-27 | [Phase 0 Test-to-Evidence Traceability Matrix](spec/27-PHASE-0-TEST-TO-EVIDENCE-TRACEABILITY-MATRIX.md) | Maps all 62 reserved test IDs to procedure sources, minimum evidence, readiness constraints and reporting dispositions |
+| SPEC-28 | [Phase 0 Proof Stage to Implementation Gate Crosswalk](spec/28-PHASE-0-PROOF-STAGE-TO-IMPLEMENTATION-GATE-CROSSWALK.md) | Maps proof stages P0–P10 to implementation gates G1–G10 while preserving their distinct semantics and acceptance authority |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1895,3 +1897,12 @@ SPEC-25 adds planned functional/lifecycle test procedure outlines across FR-001�
 ## 51. Phase 0 test readiness and deferred-work register
 
 SPEC-26 assigns proposed accountable roles, completion evidence and triggers to known test-readiness gaps and deferred work, and records the non-deferrable proof decisions. Role assignments are proposals, not named appointments or approvals. No implementation or test-execution authority is created.
+
+
+## 52. Phase 0 test-to-evidence traceability
+
+SPEC-27 maps all 62 reserved test IDs to current procedure sources, minimum evidence, readiness constraints and reporting dispositions. It is a traceability index, not evidence of test execution or readiness.
+
+## 53. Proof-stage to implementation-gate crosswalk
+
+SPEC-28 maps P0–P10 in SPEC-14 to G1–G10 in SPEC-15. Proof stages and implementation gates remain distinct; completion of a proof stage does not automatically pass its corresponding gate. No approval or execution authority is created.

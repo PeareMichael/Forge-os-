@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** twenty-three supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** twenty-four supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1715,6 +1715,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-16 | [Web Factory Architecture Decision Pack](spec/16-WEB-FACTORY-ARCHITECTURE-DECISION-PACK.md) | Required ADRs, recommended architecture direction, technical candidate defaults, high-risk prototype evidence and implementation-freeze gate |\n| SPEC-17 | [Baseline Decision Ledger](spec/17-BASELINE-DECISION-LEDGER.md) | Consolidated product constraints, recommended defaults, evidence gates, user-owned approvals, delegated routine decisions, deferrals and implementation approval condition |\n| SPEC-18 | [Phase 0 Web Proof Run Sheet Draft](spec/18-PHASE-0-WEB-PROOF-RUN-SHEET-DRAFT.md) | Prefilled execution-readiness record with grounded scope, unresolved safety-critical fields, proof stages, approvals and safe-stop conditions |\n| SPEC-19 | [Cross-Document Consistency Review](spec/19-CROSS-DOCUMENT-CONSISTENCY-REVIEW.md) | Reviews alignment across product, architecture, security, permissions, autonomy, production, testing, traceability, decisions and proof readiness |\n| SPEC-20 | [Requirements, Security and Test Crosswalk](spec/20-REQUIREMENTS-SECURITY-TEST-CROSSWALK.md) | Maps FR-001–FR-026 and canonical SEC-001–SEC-017 to proof stages, evidence and pre-approval normalisation work |\n| SPEC-21 | [Phase 0 Web Proof Test ID Register](spec/21-PHASE-0-WEB-PROOF-TEST-ID-REGISTER.md) | Reserves stable functional, canonical security and non-functional test IDs, planned assertions, proof stages and evidence requirements |
 | SPEC-22 | [Phase 0 Requirement Coverage and Disposition Matrix](spec/22-PHASE-0-REQUIREMENT-COVERAGE-DISPOSITION-MATRIX.md) | Maps every FR-001–FR-026 and SEC-001–SEC-017 to planned tests or explicit conditional/deferred dispositions; records NFR test gaps and proof blockers |
 | SPEC-23 | [Web Factory Implementation Approval Pack Draft](spec/23-WEB-FACTORY-IMPLEMENTATION-APPROVAL-PACK-DRAFT.md) | Consolidates bounded first-slice scope, recommended architecture, proof gates, open user-owned decisions and implementation approval conditions; not approval or implementation authority |
+| SPEC-24 | [Phase 0 Test Procedure and Evidence Protocol](spec/24-PHASE-0-TEST-PROCEDURE-EVIDENCE-PROTOCOL.md) | Defines repeatable case records, execution safety protocol, security procedure outlines, evidence bundles and readiness criteria; no tests executed |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1877,3 +1878,8 @@ SPEC-22 completes the first identifier-level mapping from every functional requi
 ## 48. Web Factory implementation approval pack draft
 
 SPEC-23 consolidates the proposed bounded Web Factory slice, recommended logical architecture, exclusions, mandatory proof gates, unresolved user-owned decisions, traceability status and explicit implementation approval conditions. It is a review aid only and is not ready for approval; no implementation authority is created.
+
+
+## 49. Phase 0 test procedure and evidence protocol
+
+SPEC-24 defines a common repeatable test-case record, safe execution protocol, evidence bundle, readiness criteria and procedure outlines for the security test families. It remains a documentary draft: cases are not execution-ready, no tests have been run, and no implementation or test-execution authority is created.

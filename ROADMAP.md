@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure and operating specifications.
 
-**Specification status:** ten supporting draft documents have been created and their repository contents verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** twelve supporting draft documents have been created and their repository contents verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1707,11 +1707,13 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-08 | [Infrastructure, Hosting and Cost](spec/08-INFRASTRUCTURE-HOSTING-COST.md) | Deployment models, infrastructure domains, capacity, cost, security and portability |
 | SPEC-09 | [Operations and Business Plan](spec/09-OPERATIONS-BUSINESS-PLAN.md) | Commercial options, service ownership, support, abuse, legal review and retirement |
 | SPEC-10 | [Independent Review Plan](spec/10-INDEPENDENT-REVIEW-PLAN.md) | External architecture/security review scope, independence and finding management |
+| SPEC-11 | [Open Decision Register](spec/11-OPEN-DECISION-REGISTER.md) | Blocking product, architecture, operating and commercial decisions with evidence and status |
+| SPEC-12 | [Requirements Traceability](spec/12-REQUIREMENTS-TRACEABILITY.md) | Initial FR/SEC/NFR mapping to design components, tests and evidence |
 
 ### 38.3 Requirements traceability and decision control
 
 Before implementation baseline approval:
-- Assign stable requirement IDs to every in-scope product, security and non-functional requirement.
+- Maintain the open-decision register in SPEC-11 and assign owners/evidence to each blocking decision.\n- Expand SPEC-12 into executable test IDs and exact evidence links as implementation is approved.\n- Assign stable requirement IDs to every in-scope product, security and non-functional requirement.
 - Link each requirement to architecture components, ADRs, tests, evidence, owner and approval state.
 - Create the Architecture Decision Register entries required by SPEC-02; mark each proposed, accepted, rejected or superseded.
 - Create and assign the risk register required by SPEC-03; include residual risk and review/expiry dates.

@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** twenty-four supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** twenty-five supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1716,6 +1716,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-22 | [Phase 0 Requirement Coverage and Disposition Matrix](spec/22-PHASE-0-REQUIREMENT-COVERAGE-DISPOSITION-MATRIX.md) | Maps every FR-001–FR-026 and SEC-001–SEC-017 to planned tests or explicit conditional/deferred dispositions; records NFR test gaps and proof blockers |
 | SPEC-23 | [Web Factory Implementation Approval Pack Draft](spec/23-WEB-FACTORY-IMPLEMENTATION-APPROVAL-PACK-DRAFT.md) | Consolidates bounded first-slice scope, recommended architecture, proof gates, open user-owned decisions and implementation approval conditions; not approval or implementation authority |
 | SPEC-24 | [Phase 0 Test Procedure and Evidence Protocol](spec/24-PHASE-0-TEST-PROCEDURE-EVIDENCE-PROTOCOL.md) | Defines repeatable case records, execution safety protocol, security procedure outlines, evidence bundles and readiness criteria; no tests executed |
+| SPEC-25 | [Phase 0 Functional Test Procedures](spec/25-PHASE-0-FUNCTIONAL-TEST-PROCEDURES.md) | Adds repeatable functional/lifecycle case outlines for FR-001–FR-026, linked NFRs, expected outcomes and negative assertions; planned only |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1883,3 +1884,8 @@ SPEC-23 consolidates the proposed bounded Web Factory slice, recommended logical
 ## 49. Phase 0 test procedure and evidence protocol
 
 SPEC-24 defines a common repeatable test-case record, safe execution protocol, evidence bundle, readiness criteria and procedure outlines for the security test families. It remains a documentary draft: cases are not execution-ready, no tests have been run, and no implementation or test-execution authority is created.
+
+
+## 50. Phase 0 functional test procedures
+
+SPEC-25 adds planned functional/lifecycle test procedure outlines across FR-001–FR-026, including expected outcomes, negative assertions and conditional/later dispositions. These are not execution-ready test cases; no test has been run and no implementation authority is created.

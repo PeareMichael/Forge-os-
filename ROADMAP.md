@@ -1720,6 +1720,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-26 | [Phase 0 Test Readiness and Deferred-Work Register](spec/26-PHASE-0-TEST-READINESS-AND-DEFERRED-WORK-REGISTER.md) | Assigns proposed accountable roles, completion evidence, triggers and safe deferral rules to remaining FR/SEC/NFR and proof-decision gaps; no authority granted |
 | SPEC-27 | [Phase 0 Test-to-Evidence Traceability Matrix](spec/27-PHASE-0-TEST-TO-EVIDENCE-TRACEABILITY-MATRIX.md) | Maps all 63 reserved test IDs to procedure sources, minimum evidence, readiness constraints and reporting dispositions |
 | SPEC-28 | [Phase 0 Proof Stage to Implementation Gate Crosswalk](spec/28-PHASE-0-PROOF-STAGE-TO-IMPLEMENTATION-GATE-CROSSWALK.md) | Maps proof stages P0–P10 to implementation gates G1–G10 while preserving their distinct semantics and acceptance authority |
+| SPEC-29 | [Phase 0 Proof Decision Brief](spec/29-PHASE-0-PROOF-DECISION-BRIEF.md) | Decision-ready options, recommended directions, evidence requirements and dependency order for D-013 and D-021–D-024; no decisions or authority granted |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1906,3 +1907,7 @@ SPEC-27 maps all 63 reserved test IDs to current procedure sources, minimum evid
 ## 53. Proof-stage to implementation-gate crosswalk
 
 SPEC-28 maps P0–P10 in SPEC-14 to G1–G10 in SPEC-15. Proof stages and implementation gates remain distinct; completion of a proof stage does not automatically pass its corresponding gate. No approval or execution authority is created.
+
+## 54. Phase 0 proof decision brief
+
+SPEC-29 turns the remaining autonomy, reference-project, execution-environment, numerical-limit and independent-verification decisions into bounded options with recommended directions and evidence requirements. It preserves each as user-owned and Open in SPEC-11. The dependency order is explicit: define workload, evaluate environment, derive and approve limits, confirm verifier, then finalise authority and approval pack. No provider, spend, numerical limit, verifier, reference project or implementation permission is approved by the brief.

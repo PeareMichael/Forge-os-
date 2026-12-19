@@ -64,9 +64,9 @@ It does not approve scope, accept an ADR, select an environment, set numerical l
 
 ## 4. Non-functional requirement test gap register
 
-SPEC-12 §5 defines NFR groups but does not assign stable NFR requirement IDs or test IDs. The following provisional test IDs are reserved here; they must be promoted into SPEC-21 before test-case authoring. They are not evidence of execution.
+SPEC-12 §5 defines NFR groups but does not assign stable NFR requirement IDs or test IDs. The following stable planned test IDs are recorded in SPEC-21 §7. They are not evidence of execution.
 
-| NFR group | Provisional test ID(s) | Phase 0 treatment | Acceptance definition still required |
+| NFR group | Planned test ID(s) | Phase 0 treatment | Acceptance definition still required |
 |---|---|---|---|
 | NFR-SEC Security | Covered by T-SEC001-01 through T-SEC017-02 | Mandatory applicable controls | Threat-specific negative assertions and independent review. |
 | NFR-REL Reliability/recovery | T-NFR-REL-01 | In scope | Measured interruption/recovery behaviour, idempotency and data-integrity criteria. |
@@ -84,7 +84,7 @@ SPEC-12 §5 defines NFR groups but does not assign stable NFR requirement IDs or
 - This is identifier-level documentary coverage, not proof that each test is sufficiently detailed, executable, independently reviewed or passed.
 - Some test IDs intentionally cover multiple related requirements. The execution record must retain all linked IDs.
 - FR-001, FR-004, FR-023 and several security/NFR rows require more precise step-level assertions before Ready status.
-- NFR test IDs are provisional until copied into the authoritative SPEC-21 register.
+- NFR test IDs are now reserved in the authoritative SPEC-21 register; detailed procedures and criteria remain open.
 - No requirement may be counted as passed merely because a test ID exists.
 - Deferred requirements remain in the complete-product denominator and must appear in honest coverage reports.
 

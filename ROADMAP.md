@@ -1689,9 +1689,9 @@ This section is not a commitment to build every capability immediately. It is a 
 
 ### 38.1 Purpose and status
 
-The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure and operating specifications.
+The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** twelve supporting draft documents have been created and their repository contents verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** thirteen supporting draft documents have been created and their repository contents verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1709,6 +1709,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-10 | [Independent Review Plan](spec/10-INDEPENDENT-REVIEW-PLAN.md) | External architecture/security review scope, independence and finding management |
 | SPEC-11 | [Open Decision Register](spec/11-OPEN-DECISION-REGISTER.md) | Blocking product, architecture, operating and commercial decisions with evidence and status |
 | SPEC-12 | [Requirements Traceability](spec/12-REQUIREMENTS-TRACEABILITY.md) | Initial FR/SEC/NFR mapping to design components, tests and evidence |
+| SPEC-13 | [Autonomous Development Specification](spec/13-AUTONOMOUS-DEVELOPMENT-SPECIFICATION.md) | End-to-end automation levels, delegated decisions, orchestration, bounded execution/repair, evidence, continuity and stop conditions |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1739,7 +1740,7 @@ The following are blocking decisions, not details to silently assume:
 11. Support hours, incident coverage, vulnerability response and operational ownership.
 12. Numerical quality, performance, availability, recovery and cost thresholds based on prototypes.
 
-For each, record evidence and trade-offs. Where the user must choose, present a concise recommendation with consequences and request approval; do not invent the answer.
+For each, record evidence and trade-offs. Under SPEC-13, Forge OS should select and record evidence-based defaults for routine technical and sequencing decisions. Request user approval only for genuinely user-owned product choices, material external commitments, spending, legal/privacy commitments, credentials, irreversible actions, public release or unresolved high-impact risk. Do not silently turn a recommendation into an approved decision.
 
 ### 38.5 Remaining completion work
 
@@ -1763,7 +1764,7 @@ No application source-code implementation, production build, deployment or publi
 
 Use these states separately:
 - **Roadmap complete to audited planning scope:** the programme scope and known requirement areas are captured.
-- **Specification drafted:** the ten supporting documents exist and have been verified in the repository.
+- **Specification drafted:** the thirteen supporting documents exist and have been verified in the repository.
 - **Specification approved:** blocking decisions and cross-document consistency have been reviewed and formally accepted.
 - **Implementation-ready:** prototypes, traceability, risk treatment, technical choices and independent review meet the defined gate, and the user approves the baseline.
 - **Built / tested / verified / released:** only when the corresponding implementation evidence and approvals exist.

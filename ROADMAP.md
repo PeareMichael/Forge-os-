@@ -55,7 +55,9 @@ This is a proposed minimum useful release, to be confirmed during Phase 0.
 
 ### High-level flow
 
-`User Interface → Central Controller → Governance and Project Services → Build/Quality Services → Isolated Workers → Preview/Export/Deployment`
+`User Interface → Central Controller → Governance and Project Services → Forge Production Engine → Platform Build Adapters → Isolated Build/Test Workers → Verified Artifacts → Preview/Export/Deployment`
+
+The **Forge Production Engine** is the shared production orchestration capability. It coordinates real source creation and change management, toolchain selection, compilation/build execution, application launch, testing, diagnostics, authorised repair, packaging and delivery. It is not itself a compiler and must not pretend that generated source code is a completed application. Platform-specific adapters provide the actual toolchains and runtime behaviours.
 
 Cross-cutting services provide identity and access control, records/audit, data management, secrets, observability, provider integrations and recovery.
 
@@ -169,21 +171,23 @@ Build:
 
 **Gate:** a user can move from an idea to a coherent, reviewable web project with traceable requirements and controlled changes.
 
-### Phase 3 — Complete end-to-end build pipeline
-Build:
-- Build orchestration and job queue.
-- Secure, disposable execution environments.
-- Dependency installation and management.
-- Build, run and preview workflows.
+### Phase 3 — Forge Production Engine and complete web build pipeline
+Build the first working production path for web projects, including:
+- Shared production orchestration, durable job state, queues and cancellation.
+- A versioned platform-adapter contract and the initial web build adapter.
+- Secure, disposable execution environments and controlled toolchain images.
+- Project preparation, dependency resolution and installation.
+- Actual compilation/build execution, application launch, runtime health checks and preview.
 - Environment configuration without exposing secrets.
-- Build logs and actionable error reporting.
-- Repeatable build outputs.
-- Artefact storage and export.
-- Recovery from interrupted or failed jobs.
+- Structured build logs, diagnostics and actionable error reporting.
+- Repeatable build outputs, artifact storage, integrity checks and export.
+- Bounded, policy-controlled repair/rebuild cycles.
+- Recovery from interrupted, failed or partially completed jobs.
+- Build provenance linking source revision, toolchain, dependencies, configuration, job and resulting artifact.
 
-**Gate:** a representative web project can be generated, built, run, previewed, stopped and rebuilt reliably without compromising the host or other projects.
+**Gate:** a representative web project can be generated, built using the real toolchain, launched, exercised, previewed, stopped, rebuilt and exported as a working deliverable. The test must verify the running application and artifact, not merely successful code generation. Isolation and recovery tests must pass.
 
-### Phase 4 — Quality and security assurance
+### Phase 4 — Quality, security and production verification
 Build:
 - Automated unit, integration and end-to-end test workflows.
 - Requirements-to-test traceability.
@@ -239,12 +243,12 @@ Consider after the core factory is dependable:
 **Gate:** advanced autonomy must demonstrate measurable benefit without weakening security, traceability, user control or reliability.
 
 ### Phase 8 — Platform expansion
-Add platform targets in a controlled order after the web factory is proven:
-- Android application creation.
-- Desktop/computer software creation.
-- Additional runtimes and deployment targets as justified.
+After the web production path is proven, add specialist production factories in this order:
+1. **Android Factory:** native Android project creation and import, Android SDK/toolchain management, Kotlin/Java support, Gradle builds, APK/AAB packaging, emulator testing, supported physical-device testing, signing and release preparation.
+2. **Desktop Factory:** selected desktop operating systems and frameworks, platform-specific compilation, packaging, compatibility testing, signing/notarisation where applicable and release preparation.
+3. Additional runtimes and deployment targets only where justified by user demand and a documented business, security and maintenance case.
 
-Each platform must have its own build workers, toolchains, compatibility rules, security model, test matrix and release gates. Platform expansion must not destabilise the web-first product.
+The architecture must define the platform-adapter contract during the initial design, but Android and desktop toolchains are not first-release delivery commitments. Each platform must have its own isolated build workers, toolchain/version policy, compatibility matrix, permissions, packaging rules, signing model, test strategy and release gates. Reuse shared orchestration, governance, project records and evidence services without forcing platform-specific build steps into one generic pipeline. Platform expansion must not destabilise the proven web factory.
 
 ---
 
@@ -268,6 +272,10 @@ The following capabilities are part of the roadmap. They should be integrated in
 122. Controlled self-improvement safeguards.
 
 ### Additional capabilities (initial recommendations)
+- Forge Production Engine and platform build-adapter framework.
+- Real application build, launch, package and export workflows.
+- Bounded automated diagnosis, repair, rebuild and retest.
+- Existing-project import, analysis and continuation.
 - End-to-End Build Pipeline.
 - Secure Code Execution Environment.
 - Visual Website Editor.
@@ -332,6 +340,10 @@ Forge OS must be tested as a product in its own right, not only by testing appli
 
 Required test areas:
 - Module and API contract tests.
+- Real build, launch, runtime health, package installation and artifact-integrity tests for each supported platform.
+- Build repeatability, clean-environment rebuilds, dependency-resolution failures and toolchain-version compatibility.
+- Repair-loop limits, regression detection, repair approval boundaries and proof that failed checks remain visible.
+- Import assessment, source preservation, conflict handling and successful rebuild of supported existing projects.
 - End-to-end user workflows.
 - Authentication, permissions and approval boundaries.
 - User, project and worker isolation.
@@ -616,6 +628,7 @@ The roadmap must not accidentally turn into an attempt to build every capability
 
 ### Proposed first-release must-have
 - Secure account/workspace/project foundation appropriate to the selected user model.
+- A working web production path: generate or modify real source, execute the real web toolchain in isolation, launch and preview the application, run agreed tests, diagnose failures, create a verified exportable deliverable and retain build evidence.
 - Project creation and requirements capture.
 - Reviewable specification and plan.
 - Basic design and web application generation.
@@ -781,13 +794,13 @@ These must be decided using documented criteria and prototypes where uncertainty
 
 ## 20. Updated next-step sequence and readiness verdict
 
-1. Confirm product definition, user segment and first-release boundary.
+1. Confirm product definition, user segment and first-release boundary, including the definition of a working web deliverable.
 2. Map the core user journeys and write measurable requirements.
 3. Produce control-plane / execution-plane / artifact-plane architecture diagrams.
 4. Define module responsibilities, interfaces, events and failure contracts.
 5. Define the data model, ownership, privacy and lifecycle.
 6. Threat-model the whole system, especially AI tools, source control, build workers and preview.
-7. Prototype and compare the highest-risk architecture choices (especially worker isolation, build workflow and AI orchestration).
+7. Define the Forge Production Engine and platform-adapter contracts; prototype the highest-risk choices (especially worker isolation, real web builds, runtime preview, artifact handling, repair boundaries and AI orchestration).
 8. Decide technology only after the comparisons and record each decision.
 9. Set numerical performance, reliability, cost, accessibility and security acceptance criteria.
 10. Write phase-by-phase acceptance tests and run architecture failure simulations.
@@ -796,3 +809,185 @@ These must be decided using documented criteria and prototypes where uncertainty
 13. Begin implementation only after approval.
 
 **Readiness verdict:** the roadmap is now substantially more complete and internally controlled, but it is not honestly possible to certify it as “10/10” or airtight before product decisions, prototypes, threat modelling and independent review are completed. It is ready for the next detailed design/review cycle, not for an unreviewed production build.
+
+
+---
+
+## 21. Forge Production Engine — mandatory core capability
+
+### Purpose and product promise
+Forge OS must create and deliver real working software, not stop at plans, mock-ups, generated code or build instructions. The Forge Production Engine is the shared orchestration system that turns an approved project specification and source revision into a running, tested, packaged and exportable software deliverable.
+
+A task is not a successful production run merely because an AI agent produced code, a command was issued, or a compiler returned success. The resulting application must be launched or installed in an appropriate test environment and pass the acceptance checks defined for that project and platform.
+
+### Responsibilities
+- Coordinate project preparation, source changes, build jobs, test jobs, repair jobs, packaging and artifact delivery.
+- Select a declared, compatible platform adapter and pinned toolchain image.
+- Resolve and record dependencies and build configuration.
+- Execute real build commands in isolated workers.
+- Launch the built application or service in a controlled runtime.
+- Run health checks and project acceptance tests.
+- Capture structured logs, diagnostics, exit status, timings and resource use.
+- Identify build/runtime/test failures and produce evidence-backed diagnoses.
+- Propose or execute repairs only within the task's approved authority and scope.
+- Rebuild and rerun affected tests after changes.
+- Package, validate, store and export deliverables.
+- Record source revision, toolchain, dependency lock state, configuration references, worker image, build identity, test results, artifact digest and approval history.
+- Support cancellation, bounded retries, timeouts, resumable state where safe and recovery from partial failure.
+
+### Explicit non-goals and safeguards
+- The engine is not a single universal compiler; actual compilation is performed by platform-specific toolchains.
+- It must not claim an application works solely because source generation or compilation succeeded.
+- It must not silently change project scope, replace user work, upgrade dependencies or weaken tests to make a build pass.
+- It must not hide failed attempts, suppress test failures or mark an unverified artifact as successful.
+- It must not expose production credentials or signing keys to model context or untrusted build workers.
+- It must not publish, deploy, sign with a protected release identity or perform destructive operations without the required approval.
+- Autonomous repair must have explicit scope, attempt/time/cost limits, regression checks and stop conditions. Material, destructive, security-sensitive or ambiguous repairs require user review.
+
+## 22. Platform factories and adapter contract
+
+### Shared platform-independent services
+All factories should reuse the central project model, requirements, source/change records, AI orchestration, permissions, approvals, job orchestration, audit, evidence, artifact storage, cost controls, recovery and release governance.
+
+### Platform-specific production adapters
+Each adapter must declare and version:
+- Supported project types, languages, frameworks and project layouts.
+- Required toolchains, versions, operating-system images and dependency managers.
+- Build, run, test, package and clean-up commands or APIs.
+- Required permissions, filesystem boundaries, network needs and resource profiles.
+- Runtime launch and health-check strategy.
+- Supported output artifact types and validation rules.
+- Compatibility matrix and unsupported features.
+- Security controls, signing requirements and release constraints.
+- Known limitations, maintenance owner and end-of-support policy.
+
+The adapter contract must support capability discovery, schema validation, job submission, progress events, cancellation, structured results, artifact references and failure classification. Adapters must not receive broad control-plane credentials.
+
+### Initial platform sequence
+1. **Web Factory — first production target.** Deliver working websites and web applications, including build, run, preview, test, repair, export and deployment preparation.
+2. **Android Factory — second production target.** Deliver native Android applications, including project creation/import, Kotlin/Java support, Android SDK and Gradle integration, APK and AAB outputs, emulator tests, supported physical-device tests, secure signing and release preparation.
+3. **Desktop Factory — third production target.** Deliver selected desktop applications with platform-specific build, package, install, compatibility and release workflows.
+
+The initial architecture must be extensible to these adapters, but only the web adapter is in the first-release implementation scope unless the approved Phase 0 product requirements explicitly change that boundary.
+
+## 23. End-to-end production lifecycle and durable states
+
+Every production job must use a durable, auditable state machine. At minimum, define and test these states:
+1. Requested — user/project request captured.
+2. Planned — target platform, scope, dependencies, commands, budgets and acceptance criteria declared.
+3. Awaiting approval — any required change or sensitive operation awaits authorisation.
+4. Prepared — source revision and clean job environment established.
+5. Building — actual toolchain execution is in progress.
+6. Built — build command completed and output was captured; this does not yet mean the app is verified.
+7. Launching — output is started or installed in a controlled test environment.
+8. Testing — runtime, functional, compatibility, security and project-specific checks execute.
+9. Repair proposed / Repairing — a bounded repair is reviewed or performed under granted authority.
+10. Rebuilding / Retesting — the changed source is rebuilt and affected checks rerun.
+11. Packaging — approved output is packaged and metadata generated.
+12. Verifying — artifact integrity, provenance, acceptance evidence and release conditions are checked.
+13. Ready for review — required evidence is available for human or independent review.
+14. Approved / Released — only after the required authorised decisions and release actions.
+15. Failed / Cancelled / Blocked — terminal or recoverable outcomes with reason, evidence and safe cleanup.
+
+Define allowed transitions, retry rules, idempotency, timeout behaviour, cancellation semantics, duplicate-job handling, partial artifact cleanup and recovery after controller/worker restart. Never treat 'Built', 'Tested', 'Verified', 'Approved' and 'Released' as interchangeable states.
+
+## 24. Runtime testing, diagnostics and bounded repair
+
+### Testing requirements
+A platform production workflow must verify more than compilation:
+- Launch or install the produced application in the appropriate runtime.
+- Check startup, health and critical user journeys.
+- Run unit, integration and end-to-end tests as applicable.
+- Check supported browser/device/OS compatibility.
+- Check accessibility, performance and security requirements appropriate to the platform.
+- Verify packaging, artifact integrity and installation where applicable.
+- Preserve test environment, version, inputs, expected and actual outcomes, logs and evidence.
+
+### Repair workflow
+- Classify failures (source, dependency, toolchain, environment, runtime, test, packaging, infrastructure or unknown).
+- Link a diagnosis to logs and reproducible evidence.
+- Propose the smallest scoped correction and identify affected requirements/tests.
+- Check authority and approval before applying it.
+- Preserve the prior source revision and diff.
+- Rebuild and rerun relevant tests plus regression checks.
+- Stop on repeated failure, uncertain diagnosis, scope expansion, suspected security issue, destructive change or exhausted budget.
+- Escalate unresolved issues with a clear explanation and evidence.
+
+A repair agent must not approve its own high-risk change or independently certify its own repair. The system must keep failed attempts visible and distinguish an attempted repair from a verified fix.
+
+## 25. Artifact, packaging, signing and delivery requirements
+
+### Deliverable types
+- Web: source project export, build output, runnable preview and deployment-ready package where supported.
+- Android: source project, installable APK for appropriate distribution/testing, and AAB for supported Play distribution workflows.
+- Desktop: source project and platform-specific installable packages for each explicitly supported target.
+
+### Artifact controls
+- Associate every artifact with a unique identity, project, platform, version, source revision and build job.
+- Record cryptographic digest, size, format, toolchain, dependency information and provenance.
+- Validate file format and integrity before exposing an artifact as downloadable.
+- Store artifacts in controlled storage with access checks, retention rules and malware/content scanning where appropriate.
+- Make source and output exportable without proprietary lock-in where technically and legally possible.
+- Retain relevant build/test evidence and known limitations with the deliverable.
+- Never invent or display a download link until the exact artifact exists and its access path is verified.
+
+### Signing and publication
+- Separate development/debug signing from protected release signing.
+- Store signing keys in a dedicated protected facility; do not expose key material to models, logs or ordinary workers.
+- Use narrowly scoped signing services and auditable authorisation.
+- Require explicit approval for protected release signing, production publication, store submission, domain/DNS changes and other sensitive release actions.
+- Define key creation, access, rotation, backup, revocation and compromise response before release signing is offered.
+- Treat store submission as a separate workflow with its own account ownership, policy checks, review and user approval.
+
+## 26. Existing-project import and continued development
+
+Forge OS must support both greenfield creation and controlled continuation of existing projects.
+
+Required workflow:
+- Import from supported archives and source-control providers.
+- Inspect project structure, languages, frameworks, dependencies, build scripts, licences and platform targets in an isolated analysis environment.
+- Identify missing prerequisites, unsupported components, vulnerabilities and build risks before execution.
+- Create a baseline inventory and preserve the original imported source revision.
+- Explain the proposed changes and show diffs before applying material modifications.
+- Detect concurrent edits and conflicts; never silently overwrite user changes.
+- Build and test the imported project using the applicable platform adapter.
+- Allow feature additions, bug fixes, refactoring and supported upgrades through the same approval, testing, provenance and recovery controls as newly created projects.
+- Provide a complete export path and a way to restore the pre-change state.
+
+Importing a project is not permission to execute its scripts, send its data externally, alter its dependencies or change its licence. Those actions remain subject to sandboxing, policy and approval.
+
+## 27. Production acceptance gates and definition of done
+
+Phase 0 must define representative reference projects and numerical targets for build time, success rate, cost, supported project size, compatibility and recovery. Do not invent targets before workloads and budgets are understood.
+
+### First web production release
+At minimum, demonstrate that a representative user can:
+- Describe a web application and approve its specification.
+- Generate and review real source files.
+- Build using the declared web toolchain in an isolated environment.
+- Launch and interact with the resulting application in preview.
+- Run agreed automated tests and inspect failures.
+- Make an authorised correction, rebuild and retest.
+- Export the source and a verified working build deliverable.
+- Retrieve the build logs, test evidence, source revision and artifact provenance.
+- Restore a previous project version after a failed or unwanted change.
+
+### Android factory release gate
+Before claiming Android production support, demonstrate:
+- Creation and import of supported Android project types.
+- Reproducible Gradle builds with declared Android SDK/toolchain versions.
+- Production of valid APK and/or AAB artifacts for declared use cases.
+- Installation and launch of APK test outputs in supported emulator configurations.
+- Automated tests for agreed critical user journeys and compatibility targets.
+- Diagnostics and bounded repair/rebuild/retest.
+- Secure separation of debug and release signing.
+- Artifact integrity, source-to-build provenance and explicit release approvals.
+
+Physical-device testing must be included in the declared support level before claiming it is supported; emulator-only coverage must be labelled honestly.
+
+### Desktop factory release gate
+Before claiming desktop production support, demonstrate actual compilation, packaging, installation/launch, compatibility testing, artifact verification and release governance for each named operating-system target.
+
+### Definition of done for any generated application
+A project may be called **built** only when its real build completed and outputs were captured. It may be called **working/verified** only when it was launched or installed in an appropriate environment and its agreed critical acceptance tests passed. It may be called **release-ready** only when the required security, compatibility, provenance, review and approval gates also passed. State limitations and untested areas plainly.
+

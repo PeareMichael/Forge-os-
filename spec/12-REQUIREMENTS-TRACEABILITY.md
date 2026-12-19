@@ -89,3 +89,28 @@ This matrix is specified, not executed. No application implementation or accepta
 | FR-020 | Evidence-based completion and truthful status | SPEC-06, SPEC-07, SPEC-13 | Built/tested/verified/approved/released states cannot be conflated; missing evidence blocks completion | Specified |
 | FR-021 | Autonomous continuity and durable records | SPEC-02, SPEC-04, SPEC-07, SPEC-13 | Save-and-fetch verification, resume after interruption and audit completeness | Specified |
 | FR-022 | Safe autonomous stop and escalation | SPEC-03, SPEC-05, SPEC-13 | Approval missing, scope conflict, security concern, exhausted budget and repeated-failure scenarios stop safely |
+
+
+## 10. End-to-end production proof traceability (SPEC-14)
+
+The following requirements are already stated across the product and production-engine specifications. SPEC-14 turns them into one ordered, evidence-bearing Phase 0 proof. These rows are specified, not implemented or passed.
+
+| Proof ID | Capability being proved | Requirements | Proof stage | Required evidence | Status |
+|---|---|---|---|---|---|
+| P0-IDEA | Natural-language idea becomes versioned requirements and acceptance criteria | FR-002, FR-003 | P0 | Input snapshot, requirement version, assumptions, acceptance matrix | Planned |
+| P0-DESIGN | Requirements become coherent design and dependency-aware task plan | FR-003, FR-017, FR-018 | P1 | Design, task graph, risks, scope manifest and approval | Planned |
+| P0-SOURCE | Forge creates a real project and controlled source changes | FR-004, FR-019 | P2 | Source revision, file manifest, diff and policy log | Planned |
+| P0-BUILD | Actual pinned web toolchain builds the source in an isolated worker | FR-005, SEC-003 | P3 | Worker/toolchain identity, command, logs, exit status and digest | Planned |
+| P0-RUNTIME | Built application launches and works in constrained preview | FR-006, SEC-004 | P4 | Runtime health, critical journeys, isolation and teardown | Planned |
+| P0-TEST | Critical requirements are tested against exact source/artifact | FR-007, FR-013 | P5 | Test results, environment, revision, digest and findings | Planned |
+| P0-DIAGNOSE | Controlled failure is detected and accurately diagnosed | FR-008, FR-020 | P6 | Defect record, failing test, logs and diagnostic | Planned |
+| P0-REPAIR | Repair remains within approved scope and bounded limits | FR-008, FR-018, FR-019, FR-022 | P7 | Repair diff, policy decisions, limits and checkpoint | Planned |
+| P0-RETEST | Rebuild and regression retest prove repair outcome | FR-005, FR-007, FR-008, FR-020 | P8 | New build logs/digest and regression results | Planned |
+| P0-EXPORT | Source, records and artifacts export with integrity and provenance | FR-009, FR-010 | P9 | Export manifest, digests and provenance | Planned |
+| P0-IMPORT | Clean re-import preserves declared project and evidence | FR-010, FR-011 | P9 | Import log, comparison and clean build/runtime/test | Planned |
+| P0-INDEPENDENT | Separate verifier checks the final evidence chain | FR-009, FR-020 | P10 | Independent verification report and findings | Planned |
+| P0-NEGATIVE | Scope, security, cancellation, recovery and budget boundaries hold | FR-011, FR-014, FR-018, FR-021, FR-022; SEC-001–SEC-011 | §7 | Denial records and proof no prohibited side effect occurred | Planned |
+
+### Proof status rule
+
+A proof row moves from Planned to Executed only when a run record exists. It moves to Passed only when the defined evidence is reviewed and meets its acceptance criteria. A plan, specification, generated code sample or successful isolated build cannot be reported as a passed end-to-end proof. Android and Desktop proof rows are deliberately deferred until their platform phases.

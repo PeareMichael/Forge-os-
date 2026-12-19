@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Web Proof Test ID Register
 **Status:** Draft test catalogue; cases are planned, not implemented or executed  
 **Version:** 0.1  
-**Related:** SPEC-07, SPEC-12, SPEC-14, SPEC-18 and SPEC-20.
+**Related:** SPEC-07, SPEC-12, SPEC-14, SPEC-18, SPEC-20 and SPEC-32.
 
 ## 1. Purpose and status
 

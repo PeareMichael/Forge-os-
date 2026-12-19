@@ -104,7 +104,7 @@ A test may become Ready only when all applicable items are complete:
 
 ## 5. Known traceability defects and required follow-up
 - SPEC-25's accessibility/responsive procedure uses T-FR013-01 for FR-013; the separate visual/interaction procedure uses T-FR023-01 for FR-023. These are distinct requirements and must remain distinct test cases.
-- SPEC-22 correctly notes that FR-001, FR-004 and FR-023 need more precise step-level assertions. Those refinements remain open.
+- SPEC-25 now contains deterministic setup, ordered steps, expected outcomes and negative assertions for FR-001 ownership/lifecycle, FR-004 source revision/conflict/recovery, and FR-023 design-to-screen/state/flow traceability. These cases are materially more detailed; exact approved fixtures, scope-specific acceptance criteria and independent review remain prerequisites.
 - SPEC-24 defines a separate procedure for each security test ID; each still requires its own approved fixture, execution record and reviewer outcome.
 - SPEC-25 §4 defines repeatable procedures for all eight NFR IDs. Approved targets, workload fixtures, numeric criteria, evidence destinations and reviewers remain open.
 - Evidence path above is a naming convention only; the actual store/provider and access policy remain unselected.

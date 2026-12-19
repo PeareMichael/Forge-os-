@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** fourteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** fifteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1711,6 +1711,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-12 | [Requirements Traceability](spec/12-REQUIREMENTS-TRACEABILITY.md) | Initial FR/SEC/NFR mapping to design components, tests and evidence |
 | SPEC-13 | [Autonomous Development Specification](spec/13-AUTONOMOUS-DEVELOPMENT-SPECIFICATION.md) | End-to-end automation levels, delegated decisions, orchestration, bounded execution/repair, evidence, continuity and stop conditions |
 | SPEC-14 | [Autonomous Production Proof Plan](spec/14-AUTONOMOUS-PRODUCTION-PROOF-PLAN.md) | Ordered Phase 0 proof from idea through design, real web build/runtime, testing, bounded repair, rebuild/retest, export, clean re-import and independent verification |
+| SPEC-15 | [Web Factory Implementation Baseline Proposal](spec/15-WEB-FACTORY-IMPLEMENTATION-BASELINE.md) | Bounded first Web Factory vertical-slice scope, logical architecture, delegated routine defaults, implementation order, acceptance gates and approval boundaries |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1800,3 +1801,12 @@ After the user approves the bounded proof baseline, Forge OS should make routine
 ### 39.6 Proof run sheet and reference application
 
 SPEC-14 now includes a mandatory pre-execution run-sheet template covering scope, approvals, workspace, worker/preview environment, network policy, non-production data, resource/spend ceilings, repair limits, cleanup, tests, evidence and verifier. It also recommends a small responsive project/task tracker as the first interactive reference application, with create/edit/complete flows, filtering/search, empty/error states and persistent test state. This is a candidate for review, not an approved proof target. The proof remains unexecuted until all applicable run-sheet fields and approvals are complete.
+
+
+## 40. Web Factory implementation baseline preparation
+
+SPEC-15 translates the product direction and SPEC-14 proof into a bounded first Web Factory implementation proposal. It defines the first vertical slice, exclusions, reference application recommendation, modular-monolith control plane with isolated execution and preview boundaries, implementation sequence, acceptance gates, delegated routine decisions and stop conditions.
+
+The baseline deliberately does not freeze an unsupported technology stack or select a hosted SaaS provider. The architecture and security decisions in SPEC-02, SPEC-03 and SPEC-11 remain subject to evidence-based ADRs. D-021 through D-024 remain proof gates. The baseline is a proposal only: it does not authorise application source changes, builds, external services, spending, production access or deployment. Explicit approval of the reviewed baseline and bounded scope remains required before implementation begins.
+
+The next planning objective is to prepare the decision/ADR pack needed to make the baseline approvable without asking the user to choose routine technical details. Routine compatible technical choices should be recommended with evidence; product ownership, external commitments, security-risk acceptance and implementation authority remain approval-gated.

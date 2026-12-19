@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Test Procedure and Evidence Protocol
 **Status:** Draft framework; not execution-ready  
 **Version:** 0.1  
-**Related:** SPEC-03, SPEC-07, SPEC-11, SPEC-14, SPEC-18, SPEC-20–SPEC-23.
+**Related:** SPEC-03, SPEC-07, SPEC-11, SPEC-14, SPEC-18, SPEC-20–SPEC-28.
 
 ## 1. Authority and safety
 This document defines repeatable test-case and evidence requirements. It does not authorise implementation, builds, untrusted execution, external accounts, credentials, spending or deployment. Isolation/adversarial tests require an explicitly approved disposable environment, documented containment and cleanup, and qualified review. Never run hostile fixtures or boundary tests against a personal workstation, live service or shared environment.

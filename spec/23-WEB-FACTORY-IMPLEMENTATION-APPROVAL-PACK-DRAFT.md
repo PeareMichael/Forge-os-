@@ -63,7 +63,7 @@ Other product, legal, commercial, jurisdiction, tenant, support and hosting deci
 - SPEC-20 maps FR-001–FR-026 and SEC-001–SEC-017 to planned tests/dispositions.
 - SPEC-21 reserves stable functional, security and NFR test identifiers.
 - SPEC-22 records identifier-level coverage and in-scope/conditional/excluded/deferred/later dispositions.
-- SPEC-24 defines the common execution/evidence protocol and grouped security procedure outlines.
+- SPEC-24 defines the common execution/evidence protocol and separate procedure steps for each security test ID; approved environment, fixtures and review remain open.
 - SPEC-25 provides functional procedure outlines; accessibility/responsive coverage uses T-FR013-01 for FR-013, while visual/interaction coverage uses the separate T-FR023-01 case for FR-023.
 - SPEC-26 assigns proposed accountable roles, triggers and completion evidence to remaining readiness gaps and proof decisions.
 - SPEC-27 maps all 63 reserved test IDs to procedure sources, minimum evidence and readiness constraints.

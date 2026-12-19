@@ -1,6 +1,6 @@
 # Forge OS — Master Roadmap
 **Product:** Forge OS — The Software Creation Platform (tagline proposed, not yet approved)  
-**Roadmap status:** Working baseline for review; not yet frozen or approved as the final architecture  
+**Roadmap status:** Strengthened working baseline; design review remains open; not frozen or approved as the final architecture  
 **Repository:** `PeareMichael/Forge-os-`  
 **Primary branch:** `main`  
 **Last updated:** 19 December 2026
@@ -314,15 +314,15 @@ These requirements apply throughout all phases, not just a later security phase.
 - Keep security exceptions documented, time-limited and approved.
 - Test tenant/project isolation and hostile cross-project access explicitly.
 
-Candidate reference frameworks and standards to evaluate during Phase 0:
-- NIST Secure Software Development Framework (SSDF).
-- OWASP Application Security Verification Standard (ASVS).
-- SLSA supply-chain provenance concepts.
-- WCAG 2.2 accessibility guidance.
-- OpenTelemetry for vendor-neutral observability.
-- Hardened sandbox approaches such as gVisor, subject to threat-model evaluation.
+Reference frameworks and standards (verify versions again at each release):
+- **NIST SSDF:** use SP 800-218 v1.1 as the current final baseline; track SP 800-218 Rev. 1 / SSDF 1.2 as a draft until NIST publishes a final version. Consider NIST SP 800-218A for generative-AI-specific secure-development practices.
+- **OWASP ASVS:** use version 5.0.0 as the current stable web-application security verification reference; select applicable requirements and verification depth rather than claiming blanket compliance.
+- **SLSA:** use the approved v1.2 specification as the supply-chain reference. Select realistic Build/Source track targets based on threat model and platform maturity; do not claim a level without satisfying and evidencing its requirements.
+- **WCAG:** use WCAG 2.2 as the target accessibility baseline, with a declared conformance level and manual plus automated evidence.
+- **OpenTelemetry:** evaluate for vendor-neutral traces, metrics and logs.
+- **Sandboxing:** evaluate gVisor and alternatives against the threat model, operational constraints and independent security evidence.
 
-Standards versions and applicability must be checked at the time each design or release decision is made; this list is a reference register, not a claim of certification or automatic compliance.
+Standards are reference frameworks, not automatic compliance or certification. Record exact version, selected requirements, exclusions, evidence and review date in the Standards Register.
 
 ---
 
@@ -437,3 +437,362 @@ Checklist completion must be evidenced; ticking an item is not a substitute for 
 
 ### Definition of “10/10”
 “10/10” means the design is internally consistent, scoped, testable, evidence-driven, risk-aware and ready for an informed implementation decision. It does **not** mean risk-free, guaranteed secure, legally certified or proven in production. Those claims require implementation evidence, independent testing and operational experience.
+
+
+---
+
+## 13. Architecture review — mandatory clarifications and repairs
+
+This section resolves gaps found during the roadmap audit. Where it is more specific than an earlier section, this section governs. These are design requirements and decisions still to be evaluated, not permission to begin implementation.
+
+### 13.1 Define the product before selecting the stack
+Phase 0 must explicitly decide:
+- Primary user groups: individual maker, professional developer, small team, organisation, or a staged subset.
+- Whether the first release is single-user, multi-user, or multi-tenant; do not assume enterprise multi-tenancy is required, but do not accidentally design it in later.
+- Account, organisation, workspace and project ownership rules.
+- The supported project types (for example, static sites, client-side web apps, full-stack apps, APIs) and what is deliberately unsupported.
+- Whether users bring their own hosting, use managed Forge OS hosting, or both.
+- Supported browsers, devices, languages, regions and data locations.
+- The first-release pricing/usage model, if any, and its effect on quotas and cost controls.
+- Success measures and a small number of representative reference projects.
+
+Create a **Product Requirements Document (PRD)** with user journeys, explicit non-goals, assumptions, terminology, measurable outcomes and a change-control process. A feature is not in first release merely because it appears somewhere in this roadmap.
+
+### 13.2 Separate the control plane from the execution plane
+The architecture must explicitly distinguish:
+- **Control plane:** identity, projects, permissions, planning, orchestration, approvals, audit, billing/quotas, configuration and status.
+- **Execution plane:** disposable build/test/preview workers that process untrusted project code and dependencies.
+- **Artifact/data plane:** source snapshots, uploaded assets, logs, test reports, provenance and generated artifacts.
+
+The control plane must not execute user-generated project code inside its own application process. Execution workers must not have direct access to control-plane databases or signing keys. Communication must use narrow, authenticated, authorised job contracts and scoped, short-lived credentials.
+
+### 13.3 Specify module ownership and contracts
+For every module, Phase 0 must document:
+- Purpose and explicit responsibilities.
+- Data it owns and data it may only read through an interface.
+- Inputs, outputs, events and failure responses.
+- Permission checks and audit events.
+- Timeouts, retry policy, idempotency and cancellation behaviour.
+- Versioning and compatibility expectations.
+- Dependencies and failure isolation.
+
+Initial logical modules to evaluate:
+1. Identity and Access.
+2. Organisation/Workspace/Project Management.
+3. Requirements and Specification.
+4. Design and UI System.
+5. AI Orchestration and Model Adapters.
+6. Central Controller / Workflow Orchestrator.
+7. Policy, Permissions and Approvals.
+8. Source Control and Change Management.
+9. Build/Test/Preview Orchestration.
+10. Isolated Worker Runtime.
+11. Artifact and Provenance Management.
+12. Quality and Security Assurance.
+13. Deployment and Release.
+14. Secrets and Configuration.
+15. Audit, Evidence and Records.
+16. Data Lifecycle and Privacy.
+17. Billing, Quotas and Resource Governance (if needed for the chosen product model).
+18. Observability, Support and Incident Management.
+
+Do not automatically turn each logical module into a separate deployable service. Document the module map and dependency graph first.
+
+### 13.4 Define the core data model and lifecycle
+At minimum, model and define relationships between:
+- User, identity, organisation and membership (if applicable).
+- Workspace and project.
+- Project requirement, specification and acceptance criterion.
+- Architecture/design decision.
+- Source repository, branch, commit and change set.
+- Agent/task/job, authority, approval and execution attempt.
+- Build, test run, report, artifact and provenance attestation.
+- Release, deployment, environment and rollback record.
+- Secret reference (never the secret value in ordinary records).
+- Audit event, evidence item, risk, defect and exception.
+- Usage event, quota and cost record (where applicable).
+
+For each data class specify owner, classification, permitted readers/writers, purpose, retention, deletion, export, backup, residency and encryption requirements. Define migrations, integrity constraints, recovery and audit retention. Decide how user deletion interacts with legal retention, security records, backups and immutable audit evidence; document the lawful and technical approach rather than promising impossible immediate erasure from every backup.
+
+### 13.5 Make AI orchestration predictable and bounded
+- Use an explicit workflow/state machine for consequential work; do not let an open-ended agent loop be the source of truth for task state.
+- Give each agent a declared role, allowed tools, data scope, authority ceiling, budget, time limit and stop conditions.
+- Validate model output against schemas and policy before it can trigger tools or change records.
+- Treat retrieved files, repository contents, web pages, tool output and user-generated project text as untrusted data, not policy instructions.
+- Separate planning from execution. A plan is not an approval.
+- Require idempotency keys and durable job state for retried actions.
+- Provide cancellation, timeout, retry limits, dead-letter handling and safe recovery from partial execution.
+- Prevent one agent from approving its own sensitive action or marking its own output independently verified.
+- Record model/provider, model version where available, prompt/template version, tool calls, policy decisions and output hashes as appropriate, while minimising sensitive prompt retention.
+- Evaluate AI features with representative test sets, adversarial cases, regression tests and human review. Measure task success, defect rate, policy violations, cost and latency.
+- Provide a deterministic non-AI path for critical permission, billing, audit, deployment and recovery logic.
+
+### 13.6 Harden the build and preview threat boundary
+The isolated execution design must address:
+- Escape from the worker to host, control plane or another tenant/project.
+- Cross-build contamination, including between jobs belonging to the same project.
+- Malicious packages, install scripts, compiler plugins and post-install hooks.
+- Network exfiltration, command-and-control and access to cloud metadata endpoints.
+- CPU, memory, disk, process, file-size, output and execution-time exhaustion.
+- Secret exposure through environment variables, logs, process listings, caches and artifacts.
+- Persistent storage and cache poisoning.
+- Malicious archive paths, symlinks, decompression bombs and file-type confusion.
+- Preview-origin attacks, access to local/private network resources, cookie leakage and cross-site scripting.
+- Worker compromise and malicious or forged job messages.
+
+Required controls to design and test:
+- Disposable workers and clean per-job workspaces; no shared writable state by default.
+- Strong isolation appropriate to the threat model, with a hardened VM or equivalent considered for hostile code.
+- Default-deny outbound network access, with narrowly allowlisted access when a build genuinely needs it.
+- Block cloud metadata and control-plane/private-network access from build jobs.
+- No production secrets in build jobs; use scoped, short-lived credentials only where unavoidable.
+- Resource quotas, process limits, timeouts and forced termination.
+- Signed/authenticated worker messages and least-privilege service identities.
+- Read-only base images, controlled caches and verified artifact transfer.
+- Separate preview origins/domains, short-lived preview access and safe browser isolation.
+- Regular worker image patching, rebuilds and compromise response.
+- Red-team or independent escape/isolation testing before external users can run untrusted code.
+
+### 13.7 Make source control and change review first-class
+- Decide whether Forge OS owns Git repositories, connects to external providers, or supports both.
+- Define branch, commit, diff, review, merge, tag and release semantics.
+- Preserve user ownership and portability; provide a complete export path.
+- Never overwrite user changes silently. Detect concurrent edits and conflicts.
+- Show understandable diffs for generated changes and allow review, reject, revert and restore.
+- Protect release branches and sensitive workflow definitions.
+- Require review/approval rules appropriate to risk; higher-risk production changes need stronger independent review.
+- Record the exact source revision used for each build and release.
+
+### 13.8 Deployment and hosting must be a separate trust boundary
+- Distinguish local preview, managed preview, staging and production.
+- Define deployment credentials, provider permissions and environment separation.
+- Use least-privilege, short-lived deployment credentials and keep them outside model context.
+- Require explicit approval for first production deployment, domain/DNS changes, data migrations, destructive actions and material permission changes.
+- Show a deployment plan, target, diff, expected impact, backup/rollback method and cost implications before approval.
+- Use health checks and staged/canary rollout where suitable.
+- Define rollback limits: database/data changes may not be safely reversible and may require forward fixes or restore procedures.
+- Verify deployment outcome and retain release evidence.
+- Make clear which party owns uptime, backups, incident response and ongoing hosting costs.
+
+### 13.9 Establish product operations and service objectives
+Phase 0 must define initial targets (not guessed now) for:
+- Availability and maintenance windows.
+- Response time for key user workflows.
+- Build queue wait and build completion time for representative project sizes.
+- Job success rate and retry behaviour.
+- Recovery Time Objective (RTO) and Recovery Point Objective (RPO).
+- Maximum worker resource use and per-user/project quotas.
+- Cost per representative project/build and budget alerts.
+- Support response and security vulnerability handling.
+- Data retention and deletion completion.
+
+Define service-level indicators (SLIs), service-level objectives (SLOs), alert thresholds and error budgets where the service model warrants them. Do not advertise an SLA until operational capability and support arrangements exist.
+
+### 13.10 Add release, change and compatibility governance
+- Version the Forge OS application, APIs, worker images, build templates, project schemas and generated-project templates independently where needed.
+- Define supported and deprecated versions and a published compatibility policy.
+- Test upgrades from supported prior versions, including database migrations and rollback/forward-recovery.
+- Use feature flags for controlled rollout, with owners and removal dates.
+- Maintain a release train/checklist, change log and known-issues register.
+- Define emergency patch and security update paths.
+- Do not automatically upgrade a user's project dependencies or generated application without an explicit change proposal and review.
+
+### 13.11 Define the human operating model
+Document who can:
+- Create projects and invite/remove members.
+- View source, logs, prompts, secrets metadata and build artifacts.
+- Approve code changes, external integrations and deployment.
+- Manage billing, quotas, domains and production environments.
+- Accept risks or security exceptions.
+- Respond to incidents and suspend jobs/accounts.
+
+Include account recovery, lost-device/session revocation, member offboarding, ownership transfer, support access, break-glass access and audit review. Break-glass access must be limited, justified, time-bound and audited.
+
+---
+
+## 14. First-release boundary and scope control
+
+The roadmap must not accidentally turn into an attempt to build every capability before proving the core product.
+
+### Proposed first-release must-have
+- Secure account/workspace/project foundation appropriate to the selected user model.
+- Project creation and requirements capture.
+- Reviewable specification and plan.
+- Basic design and web application generation.
+- Source change preview/diff and user review.
+- Isolated build and run.
+- Safe preview.
+- Essential automated tests and security checks.
+- Clear logs, errors and task state.
+- Explicit approval gates.
+- Export of source and essential project records.
+- Backup, restore and support basics.
+- Operational monitoring and incident containment.
+
+### Defer unless Phase 0 demonstrates necessity
+- Full visual drag-and-drop editor.
+- Large template marketplace or component marketplace.
+- Many simultaneous AI agents and autonomous delegation.
+- Multi-cloud deployment.
+- Enterprise multi-tenancy, complex roles and SSO.
+- Android and desktop build toolchains.
+- Self-modifying/self-improving production systems.
+- Broad third-party integration catalogue.
+- Advanced analytics and extensive billing automation.
+
+### Scope change rule
+Every proposed first-release addition must state:
+1. User problem and evidence of demand.
+2. Why it is necessary for the first release.
+3. Security, privacy and operational impact.
+4. Build and maintenance cost.
+5. What is delayed or removed to make room.
+6. Acceptance criteria.
+The Product Requirements Document and roadmap change log must record the decision.
+
+---
+
+## 15. Measurable quality gates
+
+Phase 0 must set numerical targets based on representative workloads and realistic budgets. Until then, use the following as mandatory measurement categories, not fabricated pass thresholds.
+
+| Quality area | Required evidence |
+|---|---|
+| Functional completeness | All agreed critical user journeys pass end-to-end |
+| Build reliability | Success rate, repeatability, failure categories and recovery are measured |
+| Security | Threat-model controls tested; no unresolved critical/high findings at release unless formally risk-accepted by an authorised owner |
+| Isolation | Cross-project, cross-job and host-boundary tests pass, including adversarial tests |
+| AI safety | Permission bypass, prompt injection, malformed output and unauthorised tool-use tests pass |
+| Accessibility | Declared WCAG 2.2 conformance target supported by automated and manual checks |
+| Compatibility | Declared browser/device matrix passes |
+| Performance | Agreed response/build-time targets met under representative load |
+| Recovery | Restore drills meet approved RPO/RTO targets |
+| Cost | Representative project/build costs stay within approved budgets and limits |
+| Data rights | Export, correction and deletion workflows are tested against defined retention rules |
+| Release integrity | Source revision, build identity, artifact digest and provenance can be verified |
+| Operability | Logs, metrics, alerts, runbooks and incident exercises demonstrate actionable operations |
+
+A zero-finding claim must never be inferred from a scanner's silence. Record tool coverage, exclusions, false positives, manual review and residual risk.
+
+---
+
+## 16. Expanded risk register requirements
+
+For each risk record: unique ID, scenario, asset, threat actor, likelihood, impact, inherent rating, controls, residual rating, owner, due date, evidence, trigger/indicator and review date.
+
+Add at least these scenarios to the existing risk register:
+- Prompt injection through project files, imported repositories, web content or tool output.
+- Build worker escape or cross-job/tenant compromise.
+- Dependency/package compromise and malicious install scripts.
+- Secret leakage through model context, environment, logs, caches or artifacts.
+- Preview application attacking the browser, Forge OS origin or private network.
+- Compromised AI provider, connector, source-control token or deployment credential.
+- Account takeover, session theft and privilege escalation.
+- Malicious insider or compromised administrator.
+- Data deletion, corruption, ransomware or backup compromise.
+- Supply-chain tampering with worker images, templates or release artifacts.
+- Denial of service and unbounded AI/build spend.
+- Legal takedown, copyright/licence dispute or harmful generated content.
+- Vendor outage, API change, model deprecation or provider lock-in.
+- Unsafe migration or upgrade that damages user projects.
+- False-positive/false-negative security checks and misleading release assurance.
+- Loss of signing keys, audit integrity or provenance verification.
+
+Risk acceptance must name an authorised owner, scope, rationale, compensating controls, expiry/review date and rollback/mitigation plan. Critical risks cannot be accepted by the component or agent that creates them.
+
+---
+
+## 17. Delivery workflow and evidence model
+
+Use one durable workflow for each meaningful change:
+
+1. **Intake:** capture user goal, constraints, acceptance criteria and authority.
+2. **Plan:** produce a scoped proposal, dependencies, risk assessment and test plan.
+3. **Approve:** obtain required approval before crossing the relevant boundary.
+4. **Change:** make a small, traceable change on a controlled branch/workspace.
+5. **Validate:** run appropriate tests, scans and reviews.
+6. **Review:** inspect diffs, results, limitations and evidence.
+7. **Accept:** record the authorised acceptance decision.
+8. **Release:** create a versioned release and provenance record.
+9. **Operate:** monitor, support, patch and learn from incidents.
+10. **Retire:** export/retain/delete data according to the approved lifecycle.
+
+Each change record should link to requirement IDs, design decisions, source revision, test runs, security findings, approvals, artifacts and release. Failed or rolled-back work remains visible in the history; do not rewrite the record to make a failed attempt appear successful.
+
+---
+
+## 18. Architecture decision and standards registers
+
+### Architecture Decision Register
+Each decision record must include: ID, title, status (proposed/accepted/rejected/superseded), context, decision, alternatives, evaluation criteria, trade-offs, security/privacy impact, cost/operational impact, evidence, owner, date and reconsideration trigger.
+
+Do not silently turn recommendations in this roadmap into accepted technology decisions.
+
+### Standards Register
+For each standard record: exact title/version, official URL, status (final/draft/retired), applicable product area, selected requirements, exclusions, evidence owner and last-checked date. Review on a defined cadence and before material releases.
+
+Current reference snapshot checked 19 December 2026:
+- NIST SP 800-218 v1.1 is final; SP 800-218 Rev. 1 / SSDF 1.2 was listed by NIST as a draft in the available publication register. Recheck before adopting it as a baseline.
+- OWASP ASVS 5.0.0 is presented by OWASP as its stable release.
+- SLSA v1.2 is the approved specification; it includes Build and Source tracks.
+- WCAG 2.2 is a W3C Recommendation. Declare the conformance level and relevant legal scope separately.
+- OpenTelemetry remains a candidate implementation framework, not a security certification.
+
+Official references:
+- NIST SSDF publications: https://csrc.nist.gov/Projects/ssdf/publications
+- OWASP ASVS: https://asvs.owasp.org/
+- SLSA v1.2: https://slsa.dev/spec/v1.2/
+- WCAG 2.2: https://www.w3.org/TR/WCAG22/
+
+---
+
+## 19. Roadmap quality review and open decisions
+
+### Repairs made in this revision
+- Clarified that the roadmap is a design baseline, not a final architecture or implementation approval.
+- Added product/user definition and explicit first-release scope control.
+- Separated control plane, execution plane and artifact/data plane.
+- Added module contracts, data ownership and core data model requirements.
+- Strengthened AI workflow determinism, policy enforcement and evaluation.
+- Expanded build-worker, network, preview and supply-chain threat controls.
+- Added source-control review, deployment trust boundaries and human operating model.
+- Added measurable service objectives, release/compatibility governance and operational readiness.
+- Added a structured delivery/evidence workflow and risk acceptance requirements.
+- Updated the standards register with version/status distinctions.
+
+### Decisions deliberately left open for Phase 0
+- Target first-release user segment and single-user/team/organisation model.
+- Static-site vs client-side vs full-stack scope.
+- Managed hosting vs export/self-hosting vs both.
+- Technology stack, cloud/provider and deployment model.
+- Authentication and account model.
+- Database, object storage and backup technology.
+- AI provider strategy, model routing and budget.
+- Source-control integration approach.
+- Sandbox/worker isolation technology.
+- Network egress and package registry strategy.
+- Pricing, quota and billing model.
+- Support, incident response and operational ownership.
+- Numerical SLO, RPO, RTO, cost and performance targets.
+
+These must be decided using documented criteria and prototypes where uncertainty is material.
+
+---
+
+## 20. Updated next-step sequence and readiness verdict
+
+1. Confirm product definition, user segment and first-release boundary.
+2. Map the core user journeys and write measurable requirements.
+3. Produce control-plane / execution-plane / artifact-plane architecture diagrams.
+4. Define module responsibilities, interfaces, events and failure contracts.
+5. Define the data model, ownership, privacy and lifecycle.
+6. Threat-model the whole system, especially AI tools, source control, build workers and preview.
+7. Prototype and compare the highest-risk architecture choices (especially worker isolation, build workflow and AI orchestration).
+8. Decide technology only after the comparisons and record each decision.
+9. Set numerical performance, reliability, cost, accessibility and security acceptance criteria.
+10. Write phase-by-phase acceptance tests and run architecture failure simulations.
+11. Conduct an independent design review and resolve high/critical risks.
+12. Present the complete baseline for explicit user approval.
+13. Begin implementation only after approval.
+
+**Readiness verdict:** the roadmap is now substantially more complete and internally controlled, but it is not honestly possible to certify it as “10/10” or airtight before product decisions, prototypes, threat modelling and independent review are completed. It is ready for the next detailed design/review cycle, not for an unreviewed production build.

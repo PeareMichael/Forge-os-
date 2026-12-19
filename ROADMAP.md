@@ -385,6 +385,14 @@ Required test areas:
 - Repair-loop limits, regression detection, repair approval boundaries and proof that failed checks remain visible.
 - Import assessment, source preservation, conflict handling and successful rebuild of supported existing projects.
 - End-to-end user workflows.
+- Account verification, recovery, session revocation, MFA/step-up authentication and organisation-role boundary tests where applicable.
+- Abuse and acceptable-use scenarios, including attempts to generate phishing, credential theft, malware delivery, spam and harmful public deployments; include false-positive appeal tests.
+- Privacy rights, retention, export, deletion, backup expiry, legal hold and subprocessor/transfer control tests as applicable.
+- Licence/provenance checks for dependencies, templates, fonts, images, generated assets and reusable-library content.
+- SBOM completeness, dependency integrity, signed attestation verification and compromised-supplier response.
+- AI model/provider/prompt/tool update regression, memory/context isolation, tool poisoning and inter-agent identity tests.
+- Billing metering, entitlement enforcement, refund/chargeback and spend-limit tests if a paid hosted model is selected.
+- Customer notification, support escalation, incident response, status communication and service-exit/export drills.
 - Forge OS self-test coverage, including module contracts, adapter compatibility, permissions, upgrade/rollback and recovery.
 - Reusable component/template regression, licence, provenance, compatibility and deprecation tests.
 - Integration contract tests, permission-scope tests, provider outage and credential revocation tests.
@@ -794,11 +802,17 @@ Do not silently turn recommendations in this roadmap into accepted technology de
 For each standard record: exact title/version, official URL, status (final/draft/retired), applicable product area, selected requirements, exclusions, evidence owner and last-checked date. Review on a defined cadence and before material releases.
 
 Current reference snapshot checked 19 December 2026:
-- NIST SP 800-218 v1.1 is final; SP 800-218 Rev. 1 / SSDF 1.2 was listed by NIST as a draft in the available publication register. Recheck before adopting it as a baseline.
-- OWASP ASVS 5.0.0 is presented by OWASP as its stable release.
-- SLSA v1.2 is the approved specification; it includes Build and Source tracks.
+- NIST SP 800-218 v1.1 remains the final SSDF baseline in the publication register; SP 800-218 Rev. 1 / SSDF 1.2 was published as an initial public draft in December 2025, and its comment period closed in January 2026. Recheck NIST for a final revision before changing the baseline.
+- OWASP ASVS 5.0.0 is presented by OWASP as its stable release. OWASP Top 10:2025 is the current awareness list; use ASVS for testable verification requirements.
+- OWASP Top 10 for Agentic Applications (2025) is a relevant agent-security threat taxonomy. Map its risks to Forge OS-specific abuse cases and controls rather than treating the list as a certification.
+- OWASP MCP Top 10 is a living project currently presented as a beta-stage resource; use it as a threat-monitoring input where MCP or equivalent tool-server integrations exist, and recheck its maturity.
+- SLSA v1.2 is the approved specification; select and evidence realistic Build/Source track guarantees.
+- CISA's 2026 SBOM Minimum Elements guidance was announced on 29 July 2026 and updates SBOM expectations, including component hashes, licence, SBOM tool and generation context. Confirm the final source document and machine-readable format when designing the pipeline.
+- NIST AI RMF 1.0 remains available while NIST revises the framework; NIST AI 600-1 is the Generative AI Profile. NIST published a draft SI RMF 2.0 on 9 December 2026 with comments due 8 February 2027; monitor it, but do not treat the draft as final.
 - WCAG 2.2 is a W3C Recommendation. Declare the conformance level and relevant legal scope separately.
-- OpenTelemetry remains a candidate implementation framework, not a security certification.
+- The ICO states that the Data (Use and Access) Act 2025 data-protection provisions are in force; maintain a live UK legal/guidance review rather than relying on a static checklist.
+- The EU AI Act's main applicable provisions began applying on 2 August 2026; amended transition dates include 2 December 2027 for certain high-risk systems and 2 August 2028 for certain regulated-product systems. Applicability depends on Forge OS's role, intended purpose and market.
+- OpenTelemetry remains a candidate implementation framework for observability, not a security certification.
 
 Official references:
 - NIST SSDF publications: https://csrc.nist.gov/Projects/ssdf/publications
@@ -807,7 +821,7 @@ Official references:
 - OWASP Agentic Applications: https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/
 - OWASP MCP Top 10: https://owasp.org/projects/mcp-top-10/
 - SLSA v1.2: https://slsa.dev/spec/v1.2/
-- CISA 2026 SBOM guidance: https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom
+- CISA 2026 SBOM guidance: https://content.govdelivery.com/accounts/USDHSCISA/bulletins/422a7eb
 - NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework
 - NIST Generative AI Profile: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/

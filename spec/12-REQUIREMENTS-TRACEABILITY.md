@@ -114,3 +114,15 @@ The following requirements are already stated across the product and production-
 ### Proof status rule
 
 A proof row moves from Planned to Executed only when a run record exists. It moves to Passed only when the defined evidence is reviewed and meets its acceptance criteria. A plan, specification, generated code sample or successful isolated build cannot be reported as a passed end-to-end proof. Android and Desktop proof rows are deliberately deferred until their platform phases.
+
+
+## 11. Additional complete-product requirements
+
+| Requirement ID | Requirement | Design reference | Acceptance/evidence required | Initial status |
+|---|---|---|---|---|
+| FR-023 | Visual/interaction design and reviewable responsive design output | SPEC-01, SPEC-02, SPEC-07 | Design-to-requirement trace, critical screen/flow review, responsive and accessibility evidence | Specified |
+| FR-024 | Platform-specific installable packaging and verified delivery | ROADMAP §§22, 25, 27; SPEC-06, SPEC-07 | Separate Android APK/AAB and desktop package/install/launch/signing/upgrade tests in their later phases | Specified; deferred by platform sequence |
+| FR-025 | Import and continue supported existing projects | SPEC-01, SPEC-02, SPEC-06, SPEC-07 | Baseline preservation, detection/security scan, change plan, diff, build/test/export and recovery | Specified |
+| FR-026 | Ongoing maintenance of delivered projects | SPEC-01, SPEC-06, SPEC-07, SPEC-09 | Versioned change request, regression, provenance, release approval and rollback evidence | Specified |
+
+These requirements extend the initial FR-001–FR-022 map. Their status remains Specified until implementation and the corresponding evidence have actually been reviewed. FR-024 is not first-release scope: Web Factory must be proven before Android, and Android before Desktop.

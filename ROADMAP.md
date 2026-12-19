@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** thirteen supporting draft documents have been created and their repository contents verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** fourteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1710,6 +1710,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-11 | [Open Decision Register](spec/11-OPEN-DECISION-REGISTER.md) | Blocking product, architecture, operating and commercial decisions with evidence and status |
 | SPEC-12 | [Requirements Traceability](spec/12-REQUIREMENTS-TRACEABILITY.md) | Initial FR/SEC/NFR mapping to design components, tests and evidence |
 | SPEC-13 | [Autonomous Development Specification](spec/13-AUTONOMOUS-DEVELOPMENT-SPECIFICATION.md) | End-to-end automation levels, delegated decisions, orchestration, bounded execution/repair, evidence, continuity and stop conditions |
+| SPEC-14 | [Autonomous Production Proof Plan](spec/14-AUTONOMOUS-PRODUCTION-PROOF-PLAN.md) | Ordered Phase 0 proof from idea through design, real web build/runtime, testing, bounded repair, rebuild/retest, export, clean re-import and independent verification |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1770,3 +1771,22 @@ Use these states separately:
 - **Built / tested / verified / released:** only when the corresponding implementation evidence and approvals exist.
 
 Do not describe Forge OS as 100% complete, implementation-ready, secure, production-ready or independently reviewed until the relevant evidence and gate are satisfied.
+
+
+## 39. Complete-product traceability and autonomous production proof
+
+### 39.1 Audit outcome
+The requirements audit confirms the core web production lifecycle is already described across the roadmap and specifications: natural-language idea capture, requirements, planning, source creation, real build, runtime preview, testing, bounded diagnosis/repair, rebuild/retest, export and recovery. This is a specified product design, not evidence that the capabilities exist or work.
+
+The audit identified areas that needed stronger explicit requirement and acceptance links: reviewable visual/interaction design; a dedicated existing-project continuation requirement; Android APK/AAB and desktop installable-package verification as later platform deliverables; and post-delivery maintenance. These are now recorded as FR-023 through FR-026 in SPEC-01 and SPEC-12, with corresponding acceptance suites in SPEC-07 and lifecycle detail in SPEC-06.
+
+### 39.2 Autonomous production proof
+SPEC-14 defines the ordered Phase 0 proof and its approval gates. It covers idea-to-requirements, design/plan, real source creation, isolated real web build, runtime preview, requirement-linked tests, controlled defect diagnosis, bounded repair, rebuild/regression retest, export, clean re-import, negative/security/resilience tests and separate verification.
+
+The proof is a plan only. It must not be executed until the reference project, implementation baseline, exact scope, worker/preview/network controls, resource/spend limits and required access are explicitly approved. No public deployment or production access is included.
+
+### 39.3 Platform order and product completeness
+The complete product remains sequenced Web Factory first, Android Factory second, Desktop Factory third. Shared platform adapter contracts may be designed early, but Android/desktop toolchains, signing, install/launch, upgrade and compatibility claims require separate platform-specific acceptance evidence. A web proof cannot be used as proof of Android or desktop readiness.
+
+### 39.4 Traceability status
+SPEC-12 now maps FR-023–FR-026 and SPEC-14 proof IDs to acceptance evidence. These entries are specified/planned only. They must advance to executed, passed and verified only when corresponding implementation and reviewable evidence exist. No 100% completion claim is permitted while requirements remain unimplemented, untested, deferred or independently unreviewed.

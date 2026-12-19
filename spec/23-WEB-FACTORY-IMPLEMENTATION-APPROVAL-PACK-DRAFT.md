@@ -64,13 +64,13 @@ Other product, legal, commercial, jurisdiction, tenant, support and hosting deci
 - SPEC-21 reserves stable functional, security and NFR test identifiers.
 - SPEC-22 records identifier-level coverage and in-scope/conditional/excluded/deferred/later dispositions.
 - SPEC-24 defines the common execution/evidence protocol and separate procedure steps for each security test ID; approved environment, fixtures and review remain open.
-- SPEC-25 provides functional procedure outlines; accessibility/responsive coverage uses T-FR013-01 for FR-013, while visual/interaction coverage uses the separate T-FR023-01 case for FR-023.
+- SPEC-25 now provides detailed procedure outlines for FR-001 ownership/lifecycle, FR-004 source revision/conflict/rollback, FR-023 design-to-screen/flow coverage and all eight NFR IDs; T-FR013-01 remains the distinct accessibility/responsive case for FR-013.
 - SPEC-26 assigns proposed accountable roles, triggers and completion evidence to remaining readiness gaps and proof decisions.
 - SPEC-27 maps all 63 reserved test IDs to procedure sources, minimum evidence and readiness constraints.
 - SPEC-28 maps P0–P10 proof stages to G1–G10 implementation gates without conflating their meanings.
 - All tests remain planned; none is Ready for execution. Exact fixtures, deterministic steps, measurable criteria, approved evidence destination and reviewers remain incomplete.
 - Performance, cost, recovery, accessibility, compatibility, operations, portability and privacy thresholds must be evidence-based.
-- FR-001, FR-004, FR-023 and several negative/security assertions need further case-level detail.
+- FR-001, FR-004, FR-023 and the NFR cases now have substantially more detailed procedures. Remaining work is to bind all cases to the approved brief, deterministic fixtures, exact acceptance criteria, evidence destination and reviewer; security cases likewise require approved environment-specific fixtures and independent review.
 - Deferred requirements remain visible in complete-product coverage reporting.
 
 ## 9. Conditions before implementation approval

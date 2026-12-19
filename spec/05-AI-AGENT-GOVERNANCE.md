@@ -61,3 +61,12 @@ A second model reading first-model output is not independent assurance. Independ
 
 ## 12. Open decisions
 Model/provider candidates; first-release AI capabilities; agent count vs single orchestrator; allowed model data retention; memory policy; evaluation thresholds; human review staffing; disclosure obligations; cross-project learning policy. All remain open pending product, legal and security review.
+
+
+## 13. Standing task scopes and delegated autonomy (SPEC-13)
+
+The system should support a user-approved standing task scope so routine work does not require repeated per-file or per-step approval. A scope must specify project, branch/workspace, allowed task classes, permitted files/resources, source baseline, acceptance criteria, time/budget limits, expiry and prohibited actions. The policy service enforces it for every tool call and state transition.
+
+Within a valid scope, the coordinator may select routine implementation methods and sequence work; the builder may make changes within the approved workspace; test and diagnostics roles may execute permitted checks; repair may apply bounded fixes. All changes remain diffable, attributable and reversible where feasible.
+
+The standing scope never grants permission to deploy, publish, incur unapproved spend, access production data, expand credentials/integrations, delete important data, make legal commitments or weaken security controls. Those require separate action-specific approval. The user may revoke the scope at any time; revocation must stop new actions and safely cancel or checkpoint running work.

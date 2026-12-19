@@ -1,7 +1,7 @@
 # Forge OS — Web Factory Implementation Approval Pack (Draft)
 **Status:** Draft — NOT READY FOR IMPLEMENTATION APPROVAL  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-15–SPEC-28.
+**Related:** SPEC-11, SPEC-15–SPEC-30.
 
 ## 1. Purpose and authority
 This is the consolidated review surface for the first bounded Web Factory vertical slice. It does not authorise source-code changes, builds, untrusted code execution, external services, credentials, spending, production access or deployment.
@@ -68,6 +68,8 @@ Other product, legal, commercial, jurisdiction, tenant, support and hosting deci
 - SPEC-26 assigns proposed accountable roles, triggers and completion evidence to remaining readiness gaps and proof decisions.
 - SPEC-27 maps all 63 reserved test IDs to procedure sources, minimum evidence and readiness constraints.
 - SPEC-28 maps P0–P10 proof stages to G1–G10 implementation gates without conflating their meanings.
+- SPEC-29 provides decision-ready options and dependency order for D-013 and D-021–D-024; all remain user-owned and Open.
+- SPEC-30 reviews ADR-001–ADR-014, identifies mandatory evidence blockers and safe deferrals, and sequences architecture decisions; no ADR is accepted.
 - All tests remain planned; none is Ready for execution. Exact fixtures, deterministic steps, measurable criteria, approved evidence destination and reviewers remain incomplete.
 - Performance, cost, recovery, accessibility, compatibility, operations, portability and privacy thresholds must be evidence-based.
 - FR-001, FR-004, FR-023 and the NFR cases now have substantially more detailed procedures. Remaining work is to bind all cases to the approved brief, deterministic fixtures, exact acceptance criteria, evidence destination and reviewer; security cases likewise require approved environment-specific fixtures and independent review.

@@ -1,6 +1,6 @@
 # Forge OS — Master Roadmap
 **Product:** Forge OS — The Software Creation Platform (tagline proposed, not yet approved)  
-**Roadmap status:** Strengthened working baseline; design review remains open; not frozen or approved as the final architecture  
+**Roadmap status:** Comprehensive audited planning baseline; supporting design artefacts, independent review and explicit implementation approval remain outstanding  
 **Repository:** `PeareMichael/Forge-os-`  
 **Primary branch:** `main`  
 **Last updated:** 19 December 2026
@@ -129,7 +129,9 @@ Deliverables:
 - Define testing strategy and independent release assurance.
 - Set backup, disaster recovery and recovery objectives.
 - Set performance, capacity, cost and usage targets.
-- Assess privacy, legal, licensing and data-protection obligations.
+- Assess privacy, legal, licensing, acceptable-use, product-safety and data-protection obligations for intended markets and users.
+- Define customer/tenant model, trust and abuse controls, account lifecycle and any conditional commercial/billing model.
+- Define customer support, incident communications, security vulnerability disclosure and service-retirement responsibilities.
 - Define repository structure, branching, review and development workflow.
 - Define phase acceptance criteria and release gates.
 - Run architecture stress tests and failure simulations.
@@ -151,6 +153,7 @@ Build:
 - Backup and recovery foundations.
 - Logging, metrics and tracing foundations.
 - Basic abuse protection, rate limits and resource controls.
+- Secure account lifecycle: verification, recovery, session/device management, MFA/passkeys where appropriate, and organisation roles where applicable.
 
 **Gate:** access boundaries, project isolation, auditability, secrets handling, backup/restore and failure behaviour pass defined tests.
 
@@ -200,6 +203,7 @@ Build:
 - Build provenance and artefact integrity records.
 - Regression suite for Forge OS itself.
 - Test evidence and defect tracking.
+- Generated-application abuse/security checks appropriate to declared use cases, including unsafe redirects, credential collection, phishing patterns, malware delivery and malicious deployment behaviour.
 
 **Gate:** generated projects and Forge OS itself pass defined quality/security criteria; failures are visible, reproducible and actionable.
 
@@ -313,7 +317,18 @@ The following capabilities are part of the roadmap. They should be integrated in
 139. **Factory Performance and Unit-Economics Dashboard** — reports quality, delivery, reliability, latency, resource use and cost without rewarding misleading success metrics.  
 140. **Guided and Advanced Operating Modes** — provides beginner workflows and expert controls through one consistent permission, project and production model.  
 141. **Independent Verification Service** — separates creation/repair from verification, applies deterministic checks and records independent evidence.  
-142. **Factory Release and Rollback Manager** — stages Forge OS changes, validates health, supports controlled rollout and restores the last known-good release.
+142. **Factory Release and Rollback Manager** — stages Forge OS changes, validates health, supports controlled rollout and restores the last known-good release.  
+143. **Identity and Organisation Lifecycle Manager** — governs account verification/recovery, sessions, MFA/passkeys, memberships, roles, offboarding, ownership transfer and organisation security settings.  
+144. **Commercial, Billing and Entitlement Manager** — conditionally governs plans, metering, invoices, payments, taxes, refunds, chargebacks, quotas and entitlement enforcement if Forge OS adopts a paid hosted-service model.  
+145. **Trust, Safety and Acceptable-Use Manager** — prevents, detects and responds to abusive project creation, malicious outputs, phishing, malware, credential theft, spam and harmful deployment; includes reporting and appeals.  
+146. **Intellectual Property and Licence Compliance Manager** — tracks source and asset provenance, open-source/model/data licences, user ownership terms, attribution, notices, infringement reports and takedowns.  
+147. **Privacy and Regulatory Operations Manager** — coordinates data maps, controller/processor roles, notices, processing agreements, impact assessments, rights requests, retention, transfers, subprocessors and jurisdictional obligations.  
+148. **Security Vulnerability and Disclosure Manager** — handles security contact, coordinated disclosure, triage, severity, remediation targets, advisories, emergency fixes and researcher communications.  
+149. **Software Supply-Chain Transparency Manager** — manages SBOMs, dependency provenance, vulnerability/exploitability data, signed attestations, artifact verification and supplier risk.  
+150. **Service Operations and Customer Support Manager** — coordinates on-call ownership, status communications, support cases, incident command, post-incident reviews, runbooks and service commitments.  
+151. **Portability, Migration and Service Exit Manager** — proves complete export/import, customer migration, provider exit, data return, secure deletion and orderly service retirement.  
+152. **Accessibility and Internationalisation Manager** — governs accessible Forge OS interfaces and generated outputs, localisation, language/locale handling, time zones, regional formats and right-to-left layouts.  
+153. **AI System Assurance and Model Lifecycle Manager** — tracks model/provider versions, evaluations, drift, regressions, safety boundaries, disclosures, fallback, deprecation and retirement.
 
 ---
 
@@ -328,19 +343,30 @@ These requirements apply throughout all phases, not just a later security phase.
 - Protect secrets in dedicated storage and prevent them leaking into logs, prompts, generated source or artefacts.
 - Defend against prompt injection and tool misuse by enforcing permissions outside the model.
 - Use secure defaults, input validation, output encoding and safe error handling.
-- Define data classification, purpose, retention, deletion, export, residency and access rules.
+- Define data classification, purpose, retention, deletion, export, residency, international transfer, subprocessor and access rules.
+- Define controller/processor roles, privacy notices, data-processing terms, DPIA triggers, data-subject request handling and complaint processes where applicable.
 - Minimise personal data and sensitive information collected.
 - Assess UK GDPR, the Data Protection Act 2018, the Data (Use and Access) Act 2025 and other applicable legal requirements before launch; obtain specialist advice where required.
-- Review open-source and third-party licence obligations.
-- Maintain vulnerability reporting, patching and incident response processes.
+- Review open-source, model, dataset, font, image, icon, template and third-party licence obligations; define user-output rights and infringement/takedown handling.
+- Maintain a public security contact and vulnerability disclosure process, severity-based remediation targets, patching, security advisories and incident response processes.
 - Keep security exceptions documented, time-limited and approved.
 - Test tenant/project isolation and hostile cross-project access explicitly.
+- Apply acceptable-use rules and abuse response to prevent Forge OS being used to create or distribute phishing, malware, credential theft, spam, harmful impersonation or other prohibited software; include reporting, investigation, enforcement and appeal paths.
+- Protect AI agent tools, memory, context, dynamic tool definitions and inter-agent messages against poisoning, privilege creep, identity spoofing and cascading failures.
+- Define software bill of materials (SBOM), dependency provenance, vulnerability exploitability assessment, signed build attestations and artifact verification for Forge OS and generated deliverables.
 
 Reference frameworks and standards (verify versions again at each release):
 - **NIST SSDF:** use SP 800-218 v1.1 as the current final baseline; track SP 800-218 Rev. 1 / SSDF 1.2 as a draft until NIST publishes a final version. Consider NIST SP 800-218A for generative-AI-specific secure-development practices.
 - **OWASP ASVS:** use version 5.0.0 as the current stable web-application security verification reference; select applicable requirements and verification depth rather than claiming blanket compliance.
 - **SLSA:** use the approved v1.2 specification as the supply-chain reference. Select realistic Build/Source track targets based on threat model and platform maturity; do not claim a level without satisfying and evidencing its requirements.
 - **WCAG:** use WCAG 2.2 as the target accessibility baseline, with a declared conformance level and manual plus automated evidence.
+- **OWASP Top 10:2025:** use as a web application risk-awareness baseline alongside ASVS, not as a substitute for testable requirements.
+- **OWASP Top 10 for Agentic Applications:** use to structure agent goal-hijack, tool misuse, identity/privilege, supply-chain, execution, memory/context, inter-agent, cascading-failure and human-trust threat tests.
+- **OWASP MCP Top 10:** monitor as a living/beta project where Model Context Protocol or comparable tool-server integrations are used; verify its status before relying on it as a normative standard.
+- **CISA 2026 SBOM Minimum Elements:** evaluate for machine-readable component transparency, including component hashes, licences, generation context and tool identity.
+- **NIST AI RMF 1.0 and NIST AI 600-1 Generative AI Profile:** use as voluntary AI risk-management references while monitoring NIST's December 2026 SI RMF 2.0 draft and later revisions; do not treat a draft as a final requirement.
+- **UK privacy law:** monitor ICO guidance implementing the Data (Use and Access) Act 2025 and applicable UK GDPR/Data Protection Act obligations.
+- **EU AI Act:** assess Forge OS's actual provider/deployer/importer role, intended purpose, users and markets against the current amended application timetable; do not assume all provisions apply equally to every feature.
 - **OpenTelemetry:** evaluate for vendor-neutral traces, metrics and logs.
 - **Sandboxing:** evaluate gVisor and alternatives against the threat model, operational constraints and independent security evidence.
 
@@ -723,7 +749,12 @@ Add at least these scenarios to the existing risk register:
 - Data deletion, corruption, ransomware or backup compromise.
 - Supply-chain tampering with worker images, templates or release artifacts.
 - Denial of service and unbounded AI/build spend.
-- Legal takedown, copyright/licence dispute or harmful generated content.
+- Legal takedown, copyright/licence dispute, unlawful output, prohibited use or harmful generated content.
+- Forge OS being abused to generate phishing, malware, credential theft, spam, deceptive impersonation or unsafe public deployments.
+- Agent goal hijack, tool poisoning, MCP/server compromise, memory/context poisoning, inter-agent spoofing, privilege creep or cascading agent actions.
+- Model/provider update, drift, regression, refusal change, pricing change or silent capability change.
+- Privacy breach through prompts, logs, telemetry, support access, subprocessors, cross-border transfers or deletion/backup gaps.
+- Regulatory change affecting AI transparency, privacy, accessibility, consumer rights or online services.
 - Vendor outage, API change, model deprecation or provider lock-in.
 - Unsafe migration or upgrade that damages user projects.
 - False-positive/false-negative security checks and misleading release assurance.
@@ -771,9 +802,17 @@ Current reference snapshot checked 19 December 2026:
 
 Official references:
 - NIST SSDF publications: https://csrc.nist.gov/Projects/ssdf/publications
-- OWASP ASVS: https://asvs.owasp.org/
+- OWASP ASVS 5.0.0: https://asvs.owasp.org/
+- OWASP Top 10:2025: https://owasp.org/projects/Top-ten
+- OWASP Agentic Applications: https://genai.owasp.org/2025/12/09/owasp-top-10-for-agentic-applications-the-benchmark-for-agentic-security-in-the-age-of-autonomous-ai/
+- OWASP MCP Top 10: https://owasp.org/projects/mcp-top-10/
 - SLSA v1.2: https://slsa.dev/spec/v1.2/
+- CISA 2026 SBOM guidance: https://www.cisa.gov/resources-tools/resources/2026-minimum-elements-software-bill-materials-sbom
+- NIST AI RMF: https://www.nist.gov/itl/ai-risk-management-framework
+- NIST Generative AI Profile: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/
+- ICO DUAA guidance: https://ico.org.uk/about-the-ico/what-we-do/legislation-we-cover/data-use-and-access-act-2025/the-data-use-and-access-act-2025-what-does-it-mean-for-organisations/
+- EU AI Act implementation timeline: https://ai-act-service-desk.ec.europa.eu/en/ai-act/timeline/timeline-implementation-eu-ai-act
 
 ---
 
@@ -807,6 +846,17 @@ Official references:
 - Numerical SLO, RPO, RTO, cost and performance targets.
 
 These must be decided using documented criteria and prototypes where uncertainty is material.
+
+Additional decisions surfaced by the completeness audit:
+- Solo-user, team, organisation and enterprise account boundaries; role model and authentication assurance.
+- Acceptable-use boundaries and abuse-response capacity for generated software and public deployments.
+- Commercial model: free, paid SaaS, usage-based, self-hosted, or a combination; payment processor and tax obligations if applicable.
+- Intellectual-property position for generated code/assets, imported repositories, reusable templates and model/provider terms.
+- Target jurisdictions, legal entity/provider roles, privacy obligations, AI transparency obligations and accessibility commitments.
+- Security disclosure route, penetration-test cadence, vulnerability remediation targets and incident communications.
+- SBOM/attestation format, provenance assurance level and supplier/dependency risk policy.
+- Customer support coverage, service commitments, status communications and eventual service-exit obligations.
+- Internationalisation, language support, regional formats and mobile-browser support.
 
 ---
 
@@ -1265,6 +1315,15 @@ Before implementation begins, the review package must contain all of the followi
 - [ ] Technology decisions recorded with alternatives, evidence, trade-offs and exit paths.
 - [ ] Delivery phases, dependencies, owners, estimates and rollback strategy.
 - [ ] Independent architecture/security review with findings resolved or formally blocking implementation.
+- [ ] Acceptable-use policy, abuse taxonomy, reporting, enforcement, appeal and generated-software misuse controls.
+- [ ] IP/output ownership, open-source and model/data licence policy, attribution and takedown process.
+- [ ] Jurisdiction and regulatory applicability assessment, privacy notices, controller/processor roles, processing agreements, subprocessor register, transfer safeguards and data-subject request workflow.
+- [ ] Account recovery/session security and organisation access model appropriate to the chosen customer segment.
+- [ ] Commercial model decision; if paid hosted SaaS, pricing, metering, payment/tax/refund/chargeback, fraud and entitlement controls.
+- [ ] Security vulnerability disclosure, remediation targets, independent penetration testing and emergency response process.
+- [ ] SBOM, signed provenance/attestation and artifact verification requirements.
+- [ ] Customer support model, incident/status communications, on-call ownership and service-retirement/exit plan.
+- [ ] Accessibility and localisation acceptance strategy for both Forge OS and generated applications.
 - [ ] Explicit user approval of the complete baseline.
 
 A checklist item is complete only when its referenced artifact exists and has been reviewed. Missing evidence means the gate is not passed. A user approval must identify the exact baseline/version being approved; it does not authorise unrelated scope or later sensitive actions.
@@ -1425,6 +1484,188 @@ These capabilities are not all first-release requirements. Introduce them in thi
 4. **Only after separate safety and release assurance:** controlled factory self-improvement and broader autonomy.
 
 Each capability must have a product owner, scope, dependencies, threat assessment, measurable benefit, cost ceiling, test plan and release gate. Defer any capability whose risk, maintenance burden or cost exceeds its demonstrated value. The first-release web factory must remain the priority.
+
+---
+
+---
+
+## 37. Customer, commercial, legal and operational lifecycle completeness
+
+The production engine is only one part of a viable software creation platform. Forge OS must also be safe to operate as a service, understandable to customers, commercially sustainable where monetised, legally supportable and capable of being exited without trapping user data. The requirements below are conditional on the final product model and target markets; Phase 0 must decide applicability rather than silently assuming every feature is required at launch.
+
+### 37.1 Identity, accounts and organisation lifecycle
+
+Define the actual customer model: individual, team, organisation, enterprise or a staged combination. Specify:
+- Account creation, email/identity verification, secure authentication, recovery and account takeover response.
+- MFA/passkeys and step-up authentication for sensitive operations where appropriate.
+- Session/device inventory, expiry, revocation, suspicious-login response and lost-device recovery.
+- Organisation membership, invitations, role/permission model, least privilege and separation of duties.
+- Joiner/mover/leaver flows, offboarding, ownership transfer and recovery when an owner is unavailable.
+- Support/admin access, break-glass access, approval, time limits and complete audit.
+- SSO/SCIM and enterprise identity integration only where target users justify the cost.
+- Account closure and deletion, including ownership of projects, domains, deployments and billing.
+
+Never let a project instruction, AI agent or imported configuration grant itself a role or widen account permissions.
+
+### 37.2 Commercial model, payments and entitlements
+
+Phase 0 must decide whether Forge OS is free, paid SaaS, usage-based, self-hosted, enterprise-licensed or hybrid. If a paid hosted service is selected, design:
+- Plans, trials, upgrades/downgrades, cancellation, renewals and transparent usage limits.
+- Metering for AI, build minutes, concurrency, storage, bandwidth, deployments and premium integrations.
+- Preflight cost estimates, spend caps, alerts, hard stops and clear treatment of failed/retried jobs.
+- Payment-provider integration, invoices/receipts, tax/VAT handling, refunds, chargebacks, payment failures and fraud controls.
+- Entitlements enforced server-side, not by UI flags or model instructions.
+- Billing data access, retention, reconciliation, audit and customer export.
+- A no-surprise policy for usage charges and a way to prevent runaway costs.
+
+Do not build a complex billing platform before the pricing and customer model are validated. If monetisation is not in the first release, keep the entitlement boundary simple and record billing as deferred.
+
+### 37.3 Trust, safety, acceptable use and abuse prevention
+
+Forge OS can create software that is dual-use. Define prohibited and restricted uses before public access, including abuse such as credential theft, phishing, malware delivery, spam, deceptive impersonation, unauthorised surveillance, harmful exploitation and unlawful distribution.
+
+The control system should include:
+- Clear acceptable-use rules, user reporting, complaint intake and transparent enforcement.
+- Risk-based detection at account, project, generated-source, build, preview and deployment boundaries.
+- Rate limits, reputation/abuse signals, anomaly detection and human review for consequential cases.
+- Safe handling of false positives, appeals, evidence preservation and proportionate sanctions.
+- Controls against account farms, automated abuse, free-trial abuse, resource exhaustion and public preview abuse.
+- Emergency suspension of jobs, integrations, previews, credentials or deployments when a credible threat is detected.
+- Abuse response that does not expose one customer's private project to another customer or an unauthorised reviewer.
+
+Do not rely on an AI classifier alone to make high-impact enforcement decisions. Define human escalation and review, while allowing immediate narrowly scoped containment where delay would create serious harm.
+
+### 37.4 Intellectual property, licences and generated output rights
+
+Before launch, obtain a clear legal position for:
+- Ownership and permitted use of user source code, prompts, project data, generated code and generated assets.
+- Rights and restrictions arising from AI provider terms and any model-specific output or training clauses.
+- Imported project licences and the user's authority to modify or redistribute imported material.
+- Open-source dependency obligations, attribution, notices, source-disclosure obligations and licence compatibility.
+- Fonts, images, icons, design assets, templates, datasets, code snippets and reusable-library content.
+- Provenance records sufficient to explain where generated or reused material came from.
+- Copyright/trademark complaints, takedown, counter-notice and repeat-infringer handling where applicable.
+- Clear boundaries on whether Forge OS may retain, inspect, reuse or learn from customer material.
+
+Never promise that AI-generated output is unique, non-infringing or automatically owned by the user. Provide provenance and licence evidence where available and make uncertainty visible.
+
+### 37.5 Privacy, data protection and regulatory applicability
+
+Create a jurisdiction and role assessment before launch. Identify where Forge OS and its customers operate, what personal data is processed, and whether Forge OS acts as controller, processor or both for different purposes.
+
+Required design work includes:
+- Data inventory, purpose limitation, minimisation, lawful basis, privacy notices and records of processing where required.
+- Data protection impact assessment screening and a full DPIA where legally required or risk warrants it.
+- Data-processing agreements, subprocessor inventory, change notifications and supplier due diligence.
+- International transfer assessment and safeguards, data residency options where justified, and deletion/return at contract end.
+- Workflows for access, correction, objection, restriction, portability and deletion rights as applicable.
+- Retention schedules for source, prompts, logs, telemetry, support tickets, backups and security evidence.
+- A defensible deletion process that handles backups, immutable audit records and legal holds honestly.
+- Privacy-safe telemetry, redaction, support access controls and incident/breach notification procedures.
+- A child-user assessment and age-appropriate safeguards if the service is likely to be accessed by children.
+- AI transparency and disclosure obligations based on actual product functionality, user context, provider/deployer role and target market.
+
+For UK use, track the Data (Use and Access) Act 2025 and current ICO guidance alongside UK GDPR and the Data Protection Act 2018. For EU/EEA use, assess the amended EU AI Act and other applicable law by actual role and intended purpose. Do not assume that one generic compliance checklist covers every jurisdiction or use case. Obtain qualified legal/privacy review before launch.
+
+### 37.6 Security assurance and vulnerability response
+
+Establish a security programme that operates after release, not only a pre-launch checklist:
+- Public security contact and coordinated vulnerability disclosure policy.
+- Intake, acknowledgement, triage, severity classification, ownership and remediation targets.
+- Security patch and emergency release process, including customer notification where relevant.
+- Dependency and container/worker image vulnerability monitoring, exploitability assessment and exception expiry.
+- Independent penetration testing of the Forge OS control plane, worker isolation, preview boundary, integrations and account/tenant separation before public launch and after material changes.
+- Adversarial testing for prompt injection, tool poisoning, malicious project instructions, memory/context poisoning, agent identity abuse and privilege escalation.
+- Security incident command, forensic evidence handling, credential rotation/revocation and recovery exercises.
+- A kill-switch design for pausing unsafe job classes, compromised integrations, previews or releases without destroying audit evidence.
+- Defined remediation targets by severity and a transparent residual-risk process.
+
+A scanner passing is not a substitute for independent testing. Findings must be tracked to verified remediation or a documented, authorised, time-limited exception.
+
+### 37.7 Supply-chain transparency and artifact trust
+
+For Forge OS itself and supported generated deliverables, define:
+- Machine-readable SBOM generation and retention, with component identity, version, supplier, hashes, licence and generation context appropriate to the relevant current guidance.
+- Dependency source controls, lockfiles, package integrity verification, typosquatting/dependency-confusion checks and malicious-package response.
+- Provenance linking source, build workflow, builder identity, toolchain, dependencies and output digest.
+- Signed build attestations and artifact signatures where appropriate, with protected keys and verifiable trust roots.
+- Supplier, model, plugin, extension, worker-image and registry inventory with version pinning and change review.
+- Vulnerability exploitability analysis, VEX or equivalent status where useful, and a process to notify affected projects.
+- Reproducible or independently repeatable builds where technically feasible; document where determinism cannot be guaranteed.
+- Artifact quarantine, revocation and replacement when a source, dependency, builder or signing identity is compromised.
+
+Select assurance levels from the threat model and cost; never claim a SLSA level, signature trust or reproducibility without the corresponding evidence.
+
+### 37.8 Service operations, support and customer communications
+
+Define the human and technical operating model before offering a hosted service:
+- Named owners for service, security, privacy, billing, infrastructure, AI providers and customer support.
+- On-call coverage proportionate to advertised availability and the actual risk of hosted deployments.
+- Service health dashboard, alert routing, runbooks, escalation and incident command.
+- Customer-facing status page and communication templates for outages, security incidents, data events and maintenance.
+- Support channels, response expectations, triage priorities, escalation and boundaries on support staff access to customer data.
+- Post-incident reviews with root causes, corrective actions, owners and due dates.
+- Capacity forecasts, vendor failure exercises, provider failover limits and safe degraded modes.
+- SLOs and error budgets that inform release decisions; publish an SLA only when the operating model can meet it.
+- Regular backup restore, disaster recovery, security and operational exercises.
+
+A product that cannot be monitored, supported and recovered safely is not ready to operate publicly, even if its build pipeline works.
+
+### 37.9 Portability, migration, vendor exit and retirement
+
+Prove that customers can leave without losing control of their work:
+- Export source, assets, project configuration, requirements, history, test evidence and relevant provenance in documented formats.
+- Re-import an export into a clean supported environment and verify completeness.
+- Identify data or features that cannot be exported and disclose them before use.
+- Document migration between hosting, AI, source-control, database and storage providers.
+- Keep proprietary metadata optional where possible and preserve ordinary source formats.
+- Provide account closure, ownership transfer, contract termination, data return and deletion workflows.
+- Define backup expiry, legal holds and immutable audit retention at retirement.
+- Maintain a service shutdown plan with advance notice, export windows, migration support and secure decommissioning of credentials, workers, storage and infrastructure.
+
+Vendor portability is a product requirement, not merely a future technical preference.
+
+### 37.10 Accessibility, localisation and device coverage
+
+Define separate quality requirements for the Forge OS interface and the applications it generates:
+- Declare a WCAG 2.2 conformance target for Forge OS and an appropriate accessibility test strategy for generated applications.
+- Combine automated scans with keyboard-only, screen-reader, zoom/reflow, focus, contrast and manual user testing.
+- Include accessible defaults in templates and reusable components; do not rely on a final scanner to repair inaccessible design.
+- Define supported mobile browsers and responsive behaviour for the Forge OS workspace and generated previews.
+- Plan language/localisation support, right-to-left layouts, Unicode, locale-sensitive dates/numbers/currency, time zones and text expansion.
+- Ensure generated applications can declare their own locale, language and accessibility requirements.
+- Record unsupported combinations and test representative real devices/browsers.
+
+Accessibility and localisation should be designed into component contracts and acceptance criteria, not bolted on after the interface is fixed.
+
+### 37.11 AI system, model and agent lifecycle assurance
+
+Treat every model, prompt, tool, memory mechanism and agent configuration as a versioned production dependency:
+- Inventory models, providers, model versions, system prompts, task prompts, tool schemas, agent roles and evaluation suites.
+- Pin or record versions where providers allow; detect provider-side changes and document when exact pinning is impossible.
+- Run regression, adversarial and task-quality evaluations before adopting a new model, prompt, tool or agent role.
+- Measure quality, security, refusal behaviour, latency, cost, drift and user impact over time.
+- Test memory/context isolation, poisoning resistance, retention, deletion and cross-session/tenant leakage.
+- Re-review tool permissions and descriptions when an integration or MCP server changes; treat tool metadata and returned content as untrusted.
+- Test multi-agent identity, message integrity, task provenance, cascading failure and safe stop behaviour.
+- Maintain fallback and provider-exit plans; never silently change model/provider for a consequential workflow without recording the change and its impact.
+- Define when AI use is disclosed to users and when human review is mandatory.
+
+A second AI opinion is not proof of independence. Assurance must be based on distinct authority, trusted execution, reproducible evidence and risk-appropriate human review.
+
+### 37.12 Product viability and future platform readiness
+
+Phase 0 must establish a credible product and operating case:
+- Identify target customer segments, competing approaches, user problems and evidence of willingness to use/pay.
+- Define supported project archetypes and explicit non-goals; avoid claiming universal compatibility.
+- Estimate acquisition, onboarding, support, infrastructure, AI, storage, payment and compliance costs.
+- Model contribution margin and worst-case usage under free trials, abusive workloads and expensive projects.
+- Define measurable activation, successful first project, retention, user satisfaction and support burden metrics.
+- Track provider concentration, pricing volatility, rate limits, regional availability and exit costs.
+- Define a platform expansion readiness test: shared services must be stable, adapter contract proven, security model reusable and the new platform's toolchain independently isolated.
+- Do not start Android or desktop factories until the web factory is proven and the expansion case is approved.
+
+This section is not a commitment to build every capability immediately. It is a completeness checklist for deciding what the chosen business and product model actually requires.
 
 ---
 

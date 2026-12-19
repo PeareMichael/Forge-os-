@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** thirty supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** thirty-one supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1722,6 +1722,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-28 | [Phase 0 Proof Stage to Implementation Gate Crosswalk](spec/28-PHASE-0-PROOF-STAGE-TO-IMPLEMENTATION-GATE-CROSSWALK.md) | Maps proof stages P0–P10 to implementation gates G1–G10 while preserving their distinct semantics and acceptance authority |
 | SPEC-29 | [Phase 0 Proof Decision Brief](spec/29-PHASE-0-PROOF-DECISION-BRIEF.md) | Decision-ready options, recommended directions, evidence requirements and dependency order for D-013 and D-021–D-024; no decisions or authority granted |
 | SPEC-30 | [Web Factory ADR Review and Decision Sequence](spec/30-WEB-FACTORY-ADR-REVIEW-AND-DECISION-SEQUENCE.md) | Reviews ADR-001–014, distinguishes blockers from safe deferrals and sequences evidence-led decisions; no ADR accepted |
+| SPEC-31 | [Phase 0 Reference Application Brief (Draft)](spec/31-PHASE-0-REFERENCE-APPLICATION-BRIEF-DRAFT.md) | Candidate Forge Board workload, scope, user journeys, fixtures and proposed acceptance criteria for D-021 review; not approved |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1916,3 +1917,7 @@ SPEC-29 turns the remaining autonomy, reference-project, execution-environment, 
 ## 55. Web Factory architecture decision review
 
 SPEC-30 reviews ADR-001–ADR-014, identifies hard blockers for the first real build/preview proof, distinguishes potentially safe deferrals and sequences decisions around D-021 scope, D-022 environment, D-023 enforceable limits and D-024 independent verification. It is a recommendation only: no ADR, technology, provider, region, spend or implementation baseline is accepted. Worker isolation, dependency egress, preview isolation, source integrity and provenance remain evidence-gated.
+
+## 56. Phase 0 reference application brief
+
+SPEC-31 proposes Forge Board, a small single-user project/task web application, as the concrete workload for D-021 review. It defines proposed scope, exclusions, journeys, synthetic fixtures, quality coverage and approval prerequisites. It is a candidate only: D-021 remains Open, and SPEC-23 remains NOT READY FOR IMPLEMENTATION APPROVAL. No source changes, builds, untrusted execution, services, spend or deployment are authorised.

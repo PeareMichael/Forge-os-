@@ -7,7 +7,7 @@
 This matrix links every reserved test ID in SPEC-21 to its requirement/control, proof stage, procedure source, minimum evidence and current readiness constraint. It is an index and completion-control document, not a test result, implementation approval, environment approval or execution authority.
 
 ## 2. Complete reserved-test mapping
-The 62 test IDs below are taken from SPEC-21. Procedure references identify the current draft outline; they do not imply the case is executable or Ready.
+The 63 test IDs below are taken from SPEC-21. Procedure references identify the current draft outline; they do not imply the case is executable or Ready.
 
 | Test ID | Linked requirement/control | Stage/disposition | Procedure source | Minimum evidence to retain | Readiness / remaining condition |
 |---|---|---|---|---|---|
@@ -27,7 +27,8 @@ The 62 test IDs below are taken from SPEC-21. Procedure references identify the 
 | T-FR010-01 | FR-010 | P9 | SPEC-25 §3; export/import | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
 | T-FR010-02 | FR-010, FR-011 | P9 | SPEC-25 §3; export/import | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
 | T-FR011-01 | FR-011, FR-021 | P3–P8 | SPEC-25 §3; interruption/checkpoint/resume | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
-| T-FR013-01 | FR-013, FR-023 | P1/P5 | SPEC-25 §3; accessibility/responsive/visual design; extend with design-to-screen trace | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
+| T-FR013-01 | FR-013 | P1/P5 | SPEC-25 §3; accessibility, responsive layout and browser/viewport criteria | Approved browser/viewport/assistive-technology matrix; exact criteria; source revision; step results; findings and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
+| T-FR023-01 | FR-023 | P1/P5 | SPEC-25 §3; visual and interaction design; design-to-screen/state/flow trace | Approved design brief and screen/state/flow inventory; source revision; expected-vs-actual review; deviations; linked requirement disposition and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
 | T-FR014-01 | FR-014 | Negative | SPEC-25 §3; resource limits | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
 | T-FR016-01 | FR-016 | P3–P10 | SPEC-25 §3; operational status | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
 | T-FR017-01 | FR-017, FR-021 | P1–P8 | SPEC-25 §3; checkpoint/resume | Exact approved brief/fixture; source revision; action/result trace; expected-vs-actual; linked requirement disposition; logs and reviewer record. | Draft; exact fixture, criteria, evidence location and reviewer still required. |
@@ -102,7 +103,7 @@ A test may become Ready only when all applicable items are complete:
 9. Required D-013 and D-021–D-024 decisions are resolved or explicitly deferred without weakening a mandatory proof precondition.
 
 ## 5. Known traceability defects and required follow-up
-- SPEC-25's visual/interaction procedure heading was normalised to reserved ID T-FR013-01; FR-023 is linked to that test in SPEC-21 and SPEC-22. Do not create a second T-FR023-01 identifier unless the register is deliberately revised across all dependent documents.
+- SPEC-25's accessibility/responsive procedure uses T-FR013-01 for FR-013; the separate visual/interaction procedure uses T-FR023-01 for FR-023. These are distinct requirements and must remain distinct test cases.
 - SPEC-22 correctly notes that FR-001, FR-004 and FR-023 need more precise step-level assertions. Those refinements remain open.
 - SPEC-24 provides grouped security procedures; each individual ID must still receive a separate execution record and outcome.
 - NFR procedures in SPEC-25 §4 remain pointers, not full executable cases. Measurable criteria, workload fixtures and evidence destinations remain open.
@@ -110,7 +111,7 @@ A test may become Ready only when all applicable items are complete:
 - Test IDs and identifier-level coverage do not prove execution, security effectiveness, independent verification or product readiness.
 
 ## 6. Completion and reporting
-The Phase 0 test report must list all 62 reserved IDs, including conditional, excluded, deferred and later items. Each receives exactly one current disposition: Draft, Ready, Executed, Passed, Failed, Blocked, Excluded or Deferred/Later. “Passed” requires complete evidence and the required review. No summary percentage may count Draft/Ready/Blocked/Deferred/Excluded as Passed. Deferred requirements remain visible in full-product coverage.
+The Phase 0 test report must list all 63 reserved IDs, including conditional, excluded, deferred and later items. Each receives exactly one current disposition: Draft, Ready, Executed, Passed, Failed, Blocked, Excluded or Deferred/Later. “Passed” requires complete evidence and the required review. No summary percentage may count Draft/Ready/Blocked/Deferred/Excluded as Passed. Deferred requirements remain visible in full-product coverage.
 
 ## 7. Honest status
 This matrix is documentary only. No test has been executed, no environment or provider is approved, no evidence repository is selected, and no implementation/source change/build authority is granted.

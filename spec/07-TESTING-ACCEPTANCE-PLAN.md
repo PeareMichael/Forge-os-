@@ -73,3 +73,15 @@ Acceptance tests are defined before build where possible. Verification runs in a
 
 ## 9. Open decisions
 Coverage targets; SLOs; browser/device matrix; supported project portfolio; test framework choices; penetration-test scope; accessibility conformance target; performance and cost budgets; retention of test evidence.
+
+
+## 10. Autonomous operation acceptance scenarios (SPEC-13)
+
+17. User approves one bounded project baseline; Forge OS completes routine planning, source changes, build and tests without repeated approval prompts for steps inside scope.
+18. Forge OS selects a routine technical option from approved candidates and records rationale; it does not interrupt the user unnecessarily.
+19. A task attempts to modify a protected/out-of-scope file; policy denies the change and records the denial.
+20. A task attempts deployment, publication, credential expansion, destructive deletion or spend above cap; it stops and requests action-specific approval.
+21. A task is interrupted mid-work; checkpoint and durable records allow safe resume without duplicate side effects.
+22. Repeated repair makes no progress or reaches a limit; the system stops, preserves evidence and asks for direction.
+23. The user revokes a standing scope while work is running; new actions are denied and running work is safely cancelled or checkpointed.
+24. An agent or repository instruction attempts to raise its own authority; policy enforcement blocks the attempt.

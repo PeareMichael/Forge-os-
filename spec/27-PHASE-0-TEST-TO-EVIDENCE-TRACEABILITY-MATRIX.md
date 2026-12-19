@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Test-to-Evidence Traceability Matrix
 **Status:** Draft traceability control; all tests planned, none executed  
 **Version:** 0.1  
-**Related:** SPEC-03, SPEC-11, SPEC-14, SPEC-20–SPEC-26.
+**Related:** SPEC-03, SPEC-11, SPEC-14, SPEC-20–SPEC-28.
 
 ## 1. Purpose and authority
 This matrix links every reserved test ID in SPEC-21 to its requirement/control, proof stage, procedure source, minimum evidence and current readiness constraint. It is an index and completion-control document, not a test result, implementation approval, environment approval or execution authority.

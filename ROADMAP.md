@@ -1691,7 +1691,7 @@ This section is not a commitment to build every capability immediately. It is a 
 
 The master roadmap is the programme-level scope and delivery sequence. The documents below translate it into linked product, architecture, security, data, AI, production, test, infrastructure, operating and autonomous-development specifications.
 
-**Specification status:** fifteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
+**Specification status:** sixteen supporting draft documents have been created and their repository paths verified on `main`. They are design artefacts, not an approved implementation baseline. Their existence does not mean the decisions they discuss have been made, tested or independently approved.
 
 ### 38.2 Authoritative supporting documents
 
@@ -1712,6 +1712,7 @@ The master roadmap is the programme-level scope and delivery sequence. The docum
 | SPEC-13 | [Autonomous Development Specification](spec/13-AUTONOMOUS-DEVELOPMENT-SPECIFICATION.md) | End-to-end automation levels, delegated decisions, orchestration, bounded execution/repair, evidence, continuity and stop conditions |
 | SPEC-14 | [Autonomous Production Proof Plan](spec/14-AUTONOMOUS-PRODUCTION-PROOF-PLAN.md) | Ordered Phase 0 proof from idea through design, real web build/runtime, testing, bounded repair, rebuild/retest, export, clean re-import and independent verification |
 | SPEC-15 | [Web Factory Implementation Baseline Proposal](spec/15-WEB-FACTORY-IMPLEMENTATION-BASELINE.md) | Bounded first Web Factory vertical-slice scope, logical architecture, delegated routine defaults, implementation order, acceptance gates and approval boundaries |
+| SPEC-16 | [Web Factory Architecture Decision Pack](spec/16-WEB-FACTORY-ARCHITECTURE-DECISION-PACK.md) | Required ADRs, recommended architecture direction, technical candidate defaults, high-risk prototype evidence and implementation-freeze gate |
 
 ### 38.3 Requirements traceability and decision control
 
@@ -1810,3 +1811,10 @@ SPEC-15 translates the product direction and SPEC-14 proof into a bounded first 
 The baseline deliberately does not freeze an unsupported technology stack or select a hosted SaaS provider. The architecture and security decisions in SPEC-02, SPEC-03 and SPEC-11 remain subject to evidence-based ADRs. D-021 through D-024 remain proof gates. The baseline is a proposal only: it does not authorise application source changes, builds, external services, spending, production access or deployment. Explicit approval of the reviewed baseline and bounded scope remains required before implementation begins.
 
 The next planning objective is to prepare the decision/ADR pack needed to make the baseline approvable without asking the user to choose routine technical details. Routine compatible technical choices should be recommended with evidence; product ownership, external commitments, security-risk acceptance and implementation authority remain approval-gated.
+
+
+## 41. Web Factory architecture decision preparation
+
+SPEC-16 provides the ADR decision matrix for the first Web Factory vertical slice. It retains the modular-monolith control plane, isolated execution workers, separate preview boundary, durable orchestration and artifact/evidence plane. It identifies the decisions that must be evidenced before implementation freeze, including worker isolation, build egress, preview isolation, source versioning and provider/data boundaries.
+
+No technology stack, hosted provider, region, commercial model or deployment model is silently accepted by this pack. High-risk prototypes are specified but not executed. The next step is to turn the relevant ADRs into evidence-backed decisions within the approved proof environment, then seek explicit approval of the complete bounded implementation baseline.

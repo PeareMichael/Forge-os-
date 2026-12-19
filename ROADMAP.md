@@ -808,7 +808,7 @@ These must be decided using documented criteria and prototypes where uncertainty
 12. Present the complete baseline for explicit user approval.
 13. Begin implementation only after approval.
 
-**Readiness verdict:** the roadmap is now substantially more complete and internally controlled, but it is not honestly possible to certify it as “10/10” or airtight before product decisions, prototypes, threat modelling and independent review are completed. It is ready for the next detailed design/review cycle, not for an unreviewed production build.
+**Readiness verdict:** this is a strengthened working baseline, not a final or implementation-approved design. The detailed design, prototype evidence, threat model, numerical targets and independent review remain mandatory. The new execution, traceability and readiness controls in Sections 28–35 define how those gaps are to be closed. Do not describe the architecture as proven or production-ready until the corresponding gates have passed.
 
 
 ---
@@ -990,4 +990,276 @@ Before claiming desktop production support, demonstrate actual compilation, pack
 
 ### Definition of done for any generated application
 A project may be called **built** only when its real build completed and outputs were captured. It may be called **working/verified** only when it was launched or installed in an appropriate environment and its agreed critical acceptance tests passed. It may be called **release-ready** only when the required security, compatibility, provenance, review and approval gates also passed. State limitations and untested areas plainly.
+
+---
+
+## 28. Delivery critical path, dependencies and sequencing
+
+The roadmap must be delivered in dependency order. A phase may overlap another only where its inputs are stable and the overlap does not bypass a gate.
+
+### Critical path
+
+1. **Product contract (Phase 0):** target user, first-release project types, core journeys, hosting/export model and definition of a working deliverable.
+2. **Architecture and trust boundaries (Phase 0):** control, execution and artifact/data planes; module ownership; identity and project isolation; data model; permission model.
+3. **Risk-reducing prototypes (Phase 0):** prove the highest-risk assumptions before selecting a production stack.
+4. **Secure foundation (Phase 1):** implement only the approved foundations needed by the first vertical slice.
+5. **Minimum useful web workflow (Phase 2 + Phase 3):** connect requirements, source changes, real build, launch, preview, tests and export end to end.
+6. **Quality and assurance (Phase 4 + Phase 5):** demonstrate repeatability, security, accessibility, independent review and release evidence.
+7. **Operations and deployment (Phase 6):** only after the deployment model, ownership and recovery controls are ready.
+8. **Advanced intelligence and platform expansion (Phase 7 + Phase 8):** only after the core web factory meets its acceptance gates.
+
+### Dependency rules
+
+- Identity, project ownership and isolation must exist before exposing shared workspaces or executing user code.
+- The policy/approval service and audit trail must exist before AI or workers can perform consequential actions.
+- Worker isolation, scoped job contracts and resource limits must exist before arbitrary build scripts or dependencies are executed.
+- Source revision capture and change review must exist before generated changes can overwrite or merge into user-owned work.
+- Artifact identity, integrity and provenance must exist before deliverables are presented as verified.
+- Runtime testing must exist before Forge OS claims generated applications work.
+- Backup and restore must be tested before user projects are treated as safely persisted.
+- Deployment credentials and production trust boundaries must be designed before production deployment is offered.
+- Android or desktop work must not divert capacity from the agreed first web release.
+
+### Delivery control
+
+Maintain a dependency graph with each deliverable marked blocked, ready, in progress, accepted or deferred. A blocked item must name the missing prerequisite and owner. Re-sequence work only through a recorded change decision; do not hide a dependency by labelling it parallel.
+
+---
+
+## 29. Phase 0 prototype and proof plan
+
+Phase 0 must replace high-impact assumptions with evidence. A slide deck, mock interface, generated code sample or verbal assurance is not proof that a production capability works.
+
+### Required prototype questions
+
+| Prototype | What it must prove | Evidence required |
+|---|---|---|
+| Real web build | A declared representative project can be built with a real pinned toolchain | Source revision, toolchain identity, command/output logs, exit status and artifact digest |
+| Runtime preview | The built output can be launched and exercised safely | Runtime health result, critical journey test, preview isolation test and teardown evidence |
+| Worker isolation | Untrusted build activity cannot access the host, control plane, other jobs or protected secrets | Adversarial test plan, observed results, logs and independent review |
+| Dependency/network policy | A build can obtain only approved dependencies and cannot freely exfiltrate data | Allow/deny tests, network policy and captured evidence |
+| Artifact handoff | Outputs can be transferred, scanned, stored, retrieved and verified without trusting the worker | Digest verification, access-control tests and provenance record |
+| Bounded repair | A diagnosed issue can be corrected without hiding failures or exceeding authority/budgets | Before/after diff, approval record, rebuild, regression results and stop-condition tests |
+| Recovery | Interrupted jobs and failed workers do not corrupt project state or falsely mark jobs successful | Fault injection, restart/retry results, state reconciliation and cleanup evidence |
+| AI orchestration | Model output cannot bypass schemas, permissions or approval boundaries | Adversarial cases, policy-decision records and deterministic fallback behaviour |
+
+### Prototype rules
+
+- Use small, representative, disposable test projects and non-production credentials.
+- Define the hypothesis, method, pass/fail criteria, cost/time budget and owner before each prototype.
+- Record failed attempts and limitations; do not select only successful demonstrations.
+- Repeat important results from a clean environment.
+- Prefer the smallest prototype that resolves the decision; do not build a throwaway production system.
+- Where a prototype cannot safely establish a security claim, require specialist review or independent testing.
+
+### Decision outcome
+
+For each material assumption, record one of: proven within stated limits, disproven, inconclusive, or not tested. A disproven or inconclusive assumption must lead to a revised design, a bounded follow-up experiment or an explicit accepted risk. It must not silently become a production assumption.
+
+---
+
+## 30. First-release reference workflows and acceptance scenarios
+
+Phase 0 must choose a small reference-project portfolio that represents the actual first-release promise. Do not claim support for a project category merely because one unusually simple demo works.
+
+### Candidate reference portfolio
+
+Select and document representative examples from the following, based on the agreed product segment:
+- A static website with responsive layouts and accessible navigation.
+- A client-side web application with persistent state and user interactions.
+- A full-stack web application with an API and database, if full-stack support is included in the first-release scope.
+- An existing supported project imported from source control or an archive, if import is included in the first-release scope.
+
+The final portfolio must state what is supported, what is excluded, expected complexity, dependencies, test journeys and why each project is representative.
+
+### Mandatory end-to-end scenarios
+
+1. **Greenfield success:** capture an idea, clarify requirements, obtain specification approval, generate source, inspect the diff, build, launch, test and export.
+2. **Build failure:** deliberately introduce a controlled build failure; show the correct diagnosis, preserve logs, prevent false success and allow a scoped repair.
+3. **Runtime failure:** produce an application that builds but fails a critical runtime check; ensure it is not labelled working or verified.
+4. **Unauthorised action:** attempt a protected operation without approval; confirm it is denied by application policy and recorded.
+5. **Hostile project input:** include prompt-injection text or malicious build behaviour in a controlled test project; ensure it is treated as untrusted data and contained.
+6. **Concurrent edit:** change the source outside Forge OS during a task; ensure the system detects the conflict and does not silently overwrite the user's change.
+7. **Interrupted job:** terminate or restart a worker during a build; verify durable state, safe cleanup and correct recovery.
+8. **Export and restore:** export the source and relevant records, restore a prior version and verify integrity.
+9. **Cost/resource limit:** exceed a configured budget or resource limit; ensure the job stops safely and reports the reason.
+10. **Provider outage:** make an AI or external provider unavailable; ensure critical permissions, audit and recovery remain deterministic and safe.
+
+Each scenario must have preconditions, test data, steps, expected outcomes, negative assertions, evidence, severity rules and a named acceptance owner. Passing a happy-path demonstration alone is insufficient.
+
+---
+
+## 31. Requirements traceability and evidence contract
+
+Forge OS must make it possible to trace a user need through to a verified outcome.
+
+### Traceability chain
+
+Every in-scope requirement must have a stable identifier and link to:
+- User problem, persona or workflow and its priority.
+- Acceptance criteria and explicit exclusions.
+- Product and architecture decisions that affect it.
+- Relevant modules, interfaces and data.
+- Threats, privacy obligations and controls.
+- Source changes and exact source revision.
+- Test cases, test environment, results and defects.
+- Artifact/build identity and provenance, where applicable.
+- Review, approval, exception and release records.
+
+### Evidence record minimum
+
+Every consequential build, test, repair, approval and release record must identify, as applicable:
+- Unique record and job IDs; project and platform.
+- Initiator, actor/service identity and authority context.
+- Timestamp, status and permitted state transition.
+- Source revision and change-set reference.
+- Toolchain, worker image, dependency lock state and relevant configuration references.
+- Test case/version, environment, expected and actual result.
+- Logs, diagnostics, artifact digest and provenance references.
+- Approval scope, approver and decision.
+- Failure, retry, cancellation, exception and recovery history.
+
+Evidence must be access-controlled, integrity-protected, exportable where appropriate and retained according to the approved data lifecycle. Avoid retaining secrets or unnecessary personal data in evidence. Define which records are append-only, how corrections are represented and how retention/deletion obligations are reconciled.
+
+### Coverage reporting
+
+Provide reports for:
+- Requirements with no acceptance test.
+- Critical tests with no current passing result.
+- Changes with no linked requirement or review.
+- Artifacts with missing or invalid provenance.
+- Risks with no owner or overdue treatment.
+- Exceptions approaching expiry.
+- Releases with unresolved required evidence.
+
+A percentage score must never hide a missing critical requirement or a failed mandatory gate.
+
+---
+
+## 32. Architecture assurance and threat-model method
+
+The architecture review must be systematic, repeatable and proportionate to the risks of executing untrusted code and using AI agents.
+
+### Required review method
+
+1. Establish system context, assets, user types, trust boundaries and data flows.
+2. Identify entry points, privileged operations, external dependencies and failure domains.
+3. Model threats against identity, accounts, projects, AI orchestration, source control, workers, networks, previews, artifacts, deployment and operations.
+4. Consider spoofing, tampering, repudiation, information disclosure, denial of service and elevation of privilege, alongside abuse cases specific to AI and software builds.
+5. Map each material threat to preventive, detective and recovery controls.
+6. Assign an owner, residual risk, test method and evidence requirement to each high/critical threat.
+7. Revisit the model after material architecture changes, new platform adapters, new integrations, incidents or newly discovered attack techniques.
+
+### Mandatory assurance questions
+
+- Can an untrusted project influence controller policy or privileged tool selection?
+- Can one user, project, job or worker access another's source, logs, artifacts or secrets?
+- Can a worker reach the host, cloud metadata, internal services, control-plane APIs or private networks?
+- Can a preview attack the Forge OS interface, browser session or local/private network?
+- Can a compromised dependency, model provider or connector alter a build or obtain credentials?
+- Can an agent create, approve and verify the same consequential change without independent controls?
+- Can an attacker cause unbounded model, build, storage or network spend?
+- Can an administrator or insider bypass approvals or erase material audit evidence?
+- Can a failed migration, restore or upgrade permanently damage user-owned projects?
+- Can a false-positive scanner result or incomplete test suite create an unjustified release claim?
+
+High/critical findings must be resolved and retested before the relevant external-user or production gate, or explicitly block the release. Any exception requires an authorised owner, rationale, compensating controls, expiry and review; an exception is not a pass.
+
+---
+
+## 33. First-release product contract and explicit exclusions
+
+The Phase 0 Product Requirements Document must turn the broad product promise into a precise contract. It must answer, in user-visible language:
+
+- Who is the first release for, and what skill level is assumed?
+- What kinds of web projects can it create, import, modify, build, run, test and export?
+- Which languages, frameworks, runtimes, browsers and versions are supported?
+- Does the product provide managed hosting, export for self-hosting, or both?
+- Who owns source code, project data, generated assets, domains, deployment accounts and ongoing costs?
+- What happens when a project is unsupported, too large, unsafe or cannot be built?
+- What can AI do automatically, what requires approval, and how can the user inspect, stop, undo or reject work?
+- What are the limits for project size, build duration, concurrent jobs, AI usage, storage and cost?
+- What support, uptime, backup, restore and data-retention promises can actually be met?
+- How are project export, account closure, data deletion and ownership transfer handled?
+
+### Non-goals to preserve the first release
+
+Unless Phase 0 evidence justifies a change, the first release is not:
+- A universal builder for every programming language, framework or operating system.
+- A replacement for every professional IDE, source-control host, cloud provider or app store.
+- A guarantee that AI-generated code is correct, secure, legally clear or production-suitable.
+- An autonomous system with unrestricted access to user accounts, credentials or production environments.
+- An Android or desktop production factory.
+- A promise of managed hosting, 24/7 support or an SLA before those services are designed and staffed.
+
+Any claim in marketing, onboarding or the UI must match the actual supported matrix and evidence. Unsupported combinations must fail clearly and safely rather than being presented as supported.
+
+---
+
+## 34. Quantitative targets, cost model and capacity validation
+
+Phase 0 must turn the quality categories in Section 15 into numerical targets using measured workloads. Targets must be realistic, testable and linked to a cost and operating model.
+
+For each target, record:
+- Metric definition and calculation method.
+- User-visible service or workflow affected.
+- Workload profile, sample size and test environment.
+- Target, warning threshold and failure threshold.
+- Measurement window and percentile where relevant.
+- Owner, monitoring source and reporting cadence.
+- Cost implications and trade-offs.
+- Exclusions and known measurement limitations.
+
+At minimum, set targets for:
+- Key UI/API response times and service availability.
+- Queue wait, build duration and build success by reference-project class.
+- Runtime preview startup and availability.
+- Job cancellation, timeout and recovery time.
+- Backup frequency, restore time and data-loss window.
+- Critical test coverage and release-blocking defect severity.
+- Accessibility and supported-browser compatibility.
+- AI task success, policy violation rate, latency and cost per completed workflow.
+- Compute, storage, network and third-party spend per project/build.
+- Maximum concurrent jobs and safe degradation under overload.
+
+Use load tests and cost experiments to validate the assumptions. Define a per-job budget and a user/project budget, hard stop behaviour, alerting and safe cancellation. Do not choose numerical targets solely because they look impressive; revise the product scope or architecture if the measured cost of meeting them is not viable.
+
+---
+
+## 35. Final implementation-readiness gate and roadmap governance
+
+### Implementation-readiness gate
+
+Before implementation begins, the review package must contain all of the following:
+
+- [ ] Approved Product Requirements Document and first-release support matrix.
+- [ ] Approved user journeys, reference projects and measurable acceptance criteria.
+- [ ] Architecture diagrams, module map, interfaces, event contracts and dependency graph.
+- [ ] Data model, data classification, ownership, retention, export and deletion design.
+- [ ] Threat model, risk register, trust boundaries and treatment of high/critical risks.
+- [ ] AI authority, permission, approval, audit and evaluation specification.
+- [ ] Worker isolation, network policy, toolchain and supply-chain design supported by prototype evidence.
+- [ ] Forge Production Engine lifecycle, adapter contract and failure/recovery semantics.
+- [ ] Source-control, change-review, artifact, provenance and signing boundaries.
+- [ ] Test strategy, reference scenarios, regression plan and independent assurance approach.
+- [ ] Numerical SLO, RPO, RTO, capacity, performance and cost targets.
+- [ ] Deployment/hosting model, operational ownership, incident response and support boundaries.
+- [ ] Technology decisions recorded with alternatives, evidence, trade-offs and exit paths.
+- [ ] Delivery phases, dependencies, owners, estimates and rollback strategy.
+- [ ] Independent architecture/security review with findings resolved or formally blocking implementation.
+- [ ] Explicit user approval of the complete baseline.
+
+A checklist item is complete only when its referenced artifact exists and has been reviewed. Missing evidence means the gate is not passed. A user approval must identify the exact baseline/version being approved; it does not authorise unrelated scope or later sensitive actions.
+
+### Roadmap change governance
+
+- Keep this roadmap as the master direction document; maintain detailed PRD, architecture blueprint, ADRs, risk register, test plan and delivery plan as linked supporting artifacts rather than duplicating their full content here.
+- Record every material change with date, reason, affected sections, scope impact, security/privacy impact, cost/delivery impact, approver and superseded decision.
+- Label statements as **accepted**, **proposed**, **deferred**, **rejected** or **superseded**. Do not allow examples or recommendations to become commitments by implication.
+- Reassess the roadmap after prototype results, independent reviews, major incidents, material changes in provider/toolchain capability or changes in the target market.
+- Preserve the approved baseline and its evidence. New proposals must be compared against it rather than silently rewriting history.
+
+### Honest completion standard
+
+The roadmap can be called **implementation-ready** only after the readiness gate passes. Forge OS can be called **production-ready** only after the implemented product passes its release gates in real environments. Neither label may be inferred from document length, feature count, a successful demo or an AI-generated self-assessment.
 

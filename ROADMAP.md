@@ -1790,3 +1790,9 @@ The complete product remains sequenced Web Factory first, Android Factory second
 
 ### 39.4 Traceability status
 SPEC-12 now maps FR-023–FR-026 and SPEC-14 proof IDs to acceptance evidence. These entries are specified/planned only. They must advance to executed, passed and verified only when corresponding implementation and reviewable evidence exist. No 100% completion claim is permitted while requirements remain unimplemented, untested, deferred or independently unreviewed.
+
+### 39.5 Proof execution gates and delegated routine decisions
+
+SPEC-11 now records proof-specific open decisions D-021 through D-024: the exact reference project/archetype, proof execution environment/provider, numerical resource and repair limits, and independent verification arrangement. The recommended reference is a responsive interactive client-side web application rather than a static-only demonstration. This is a proposal for approval, not a selected or executed project.
+
+After the user approves the bounded proof baseline, Forge OS should make routine compatible technical and sequencing choices autonomously and record material rationale. It must not repeatedly ask for routine choices already covered by the scope. The proof must still stop for missing authority, paid/external commitments, credentials, production access, public release, destructive actions, unresolved security risk or user-owned product decisions. Hosted SaaS remains an open deployment decision; no provider or commercial model is selected by this recommendation.

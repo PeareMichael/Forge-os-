@@ -1,7 +1,7 @@
 # Forge OS — Phase 0 Test Readiness and Deferred-Work Register
 **Status:** Draft control register; no test execution authority  
 **Version:** 0.1  
-**Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-28.
+**Related:** SPEC-11, SPEC-18, SPEC-20–SPEC-29.
 
 ## 1. Purpose
 Turn known coverage gaps and deferrals into owned work with triggers and evidence expectations. Role names below are proposed accountable roles, not appointed people. They do not imply approval or implementation authority.
@@ -34,6 +34,7 @@ Turn known coverage gaps and deferrals into owned work with triggers and evidenc
 | SEC-014 support access | SPEC-24 defines privileged-support access checks. Confirm the support plane is absent from Phase 0; if introduced, require just-in-time approval, least privilege, expiry and audit before use. | Security operations role | Before any support access is introduced | Architecture absence evidence or approved JIT access/expiry/audit test | Conditional exclusion; procedure drafted if introduced |
 | NFR-REL | SPEC-25 defines interruption, checkpoint, idempotency and integrity procedure; select workload, recovery objective and measurable acceptance criteria | Reliability engineer | Before D-021 run sheet | Approved workload, recovery objective, raw timing/integrity evidence | Procedure drafted; workload and target open |
 | NFR-PERF | SPEC-25 defines workload manifest, cold/warm runs, latency/resource metrics and repeatability method; approve workload and decide thresholds after baseline | Performance/test engineer | After prototype measurement | Versioned workload, raw metrics, baseline and threshold rationale | Procedure drafted; baseline not measured |
+| NFR-COST | SPEC-25 defines metering, quota, warning and hard-stop procedures; bind to the approved rate card/metering boundary and D-023 caps before any resource-consuming proof run. | Platform/finance owner + test engineer | Before any metered execution; D-023 | Approved rate card, cap configuration, workload fixture, metering records, stop/audit evidence | Procedure drafted; blocked on D-023 numeric caps and approved metering boundary |
 | NFR-ACC | SPEC-25 defines keyboard, assistive-technology, zoom/reflow, contrast and manual/automated review steps; select conformance target and exact matrix | Accessibility specialist | Before D-021 sign-off | Approved target/matrix, manual and automated report | Procedure drafted; target and matrix open |
 | NFR-COMP | SPEC-25 defines pinned-version and repeatable critical-journey checks; declare supported browser/OS/runtime/toolchain matrix | Build/test engineer | Before D-021 sign-off | Versioned matrix and per-cell execution results | Procedure drafted; matrix open |
 | NFR-OPS | SPEC-25 defines state visibility, correlated failure diagnostics, runbook use and safe-stop verification; select minimal event schema and operational runbook | Operations engineer | Before run sheet Ready | Event traces, stop evidence and reviewed runbook | Procedure drafted; operational design open |

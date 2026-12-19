@@ -191,3 +191,28 @@ Before this brief can become the approved D-021 workload:
 - No build, runtime execution, test, security validation or deployment has occurred by virtue of this document.
 - No architecture decision, provider, toolchain, numerical limit, evidence service, reviewer or spend is approved here.
 - SPEC-23 remains **NOT READY FOR IMPLEMENTATION APPROVAL** until all applicable approval conditions are met and the user explicitly approves the reviewed bounded implementation baseline.
+
+## 12. Candidate application requirements and test traceability
+
+The following stable requirement IDs make the candidate brief testable. They remain proposed until D-021 approval. They apply only to Forge Board, not to Forge OS factory requirements.
+
+| Requirement ID | Candidate requirement | Acceptance boundary | Application test |
+|---|---|---|---|
+| AR-001 | Empty workspace is understandable | Empty dashboard has no phantom records and exposes the create-project action | T-APP-001 |
+| AR-002 | User can create a project | Valid project is created once with stable identity and submitted values | T-APP-002 |
+| AR-003 | Invalid project names are rejected | Empty/whitespace-only name is rejected; no project is created | T-APP-003 |
+| AR-004 | Committed project data persists | Project identity and values survive a normal reload | T-APP-004 |
+| AR-005 | User can create a task in a project | Task is created once and linked to the selected project | T-APP-005 |
+| AR-006 | User can edit a task | Only intended fields on the selected task change; identity and relationship remain stable | T-APP-006 |
+| AR-007 | User can complete and reopen a task | Status, summary and persisted state remain consistent | T-APP-007 |
+| AR-008 | User can search task titles | Search follows approved exact/partial/case semantics and does not mutate data | T-APP-008 |
+| AR-009 | User can filter task status | Status and combined filters return exact expected records; clear restores all | T-APP-009 |
+| AR-010 | Persistence failures are safely communicated | Failed writes are never reported as saved; prior committed data is preserved | T-APP-010 |
+| AR-011 | User can export application data | Export is versioned, parseable and contains supported records/relationships only | T-APP-011 |
+| AR-012 | User can import valid application data | Valid payload imports with equivalent supported records and relationships | T-APP-012 |
+| AR-013 | Invalid imports cannot corrupt existing data | Invalid payloads are rejected before replacement, with existing state unchanged | T-APP-013 |
+| AR-014 | Import replacement is user-controlled | Cancellation changes nothing; replacement requires explicit confirmation | T-APP-014 |
+| AR-015 | Core journeys are accessible by keyboard | Approved core actions, names, labels, focus and feedback meet the approved accessibility target | T-APP-015 |
+| AR-016 | Core journeys remain usable across approved viewports | Approved browser/viewport matrix has no critical layout barrier; feedback is perceivable | T-APP-016 |
+
+Coverage rule: every in-scope AR requirement must have at least one passing application test against the exact approved source revision. A passing factory-level test is not a substitute. If D-021 changes scope, update this table, SPEC-32 procedures and the approval pack together before test readiness is reconsidered.
